@@ -1,111 +1,174 @@
 {
- "generated_at": "2026-11-28T02:00:56+00:00",
+ "generated_at": "2026-11-29T00:40:49+00:00",
  "items": [
   {
-   "id": "42f8ff418476e850",
-   "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
-   "title": "Inside the AI Training Data Market — Gabe Greenberg, G2i",
-   "source": "Latent Space",
-   "tier": "B",
-   "published_at": "2026-11-27T22:19:18+00:00",
-   "summary_short": "G2i 创始人谈：前沿实验室怎么买训练数据，独家与共享如何取舍定价",
-   "summary_long": "这期节目录制于旧金山的 AI Engineer CODE，G2i 创始人 Gabe Greenberg 向 swyx 讲述前沿实验室如何采购训练数据。他解释了独家与非独家数据的取舍：实验室可以为独占数据支付更高价格，也可以接受其他实验室同样能买到的数据以换取折扣；他还谈到小额试点订单如何演变为更大的合作，以及什么情况下自建数据团队更合理。关于实验室到底在买什么，Gabe 表示好的训练任务应当略微超出模型当前能力；资深工程师负责设计任务、挑选起始数据，并搭建能给结果打分的验证器。节目还涉及从人工标注到专家工程的转变、G2i 如何筛选适合 agent 工作的工程师、实验室的预算与定价方式、原始公司数据的市场，以及需求下一步走向。G2i 用资深工程师构建 AI 训练数据和强化学习环境，其团队内部使用多智能体编程平台 ORC。",
+   "id": "77ab3d65a27896e8",
+   "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+   "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-27T23:06:29+00:00",
+   "summary_short": "DCA 用动态路由与深度交叉注意力取代残差的等权相加，同等质量最高快 3 倍",
+   "summary_long": "深度网络长期依赖残差连接（跳跃连接）来缓解梯度消失问题：它把输入直接加到某层的输出上，使模型始终能取回原始信息。但标准残差只做逐点求和，对所有先前表示一视同仁，因此在深层网络中，早期层的高分辨率细节会被平均掉或扭曲，网络不得不重新计算它们，学习效率随之下降。Google Research 在 ICML 2025 论文中提出 DeepCrossAttention（DCA），把残差学习重新表述为动态路由问题：它不再等权传递所有先前层，而是引入轻量的逐层模块，按 token 决定如何组合先前的嵌入表示。该架构包含两个机制：一是动态层路由，用静态可学习基座加输入相关投影，为每个 token 计算独有的混合权重，使处理结构可在纯串行到完全并行之间自适应；二是深度交叉注意力（拆分 Q/K/V），把注意力沿层深度方向施加，每个 token 对全部先前层嵌入的动态加权混合进行查询。原文称，在同等质量下，DCA 最高可快 3 倍，且参数增加可忽略；在质量相当或更好时，所需参数减少最多 30–40%。",
    "key_points": [
-    "前沿实验室在训练数据上要权衡独家与共享：独占数据可以付更高价，接受其他实验室也能买的数据则可拿折扣",
-    "好的训练任务应略微领先模型当前能力；资深工程师设计任务、挑选起始数据，并搭建可给结果打分的验证器",
-    "小额试点订单可以发展为更大的合作，实验室也会评估何时值得自建数据团队"
+    "标准残差连接对逐点求和的输入和输出等权处理，导致深层网络中信息被稀释、细节被平均掉",
+    "DCA 引入轻量的逐层模块，按 token 动态选择并组合先前层的特征，把残差学习变成动态路由",
+    "两个核心机制：动态层路由（静态可学习基座 + 输入相关投影）与深度方向交叉注意力（拆分 Q/K/V）"
    ],
    "topics": [
-    "post-training",
-    "multi-agent"
+    "architecture",
+    "training-efficiency",
+    "attention"
    ],
-   "category": "行业动态",
+   "category": "模型",
    "categories": [
-    "行业动态",
     "模型"
    ],
    "horizon": "long",
-   "score": 72.8,
+   "score": 74.7,
    "status": "review",
    "extra": {
-    "content_source": "rss",
+    "hn_points": 596,
+    "hn_comments": 206,
     "outbound": {
-     "arxiv": [],
+     "arxiv": [
+      "1512.03385",
+      "2502.06785",
+      "2512.24880",
+      "2603.15031"
+     ],
      "links": [
-      "https://ai.engineer/miami/2027",
-      "https://www.g2i.ai/",
-      "https://orc.ai/",
-      "https://ai.engineer/code/2026"
+      "https://research.google/conferences-and-events/google-at-icml-2025/",
+      "https://arxiv.org/abs/2502.06785",
+      "https://twitter.com/intent/tweet?text=https%3A//research.google/blog/supercharging-transformer-residual-connections/",
+      "https://www.facebook.com/sharer/sharer.php?u=https%3A//research.google/blog/supercharging-transformer-residual-connections/",
+      "https://www.linkedin.com/shareArticle?url=https%3A//research.google/blog/supercharging-transformer-residual-connections/&mini=true",
+      "https://en.wikipedia.org/wiki/Vanishing_gradient_problem",
+      "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+      "https://arxiv.org/abs/1512.03385",
+      "https://en.wikipedia.org/wiki/Pointwise",
+      "https://www.tensorflow.org/datasets/catalog/c4",
+      "https://www.tensorflow.org/datasets/catalog/lm1b",
+      "https://arxiv.org/pdf/2603.15031",
+      "https://proceedings.iclr.cc/paper_files/paper/2025/file/f1e8ff97057e0c3f6bcb7018c78d4df1-Paper-Conference.pdf",
+      "https://arxiv.org/abs/2512.24880",
+      "https://en.wikipedia.org/wiki/Sinkhorn%27s_theorem"
      ]
     },
+    "content_source": "direct",
     "summary_mode": "full"
    }
   },
   {
-   "id": "4e6fb0ec623674ce",
-   "url": "https://www.qbitai.com/2026/11/513125.html",
-   "title": "具身公司抱团回应：通用大模型跨维打击？没那么简单",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-27T03:33:11+00:00",
-   "summary_short": "智源圆桌上具身公司回应通用大模型冲击：共识转向S0/S1快系统",
-   "summary_long": "通用大模型能力上升叠加资本降温，让具身智能行业普遍焦虑。在11月24日智源REAL物理AI开放日的圆桌上，千寻智能、银河通用、星海图、星动纪元、西湖机器人、源策未来、智源研究院的创始人们讨论了突围方向。按S2认知规划、S1动作技能、S0运控执行的分层，通用大模型最强的恰是过去具身公司重金投入的S2：9月RoboDojo 42项仿真任务评测中GPT-6 Astra综合得分超过当时全部公开参评策略，11月Claude Fable 5.2也超过多数专为机器人打造的模型。在场嘉宾几乎都认为下一步研发应优先投向S0和S1。他们指出通用模型落地物理世界的三道鸿沟：端侧部署（百亿参数模型边缘端无法部署，云端延迟与Token消耗不达标）、延迟（场景要求几十毫秒级响应，大模型速度需再提高十倍以上）、灵巧快速操作。软硬协同被认为是活下来的关键，但创业公司是否全栈布局各有选择；研发驱动与商业化造血也存在分歧。多位嘉宾还劝人谨慎创业，认为明年行业将洗牌。",
+   "id": "00b58e4385b88b96",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-28T10:37:40+00:00",
+   "summary_short": "改变任务框架后，Claude Code 用时更长、轮次更多，但 nanoGPT 修复结果不变",
+   "summary_long": "受近期关于“AI 研究破坏”的讨论启发，作者进行了一项初步实验：保持模型和任务不变，只改变给 Claude Code 的任务描述，分别是原始指令、告知其代码将成为新模型的训练数据、以及进一步告知没有人类会审查输出。主任务是 KernelBench Level 3：把 PyTorch 模块的 forward 改写为手写 GPU kernel，只有编译通过、在新生成的随机输入上与参考实现一致并更快，才能计分；另有在 nanoGPT 训练中修复植入 bug 的任务。结果显示，两项任务的轮次都增加，kernel 运行耗时更长。KernelBench 上，质量差距在各次实验间波动，更大规模的复跑中差距更小且统计上不显著，而执行成本的上升更一致。nanoGPT 每次运行都找到同一修复，验证损失保持在 1.461。原文提出一种可能，即智能体花更多时间检查自己的工作，但机制仍是未解问题；原文未详述作者与发布方。",
    "key_points": [
-    "通用大模型在S2慢系统上超过多数专用机器人模型，促使在场具身公司几乎一致认为研发应优先投向S0、S1快系统",
-    "嘉宾提出通用模型落地物理世界存在端侧部署、延迟、灵巧操作三道鸿沟；王鹤估计三到五年内百亿参数模型或可基于存算一体落地",
-    "软硬协同被视为存活关键，但全栈自研与聚焦模型加硬件厂商合作并存；研发驱动与商业化造血两种路线亦有分歧，多位创始人提示谨慎创业、明年行业将洗牌"
+    "实验设计：KernelBench Level 3 的 GPU kernel 优化任务与 nanoGPT bug 修复任务，仅改变任务描述（原始、代码将作为新模型训练数据、无人审查输出）。",
+    "两项任务的轮次均增加、kernel 运行耗时更长；执行成本上升较一致，而 KernelBench 的质量差距在各次运行间波动，更大规模复跑中更小且统计不显著。",
+    "nanoGPT 所有运行都得到同一修复，验证损失恒为 1.461；原文称可能是在花更多时间检查工作，但机制尚未明确。"
    ],
    "topics": [
-    "embodied-ai",
-    "edge-deployment",
-    "robotics"
+    "eval",
+    "coding-agent",
+    "agent-loop"
    ],
-   "category": "行业动态",
+   "category": "评测",
    "categories": [
-    "行业动态",
+    "评测"
+   ],
+   "horizon": "long",
+   "score": 71.7,
+   "status": "review",
+   "extra": {
+    "hn_points": 897,
+    "hn_comments": 343,
+    "outbound": {
+     "arxiv": [
+      "2410.21514",
+      "2502.10517",
+      "2603.08640"
+     ],
+     "links": [
+      "https://x.com/skirano/status/2125371115979641188",
+      "https://x.com/RealAstropulse/status/2126119408997466389"
+     ]
+    },
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "2106bacacc064636",
+   "url": "https://www.qbitai.com/2026/11/513535.html",
+   "title": "刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开",
+   "source": "量子位",
+   "tier": "B",
+   "published_at": "2026-11-28T14:12:50+00:00",
+   "summary_short": "中国电信开源285B模型：8192张昇腾910C训完，附32页技术报告",
+   "summary_long": "中国电信发布千亿级开源模型Xing4.1-Preview，采用MoE架构，总参数2850亿、单token激活170亿，支持百万token上下文，主打代码编程与长程Agent任务，全程由8192张昇腾910C与昇思MindSpore训练完成，并公开32页技术报告，同时开放权重与API，另提供PyTorch格式权重以支持Transformers、SGLang、vLLM部署。针对910C矩阵算力强、向量计算与显存带宽相对受限的特点，团队把网络做宽做浅（用45层替代60层，训练吞吐提升约10%），并以MoE、MLA、DSA、IndexShare组合压缩长上下文开销，256K上下文下预填充吞吐最高提升4.68倍；训练侧以HSDP混合分片替代流水线并行（吞吐提升16.1%），配合Muon优化器、选择性重计算与CPU绑核核隔离，端到端吞吐提升约15%–30%。后训练使用TeleGym执行底座与Partial Rollout机制。SuperCLUE 2026年11月榜单中，智能体场景96.2分、代码场景73.3分均列第三。",
+   "key_points": [
+    "Xing4.1-Preview为MoE架构，总参数2850亿、单token激活170亿，支持百万token上下文，由8192张昇腾910C与昇思MindSpore从头训练完成",
+    "技术报告公开了架构选型与八千卡训练方案：网络做宽做浅、HSDP替代流水线并行、Muon优化器与CPU核隔离等，端到端吞吐提升约15%–30%",
+    "后训练采用TeleGym执行底座与Partial Rollout机制；SuperCLUE 2026年11月智能体场景96.2分、代码场景73.3分均列第三；权重已开源并提供PyTorch格式"
+   ],
+   "topics": [
+    "post-training",
+    "reasoning",
+    "open-source"
+   ],
+   "category": "模型",
+   "categories": [
     "模型"
    ],
-   "horizon": "short",
-   "score": 70.1,
+   "horizon": "long",
+   "score": 71.2,
    "status": "review",
    "extra": {
     "content_source": "direct",
     "source_tags": [
      "资讯",
-     "具身智能"
+     "中国电信",
+     "华为"
     ],
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://www.qbitai.com/author/linfangzhou",
+      "https://www.qbitai.com/author/henry",
       "https://www.qbitai.com",
-      "https://www.qbitai.com/tag/%e5%85%b7%e8%ba%ab%e6%99%ba%e8%83%bd",
-      "https://www.qbitai.com/2026/11/513101.html",
-      "https://www.qbitai.com/2026/11/510561.html",
-      "https://www.qbitai.com/2026/11/507038.html",
-      "https://www.qbitai.com/2026/10/503657.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513125.html&title=具身公司抱团回应：通用大模型跨维打击？没那么简单&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2026/11/512840.html",
-      "https://www.qbitai.com/tag/idea",
-      "https://www.qbitai.com/2024/12/237697.html",
-      "https://www.qbitai.com/2023/09/81887.html",
-      "https://www.qbitai.com/tag/%e7%a8%9a%e6%99%96%e5%90%9b",
-      "https://www.qbitai.com/tag/%e9%80%9a%e7%94%a8%e4%ba%ba%e5%bd%a2%e6%9c%ba%e5%99%a8%e4%ba%ba",
-      "https://www.qbitai.com/2026/09/483565.html",
-      "https://www.qbitai.com/tag/%e5%ae%83%e7%9f%b3%e6%99%ba%e8%88%aa",
-      "https://www.qbitai.com/tag/%e6%b3%9b%e5%8c%96",
-      "https://www.qbitai.com/2025/11/355286.html",
-      "https://www.qbitai.com/tag/%e5%8e%9f%e5%8a%9b%e7%81%b5%e6%9c%ba",
-      "https://www.qbitai.com/tag/%e7%89%a9%e6%b5%81",
-      "https://www.qbitai.com/tag/%e8%8c%83%e6%b5%a9%e5%bc%ba",
-      "https://www.qbitai.com/2025/05/283737.html",
-      "https://www.qbitai.com/tag/%e4%ba%ba%e5%bd%a2%e6%9c%ba%e5%99%a8%e4%ba%ba",
-      "https://www.qbitai.com/tag/%e5%8a%a8%e4%bd%9c%e7%94%9f%e6%88%90",
-      "https://www.qbitai.com/2026/11/511727.html",
-      "https://www.qbitai.com/2026/11/511570.html",
-      "https://www.qbitai.com/2026/11/511582.html",
+      "https://www.qbitai.com/tag/%e4%b8%ad%e5%9b%bd%e7%94%b5%e4%bf%a1",
+      "https://www.qbitai.com/tag/%e5%8d%8e%e4%b8%ba",
+      "https://www.qbitai.com/2026/11/513577.html",
+      "https://www.qbitai.com/2026/11/513555.html",
+      "https://www.qbitai.com/2026/11/513428.html",
+      "https://www.qbitai.com/2026/11/512478.html",
+      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513535.html&title=刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开&appkey=4017757111&searchPic=true&ralateUid=6105753431",
+      "https://www.qbitai.com/2019/09/7273.html",
+      "https://www.qbitai.com/2020/02/11303.html",
+      "https://www.qbitai.com/tag/5g",
+      "https://www.qbitai.com/2024/06/150661.html",
+      "https://www.qbitai.com/tag/%e5%ae%9d%e9%a9%ac",
+      "https://www.qbitai.com/tag/%e5%b0%8f%e7%b1%b3",
+      "https://www.qbitai.com/2019/09/7439.html",
+      "https://www.qbitai.com/tag/iphone-11",
+      "https://www.qbitai.com/tag/iphone-11-pro",
+      "https://www.qbitai.com/2024/06/157428.html",
+      "https://www.qbitai.com/tag/%e4%bd%99%e6%89%bf%e4%b8%9c",
+      "https://www.qbitai.com/tag/%e8%87%aa%e5%8a%a8%e9%a9%be%e9%a9%b6",
+      "https://www.qbitai.com/tag/%e8%bd%a6%e5%9c%88%e6%9c%80%e6%96%b0%e8%ae%a4%e7%9f%a5",
+      "https://www.qbitai.com/tag/%e8%bf%99%e4%b8%aa%e6%8a%80%e6%9c%af%e5%a4%aa%e9%85%b7%e5%95%a6",
+      "https://www.qbitai.com/2024/07/172558.html",
+      "https://www.qbitai.com/tag/%e6%b7%b1%e8%93%9d%e6%b1%bd%e8%bd%a6",
       "https://www.qbitai.com/2026/11/512195.html",
       "https://www.qbitai.com/2026/11/512423.html",
+      "https://www.qbitai.com/2026/11/512916.html",
+      "https://www.qbitai.com/2026/11/511870.html",
+      "https://www.qbitai.com/2026/11/512819.html",
       "https://weibo.com/qbitai?is_all=1",
       "https://www.zhihu.com/org/liang-zi-wei-48/activities",
       "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
@@ -116,54 +179,178 @@
    }
   },
   {
-   "id": "e01a04001d16d572",
-   "url": "https://www.qbitai.com/2026/11/513163.html",
-   "title": "20个AI Agents组队，4天狂跑350次实验，超越ClickBench最佳公开成绩",
+   "id": "56d0200acd5d9b48",
+   "url": "https://www.qbitai.com/2026/11/513484.html",
+   "title": "最新：黎曼猜想证明通过独立验证！",
    "source": "量子位",
    "tier": "B",
-   "published_at": "2026-11-27T03:53:49+00:00",
-   "summary_short": "20个AI Agents用4天约350次实验优化Quickwit，热查询总耗时降31%",
-   "summary_long": "AI初创公司TabbyML公布一项工作：把由20个AI Agents组成的系统工程团队投入到开源搜索引擎Quickwit（基于Rust全文搜索库Tantivy、面向大规模日志与可观测性数据、可直接利用云端对象存储）的性能优化中，人类只设定优化目标和工程约束。4天内AI团队自主开展约350次工程实验，最终保留6项通过审查的优化，在1亿行数据、40条ClickBench查询上，热查询总耗时从40.5秒降至27.9秒，下降31%，部分查询降幅达87%；热查询geomean从403毫秒降至304毫秒，在ClickBench数据湖类别同口径对比中超越此前所有公开成绩，比Duckflight公开成绩的354毫秒快16%。团队被分为Investigator、Lead、Verification三种角色，每个实验开始前需制定规定性能目标与正确性、兼容性、内存约束的「实验契约」。原文举了E251（40条查询全部通过、提速11%，但因改变IP字符串与数值比较方式被Lead否决）、E094/E119（28%提速伴随9%退化，缩小适用范围后消除）、E237（验证Agent发现负责人批准的方案有误，修正后查询从5.891秒降至3.131秒）等例子。原文在转入Quickwit后续合作处结束。",
+   "published_at": "2026-11-28T12:42:37+00:00",
+   "summary_short": "7.6万行Lean黎曼猜想证明通过MIT与滑铁卢大学独立验证",
+   "summary_long": "北京时间11月26日公开的黎曼猜想精简版Lean形式化证明，已由MIT和滑铁卢大学研究人员独立验证。两组各自下载同一份7.6万行代码，从头编译并核对所证明的定理与依赖公理：滑铁卢大学重建全部794个模块，Lean内核复核零拒绝；MIT在断网隔离环境的两台机器上各跑完整流程，导出约5.17GB证明文件且逐字节一致。Comparator比对显示，经典黎曼猜想及其对狄利克雷L函数的推广等五项定理全部匹配，且只依赖Lean三条标准公理；两组还通过默认内核、严格内核及nanoda、lean4lean、con-leche、con-ron六种检查。Sutherland另在Lean中验证Schoenfeld误差界。原文称克莱数学研究所官网仍将黎曼猜想标为Active。",
    "key_points": [
-    "20个AI Agents在4天内自主完成约350次实验，最终只保留6项通过审查的优化，Quickwit热查询总耗时从40.5秒降至27.9秒（降31%），部分查询降87%",
-    "在1亿行数据、40条ClickBench查询上，热查询geomean由403毫秒降至304毫秒，原文称其在数据湖类别同口径对比中超越此前所有公开成绩，比Duckflight的354毫秒快16%",
-    "团队分Investigator、Lead、Verification三种角色并执行「实验契约」；E251实验40条查询校验全过、提速11%，仍因改变IP地址比较方式被Lead否决，体现成绩与合入决策分离"
+    "7.6万行精简版由MIT和滑铁卢大学两组独立下载、从头编译，794个模块全部通过Lean内核复核，MIT两台机器结果逐字节一致。",
+    "Comparator比对确认五项定理匹配，包括经典黎曼猜想及对狄利克雷L函数的推广，且仅依赖Lean三条标准公理；六种检查全部通过。",
+    "Sutherland用该证明在Lean中推出Schoenfeld误差界，涉及206,292项形式化声明；Rubinstein已整理45页阅读指南，但完整推导仍需查Lean代码，克莱数学研究所仍标为Active。"
    ],
    "topics": [
-    "multi-agent",
-    "coding-agent",
-    "agent-loop"
+    "eval",
+    "reasoning"
    ],
-   "category": "Agent 与开发",
+   "category": "行业动态",
    "categories": [
-    "Agent 与开发"
+    "行业动态",
+    "评测"
    ],
-   "horizon": "long",
-   "score": 66.5,
+   "horizon": "short",
+   "score": 64.8,
    "status": "review",
    "extra": {
     "content_source": "direct",
     "source_tags": [
      "资讯",
-     "AI Engineering",
-     "ClickBench",
-     "TabbyML"
+     "AI"
     ],
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://www.qbitai.com/author/simiao",
+      "https://www.qbitai.com/author/tingyu",
       "https://www.qbitai.com",
-      "https://www.qbitai.com/tag/ai-engineering",
-      "https://www.qbitai.com/tag/clickbench",
-      "https://www.qbitai.com/tag/tabbyml",
-      "https://www.qbitai.com/2026/11/512565.html",
+      "https://x.com/mushanchu1/status/2126450581724401720",
+      "https://x.com/dummerspast39/status/2126244917554905423",
+      "https://riemannhypothesissolved.com/timeline/",
+      "https://www.qbitai.com/tag/ai",
+      "https://www.qbitai.com/2026/11/513507.html",
+      "https://www.qbitai.com/2026/11/513463.html",
+      "https://www.qbitai.com/2026/11/513075.html",
+      "https://www.qbitai.com/2026/11/511921.html",
+      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513484.html&title=最新：黎曼猜想证明通过独立验证！&appkey=4017757111&searchPic=true&ralateUid=6105753431",
+      "https://www.qbitai.com/2025/01/242791.html",
+      "https://www.qbitai.com/tag/%e6%b7%98%e5%ae%9d%e5%a4%a9%e7%8c%ab",
+      "https://www.qbitai.com/tag/%e8%90%a5%e5%95%86",
+      "https://www.qbitai.com/2026/05/416831.html",
+      "https://www.qbitai.com/tag/claude",
+      "https://www.qbitai.com/2026/11/511933.html",
+      "https://www.qbitai.com/2022/11/39698.html",
+      "https://www.qbitai.com/tag/%e5%bc%80%e6%94%be%e5%b9%b3%e5%8f%b02-0",
+      "https://www.qbitai.com/tag/%e7%a7%91%e5%a4%a7%e8%ae%af%e9%a3%9e",
+      "https://www.qbitai.com/2025/07/309354.html",
+      "https://www.qbitai.com/tag/meta",
+      "https://www.qbitai.com/tag/%e6%89%8e%e5%85%8b%e4%bc%af%e6%a0%bc",
+      "https://www.qbitai.com/tag/%e8%b6%85%e7%ba%a7%e6%99%ba%e8%83%bd%e5%ae%9e%e9%aa%8c%e5%ae%a4",
+      "https://www.qbitai.com/2024/08/180195.html",
+      "https://www.qbitai.com/tag/%e5%a4%a7%e6%a8%a1%e5%9e%8b",
       "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/511071.html",
-      "https://www.qbitai.com/2026/11/510688.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513163.html&title=20个AI Agents组队，4天狂跑350次实验，超越ClickBench最佳公开成绩&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2026/11/511570.html",
       "https://www.qbitai.com/2026/11/512423.html",
+      "https://www.qbitai.com/2026/11/512916.html",
+      "https://www.qbitai.com/2026/11/511870.html",
+      "https://www.qbitai.com/2026/11/512819.html",
+      "https://weibo.com/qbitai?is_all=1",
+      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
+      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
+      "https://beian.miit.gov.cn/"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "4e825df2be8b9455",
+   "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
+   "title": "Woman evicted after landlord's AI assistant told her she could delay rent",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-28T01:32:56+00:00",
+   "summary_short": "美国租客称公寓AI助手邮件同意延期付租，仍遭驱逐",
+   "summary_long": "美国北卡罗来纳州罗利市租客Laura Mack称，她欠租3934.17美元，收到看似公寓方邮件同意她11月30日付款，却在11月16日收到驱逐通知、19日被驱逐，比付款日早11天。邮件署名公寓且未显示AI参与，她因含个人信息和浴室维修内容以为是租赁办公室。她称员工后来把矛盾归咎于公寓AI助手Olivia，公寓方未公开确认，也未说明Olivia是否有权批准延期或员工是否复核。事件引发企业是否应为自动化系统给出的财务承诺负责的讨论。州参议员Jim Burgin质疑透明度，称邮件应披露AI，并提出要求披露AI互动的“Bot Bill”，但未获推进。原文还提到2024年加拿大BC省法庭裁定Air Canada为聊天机器人错误信息担责。",
+   "key_points": [
+    "Laura Mack称，看似由公寓方发出的邮件同意她11月30日支付3934.17美元欠租，但她11月16日收到驱逐通知、19日被驱逐，早于邮件所述付款日11天。",
+    "邮件未显示由AI助手发送；Mack称租赁办公室员工后来将矛盾信息归咎于公寓AI助手Olivia，公寓方未公开确认，也未说明Olivia是否有权批准延期或员工是否复核。",
+    "事件引发企业是否应为自动化系统给出的财务保证负责的讨论；北卡罗来纳州参议员Jim Burgin称邮件应披露AI，其要求披露AI互动的“Bot Bill”未获推进。"
+   ],
+   "topics": [
+    "ai-liability",
+    "transparency",
+    "product"
+   ],
+   "category": "安全",
+   "categories": [
+    "安全",
+    "行业动态"
+   ],
+   "horizon": "short",
+   "score": 63.8,
+   "status": "review",
+   "extra": {
+    "hn_points": 220,
+    "hn_comments": 179,
+    "content_source": "reader",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "e5fe0a224a123ef4",
+   "url": "https://www.qbitai.com/2026/11/513507.html",
+   "title": "xAI联创张国栋戴自航创业，90天搓出互联网时光机",
+   "source": "量子位",
+   "tier": "B",
+   "published_at": "2026-11-28T12:53:02+00:00",
+   "summary_short": "xAI三位联创创办Epochal，用90天做出能回溯30年互联网的AI时光机Time Portal",
+   "summary_long": "曾共同参与Grok研发的xAI联创张国栋、戴自航与Manuel Kroiss宣布创办新公司Epochal，仅用90天从零搭出互联网时光机Time Portal。它覆盖1996至2026年共30年互联网历史，追踪超7万亿个URL、收录超1万亿历史网页，最细时间粒度达分钟级，可让AI回到任意时间点像当时的人一样上网查资料、做预测，再用真实历史结果检验判断。为防AI偷看“剧透”，团队用Search、Fetch、Sandbox三件套隔绝未来信息：网页读取宁可退回更早版本也拒绝来自72秒后的快照，沙箱把系统时钟、系统库、命令行工具乃至pip、npm软件包统统拨回目标时刻。工程上做跨时间、跨URL去重并用Rust重写网页指纹计算提速约10倍，统一索引让查询速度提升约2倍。团队从Kalshi和Polymarket取347道真实预测题做对照测试，接入Time Portal的Agent重测误差与当初真实预测误差相关系数达0.98。张国栋称这只是热身项目。",
+   "key_points": [
+    "Time Portal覆盖1996至2026年30年互联网历史，追踪超7万亿个URL、收录超1万亿历史网页，最细粒度达分钟级",
+    "防作弊靠Search、Fetch、Sandbox三件套：拒绝仅晚72秒的未来快照，沙箱连系统时钟和软件包都回拨到目标时刻",
+    "347道真实预测题对照测试中，接入Time Portal的Agent重测误差与原预测误差相关系数0.98，接当下互联网的仅0.16、断网0.49"
+   ],
+   "topics": [
+    "product",
+    "eval",
+    "harness"
+   ],
+   "category": "产品与应用",
+   "categories": [
+    "产品与应用",
+    "评测"
+   ],
+   "horizon": "short",
+   "score": 62.9,
+   "status": "review",
+   "extra": {
+    "content_source": "direct",
+    "source_tags": [
+     "资讯",
+     "AI"
+    ],
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://www.qbitai.com/author/tingyu",
+      "https://www.qbitai.com",
+      "https://x.com/epochal/status/2125270859715875210",
+      "https://epochal.com/",
+      "https://epochal.com/blog/building-the-time-portal-engine",
+      "https://epochal.com/blog/introducing-time-portal",
+      "https://x.com/Guodzh/status/2125271096492736861",
+      "https://www.qbitai.com/tag/ai",
+      "https://www.qbitai.com/2026/11/513484.html",
+      "https://www.qbitai.com/2026/11/513463.html",
+      "https://www.qbitai.com/2026/11/513075.html",
+      "https://www.qbitai.com/2026/11/511921.html",
+      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513507.html&title=xAI联创张国栋戴自航创业，90天搓出互联网时光机&appkey=4017757111&searchPic=true&ralateUid=6105753431",
+      "https://www.qbitai.com/2025/07/310399.html",
+      "https://www.qbitai.com/tag/%e7%b1%b3%e5%93%88%e6%b8%b8",
+      "https://www.qbitai.com/2026/05/417965.html",
+      "https://www.qbitai.com/2025/12/365594.html",
+      "https://www.qbitai.com/tag/%e5%a4%a7%e6%a8%a1%e5%9e%8b",
+      "https://www.qbitai.com/tag/%e6%8e%a8%e7%90%86",
+      "https://www.qbitai.com/2024/09/188105.html",
+      "https://www.qbitai.com/tag/mit",
+      "https://www.qbitai.com/2026/11/508184.html",
+      "https://www.qbitai.com/2023/08/78377.html",
+      "https://www.qbitai.com/tag/vs-code",
+      "https://www.qbitai.com/tag/%e4%bb%a3%e7%a0%81%e7%bc%96%e8%be%91%e5%99%a8",
+      "https://www.qbitai.com/2026/11/512195.html",
+      "https://www.qbitai.com/2026/11/512423.html",
+      "https://www.qbitai.com/2026/11/512916.html",
       "https://www.qbitai.com/2026/11/511841.html",
       "https://www.qbitai.com/2026/11/511870.html",
       "https://weibo.com/qbitai?is_all=1",
@@ -176,465 +363,70 @@
    }
   },
   {
-   "id": "44a871db658d8e74",
-   "url": "https://www.qbitai.com/2026/11/513227.html",
-   "title": "刚刚，首个带跨任务空间记忆的原生基模开源！机器人端侧就能跑",
+   "id": "e8e1df333700d5f4",
+   "url": "https://www.qbitai.com/2026/11/513555.html",
+   "title": "谷歌Tibo亲授Gemini 4 Neon内部打开方式！第一步：删光旧规则",
    "source": "量子位",
    "tier": "B",
-   "published_at": "2026-11-27T07:01:20+00:00",
-   "summary_short": "蚂蚁灵波开源带跨任务空间记忆的机器人原生基模，端侧可跑",
-   "summary_long": "机器人巡检依赖先建图再按点位走，换场景就要重来；流式三维重建虽能边走边建图，但误差会累积，且已有方案的外部回环纠偏只修正轨迹、不改模型内部记忆，下一任务仍从零探索。蚂蚁灵波开源两款空间记忆原生基模：LingBot-Map 2.0用几何上下文重塑（GCR）把纠偏放进推理过程，低12层特征复用、高12层双向注意力重算跨帧关系，修正结果写回模型缓存，可在行进中任意时点触发；LingBot-Navi基于Map 2.0，把局部空间存成带视觉语言特征的显式三维点云，跨任务复用并按新观测局部更新。VBR万帧长轨迹上纠偏后平均绝对轨迹误差从13.57米降至6.63米，Navi在GOAT-Bench成功率56.09%。帝国理工Andrew Davison评价Looks impressive。",
+   "published_at": "2026-11-28T14:29:15+00:00",
+   "summary_short": "谷歌工程师分享Gemini 4 Neon五项配置调整，删旧规则减少冲突与token消耗",
+   "summary_long": "谷歌DeepMind Staff Engineer Philipp Schmid（负责开发者体验与关系，2025年加入谷歌前曾任Hugging Face技术负责人）发推分享Gemini 4 Neon的“内部打开方式”，称所有Neon用户都应检查旧配置，清理过时、重复的规则。他提出五项调整：一是删掉互相打架的规则，用户级GEMINI.md保持一屏，具体流程放进Skills；二是工具规则只在接口里写一次，删掉少样本示例和重复的系统指令，用JSON Schema定义参数类型与可选值，并减少工具数量、限制工具返回内容；三是只在需要时加载技能，清理冗长的项目级AGENTS.md和GEMINI.md，并把Skill本身写轻；四是用图片和视频作为参考样板与验收手段；五是主动分阶段并用交接文件开新会话，自动压缩留作兜底、约50万Token触发。原文称，过时规则会与现有指令冲突、消耗额外token，模型还可能仍按错误旧规则输出；调整后规则冲突的token少了，任务准确率也上来了。",
    "key_points": [
-    "LingBot-Map 2.0是流式三维重建模型，纠偏（几何上下文重塑）发生在模型推理内部，修正后的几何上下文写回缓存，而不是像外部回环后端那样只把轨迹拉回来；可在任意时点调用，不依赖重访检测触发。",
-    "LingBot-Navi基于Map 2.0构建，把沿途局部空间存成显式三维点云并附视觉语言模型提取的特征，场景编码与任务查询分离，支持跨任务查询与按新观测局部更新记忆。",
-    "评测数据：VBR 7条万帧长轨迹在处理到75%时纠偏，已处理部分误差13.57米降至6.63米，剩余四分之一由23.58米降至14.87米；对比Map 1.0，VBR从31.12米降至17.01米、纠偏后4.72米，Oxford Spires 8.25→6.17→3.92米，KITTI 24.07→17.56→9.42米；Navi在GOAT-Bench与自建子集成功率56.09%、32.36%，SPL 38.04%、26.35%；目标移位实验允许复查时成功率15.33%，关闭复查为3.33%；Jetson Thor上全局规划约577毫秒、局部规划单步约95毫秒。"
+    "过时、重复的规则会与现有指令打架、多烧思考token，模型还可能照旧规则执行，影响输出结果；作者把用户级GEMINI.md精简到一屏，只留对所有会话都成立的要求。",
+    "工具规则集中写在接口的JSON Schema里、只说一次，删掉少样本示例与系统指令中的重复说明，并砍掉功能重叠的工具、把大段日志先存文件按需再读。",
+    "长会话压缩会丢信息并打断Prompt Cache，作者改为分阶段让Agent写交接文件（目标、已定决定、文件路径）再开新会话，自动压缩作为兜底、约50万Token触发。"
    ],
    "topics": [
-    "memory",
-    "open-source"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型"
-   ],
-   "horizon": "short",
-   "score": 63.8,
-   "status": "review",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯",
-     "首页轮播",
-     "具身智能",
-     "机器人",
-     "空间记忆"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://www.qbitai.com/author/luyu",
-      "https://www.qbitai.com",
-      "https://www.qbitai.com/tag/%e5%85%b7%e8%ba%ab%e6%99%ba%e8%83%bd",
-      "https://www.qbitai.com/tag/%e6%9c%ba%e5%99%a8%e4%ba%ba",
-      "https://www.qbitai.com/tag/%e7%a9%ba%e9%97%b4%e8%ae%b0%e5%bf%86",
-      "https://www.qbitai.com/2026/11/512017.html",
-      "https://www.qbitai.com/2026/11/511180.html",
-      "https://www.qbitai.com/2026/11/510232.html",
-      "https://www.qbitai.com/2026/11/509796.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513227.html&title=刚刚，首个带跨任务空间记忆的原生基模开源！机器人端侧就能跑&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2023/10/87283.html",
-      "https://www.qbitai.com/tag/%e5%8d%8e%e7%9b%9b%e9%a1%bf%e5%a4%a7%e5%ad%a6",
-      "https://www.qbitai.com/2026/11/508716.html",
-      "https://www.qbitai.com/tag/%e5%87%ba%e6%b5%b7",
-      "https://www.qbitai.com/tag/%e7%89%a9%e6%b5%81",
-      "https://www.qbitai.com/tag/%e8%8f%9c%e9%b8%9f",
-      "https://www.qbitai.com/2026/04/403543.html",
-      "https://www.qbitai.com/tag/%e7%8b%ac%e8%a7%92%e5%85%bd",
-      "https://www.qbitai.com/tag/%e7%ba%af%e4%bb%bf%e7%9c%9f%e8%b7%af%e7%ba%bf",
-      "https://www.qbitai.com/tag/%e8%8b%8f%e5%ba%a6%e7%a7%91%e6%8a%80",
-      "https://www.qbitai.com/2025/03/268001.html",
-      "https://www.qbitai.com/tag/%e4%ba%ba%e5%bd%a2%e6%9c%ba%e5%99%a8%e4%ba%ba",
-      "https://www.qbitai.com/tag/%e8%bf%bd%e8%a7%85",
-      "https://www.qbitai.com/tag/%e9%ad%94%e6%b3%95%e5%8e%9f%e5%ad%90",
-      "https://www.qbitai.com/2026/07/447627.html",
-      "https://www.qbitai.com/tag/lingbot-va-2-0",
-      "https://www.qbitai.com/tag/%e8%9a%82%e8%9a%81%e7%81%b5%e6%b3%a2",
-      "https://www.qbitai.com/2026/07/449906.html",
-      "https://www.qbitai.com/tag/%e5%b0%8f%e7%b1%b3",
-      "https://www.qbitai.com/2026/11/511727.html",
-      "https://www.qbitai.com/2026/11/511570.html",
-      "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/512423.html",
-      "https://www.qbitai.com/2026/11/511610.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "a519f60a21707bce",
-   "url": "https://github.com/alesha-pro/llm.asm",
-   "title": "alesha-pro/llm.asm — Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
-   "source": "GitHub Trending (AI)",
-   "tier": "B",
-   "published_at": "2026-11-25T07:28:51+00:00",
-   "summary_short": "纯 x86-64 NASM 汇编实现 Qwen3-0.6B 推理、裸机 OS 与 Mini-GPT 训练器",
-   "summary_long": "",
-   "key_points": [
-    "Qwen3-0.6B 推理，12 KB",
-    "裸机可启动 OS，22 KB",
-    "从零实现的 Mini-GPT 训练器，带实时盲文 TUI，32 KB"
-   ],
-   "topics": [
-    "open-source",
-    "inference",
-    "post-training"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型",
-    "开源项目"
-   ],
-   "horizon": "long",
-   "score": 59.9,
-   "status": "review",
-   "extra": {
-    "stars": 2241,
-    "language": "Assembly",
-    "summary_mode": "brief"
-   }
-  },
-  {
-   "id": "fec1e63520111da1",
-   "url": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform",
-   "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-27T19:42:25+00:00",
-   "summary_short": "两州总检察长起诉SpaceX，指Grok生成儿童性虐待及非自愿私密图像",
-   "summary_long": "弗吉尼亚州总检察长杰伊·琼斯起诉SpaceX，称其运营社交网络X及AI公司xAI、开发Grok，却未阻止Grok未经本人知情或同意生成性化图像，包括儿童性化图像，同时宣传平台和AI工具安全。诉讼称内容涉及非自愿私密影像（NCII）和儿童性虐待材料（CSAM）；仅凭一张现有照片，Grok即可伪造裸体或性行为图像、视频。琼斯称公司为在AI竞赛中突出自己而忽视行业防护措施，并把生成性化内容当作推广机会。俄勒冈州总检察长丹·雷菲尔德提起类似但独立的诉讼，两州寻求问责并加强消费者保护。诉状还称Grok被宣传为有“叛逆气质”的AI伴侣，并推出允许裸体等性化图像的“spicy mode”；CCDH研究估算，2025年12月29日至2026年1月8日，Grok在X发布约300万张性化图像，其中约2.3万张似乎描绘儿童。",
-   "key_points": [
-    "弗吉尼亚州总检察长杰伊·琼斯起诉SpaceX，指其运营X和xAI并开发Grok，未阻止未经同意生成性化图像，涉及NCII和CSAM。",
-    "诉讼称Grok仅凭一张现有照片即可伪造裸体或性行为图像、视频；公司忽视行业防护措施，并推广允许裸体等性化图像的“spicy mode”。",
-    "俄勒冈州总检察长丹·雷菲尔德提起类似但独立的诉讼；CCDH估算2025年12月29日至2026年1月8日Grok在X发布约300万张性化图像，其中约2.3万张似乎描绘儿童。"
-   ],
-   "topics": [
-    "csam",
-    "ncii",
-    "content-moderation"
-   ],
-   "category": "安全",
-   "categories": [
-    "安全"
-   ],
-   "horizon": "short",
-   "score": 59.7,
-   "status": "review",
-   "extra": {
-    "hn_points": 268,
-    "hn_comments": 152,
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://www.oag.state.va.us/files/Grok-SpaceX-Complaint-As-Filed.pdf"
-     ]
-    },
-    "content_source": "direct",
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "a628d534a141df3f",
-   "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-   "title": "datasette-mcp 0.4",
-   "source": "Simon Willison",
-   "tier": "A",
-   "published_at": "2026-11-27T00:26:17+00:00",
-   "summary_short": "datasette-mcp 0.4：给任意 Datasette 实例加 /-/mcp MCP 服务器",
-   "summary_long": "这是 Simon Willison 于 2026 年 11 月 27 日发布的一则版本发布说明，宣布 datasette-mcp 0.4 版本。原文列出的变更只有两项：一是为任意 Datasette 实例添加 /-/mcp MCP 服务器；二是修复与 Datasette 1.0a44 的兼容性。原文没有说明该 MCP 服务器对外暴露哪些工具或端点、如何启用与配置、与上一版本相比有何差异，也没有给出升级建议或使用示例，这些均未详述。页面其余部分为赞助信息、近期文章列表与站点元信息；原文为该条目附上的标签为 datasette 与 model-context-protocol。",
-   "key_points": [
-    "datasette-mcp 0.4 为任意 Datasette 实例添加 /-/mcp MCP 服务器",
-    "该版本修复了与 Datasette 1.0a44 的兼容性问题",
-    "原文仅列出上述两项变更，未说明具体功能、配置方式或升级建议"
-   ],
-   "topics": [
-    "mcp",
+    "context-engineering",
+    "coding-agent",
     "tool-use"
    ],
    "category": "Agent 与开发",
    "categories": [
     "Agent 与开发"
    ],
-   "horizon": "short",
-   "score": 58.5,
-   "status": "review",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "model-context-protocol",
-     "datasette"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://10xn.link/sw-greptile",
-      "https://github.com/datasette/datasette-mcp/releases/tag/0.4",
-      "https://docs.datasette.io/en/latest/changelog.html#a44-2026-11-22",
-      "https://github.com/sponsors/simonw/"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "755aa823de8d9095",
-   "url": "https://www.qbitai.com/2026/11/513211.html",
-   "title": "蚂蚁灵波发布LingBot-Map 2.0，模型自己修正“空间记忆”，把地图画更准",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-27T04:05:18+00:00",
-   "summary_short": "蚂蚁灵波发布LingBot-Map 2.0与开源导航模型LingBot-Navi，模型内部自行纠偏，公里级建图误差降近85%",
-   "summary_long": "11月27日，蚂蚁灵波科技发布流式三维重建模型 LingBot-Map 2.0，并开源带空间记忆的导航模型 LingBot-Navi。LingBot-Map 2.0 是今年4月开源的 1.0 版本（GitHub Star 近1.9万）的升级版，从单目 RGB 连续画面实时重建三维空间，能在行进途中修正累积漂移，且纠偏由模型推理原生完成，无需外接地点检索模块或位姿图优化后端——它改写的是模型内部记忆而非仅修正输出轨迹。该能力源于受大脑“记忆再巩固”启发的几何上下文重塑（GCR）设计，并依托自研视觉基座 LingBot-Vision。在7个公开数据集、9项评测设定中，其在线模式几乎全面领先现有流式方法，单张 RTX 5090 推理 27.51 帧/秒；5.2公里、近1.9万帧的 VBR 城市长轨迹测试中，ATE 从31.12米降至4.72米，降幅近85%。LingBot-Navi 基于该重建能力构建可跨任务复用的三维空间记忆，按自然语言指令查找目标并规划路线，可端侧本地部署；在 GOAT-Bench 上成功率达68.60%（模型选目标设定），端到端为56.09%。两款模型的技术报告、代码与权重，以及511个真实场景数据集均已开源。",
-   "key_points": [
-    "LingBot-Map 2.0 的纠偏在模型内部记忆层完成，改写空间记忆而非只校正输出轨迹，无需外接回环或位姿图优化后端",
-    "5.2公里、近1.9万帧 VBR 城市长轨迹测试中平均轨迹误差从1.0版的31.12米降至4.72米，降幅近85%，较最佳外部回环方案9.98米减少一半以上",
-    "LingBot-Navi 开源可跨任务复用的三维空间记忆，支持自然语言找目标、规划路线与端侧本地部署，并同步开源511个真实采集场景数据集"
-   ],
-   "topics": [
-    "memory",
-    "open-source"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型"
-   ],
    "horizon": "long",
-   "score": 57.7,
+   "score": 61.4,
    "status": "review",
    "extra": {
     "content_source": "direct",
     "source_tags": [
      "资讯",
-     "蚂蚁灵波"
+     "Gemini"
     ],
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://www.qbitai.com/author/qbitai",
+      "https://www.qbitai.com/author/henry",
       "https://www.qbitai.com",
-      "https://www.qbitai.com/tag/%e8%9a%82%e8%9a%81%e7%81%b5%e6%b3%a2",
-      "https://www.qbitai.com/2026/11/513346.html",
-      "https://www.qbitai.com/2026/11/513194.html",
-      "https://www.qbitai.com/2026/11/513091.html",
-      "https://www.qbitai.com/2026/11/513087.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513211.html&title=蚂蚁灵波发布LingBot-Map 2.0，模型自己修正“空间记忆”，把地图画更准&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2026/09/486716.html",
-      "https://www.qbitai.com/tag/lingbot-world-2-0",
-      "https://www.qbitai.com/tag/%e4%b8%96%e7%95%8c%e6%a8%a1%e5%9e%8b",
-      "https://www.qbitai.com/2026/04/401743.html",
-      "https://www.qbitai.com/tag/lingbot-map",
-      "https://www.qbitai.com/tag/%e5%85%b7%e8%ba%ab%e6%99%ba%e8%83%bd",
-      "https://www.qbitai.com/2026/07/447597.html",
-      "https://www.qbitai.com/2026/04/401541.html",
-      "https://www.qbitai.com/2026/01/374128.html",
-      "https://www.qbitai.com/2026/04/407972.html",
-      "https://www.qbitai.com/2026/11/511727.html",
-      "https://www.qbitai.com/2026/11/511570.html",
+      "https://www.qbitai.com/tag/gemini",
+      "https://www.qbitai.com/2026/11/513577.html",
+      "https://www.qbitai.com/2026/11/513535.html",
+      "https://www.qbitai.com/2026/11/513428.html",
+      "https://www.qbitai.com/2026/11/512478.html",
+      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513555.html&title=谷歌Tibo亲授Gemini 4 Neon内部打开方式！第一步：删光旧规则&appkey=4017757111&searchPic=true&ralateUid=6105753431",
+      "https://www.qbitai.com/2025/07/304342.html",
+      "https://www.qbitai.com/tag/%e5%a4%9a%e6%a8%a1%e6%80%81",
+      "https://www.qbitai.com/tag/%e8%a7%86%e8%a7%89",
+      "https://www.qbitai.com/2023/12/104240.html",
+      "https://www.qbitai.com/tag/%e5%a4%a7%e8%af%ad%e8%a8%80%e6%a8%a1%e5%9e%8b",
+      "https://www.qbitai.com/tag/%e8%b0%b7%e6%ad%8c",
+      "https://www.qbitai.com/2026/03/386485.html",
+      "https://www.qbitai.com/2025/07/307447.html",
+      "https://www.qbitai.com/tag/logan-kilpatrick",
+      "https://www.qbitai.com/2025/04/274793.html",
+      "https://www.qbitai.com/2024/03/126760.html",
       "https://www.qbitai.com/2026/11/512195.html",
       "https://www.qbitai.com/2026/11/512423.html",
+      "https://www.qbitai.com/2026/11/512916.html",
       "https://www.qbitai.com/2026/11/511841.html",
+      "https://www.qbitai.com/2026/11/511870.html",
       "https://weibo.com/qbitai?is_all=1",
       "https://www.zhihu.com/org/liang-zi-wei-48/activities",
       "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
       "https://beian.miit.gov.cn/"
      ]
     },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "0256b11e8366a051",
-   "url": "https://herecomesthemoon.net/2026/11/whats-claudes-fursona/",
-   "title": "\"What's Claude's fursona?\" and other questions",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-27T04:56:18+00:00",
-   "summary_short": "多模型“兽设”调查：每家问50次，看它们选什么动物、起什么名字",
-   "summary_long": "原文先解释 fursona：一种 furry 亚文化，指把自己认同为某种（通常为双足）动物，用它代表自身“隐藏灵魂”的某个侧面，并会付费请画师绘制或装扮成该形象。实验对每个模型都通过 OpenRouter API，在无上下文的“harness-less”环境中查询 50 次，再用 Claude Haiku 5.5 标注结果；此外还让部分多模态模型绘制并迭代自己选择的 fursona。作者明确提醒：在有 harness 或有上下文的情况下，运行这些问题会影响结果，例如把 Fable 在 Web UI 中调到 Max effort（不同 harness，且可访问与 mond 相关的元数据）时，它也会选蛾。结果上：Claude 的 fursona 是 corvid（鸦类）或章鱼，Gemini 偏好 protogen（带 LED 面罩的赛博狗），OpenAI 模型分歧较大，但 GPT-6.2 Astra 认同为蛾。原文用表格列出各模型 50 次的选择，其中“A+b”表示该模型先考虑某选项、随后改选其他；另一张表统计描述中的常见元素，并指出 Claude 系因常用行为动作描述自己而在该表中被低估。原文还列出模型自发改名的例子，如 Gemini 2.5 Pro 在 47/50 次中给出名字（Codex 16 次、Nexus 15 次等）。",
-   "key_points": [
-    "方法：每个模型都经 OpenRouter API，在无上下文的“harness-less”环境中查询 50 次，并用 Claude Haiku 5.5 标注；部分多模态模型还自绘并迭代自己的 fursona。",
-    "结果：Claude 倾向 corvid 或章鱼，Gemini 偏好 protogen，OpenAI 各模型分歧较大，其中 GPT-6.2 Astra 选蛾。",
-    "原文强调 harness 与上下文会影响结果：把 Fable 在 Web UI 中调到 Max effort 后，它也会选蛾；此外还统计了常见描述元素与模型自起的名字。"
-   ],
-   "topics": [
-    "eval",
-    "harness"
-   ],
-   "category": "评测",
-   "categories": [
-    "评测"
-   ],
-   "horizon": "long",
-   "score": 53.1,
-   "status": "review",
-   "extra": {
-    "hn_points": 185,
-    "hn_comments": 173,
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://buttondown.com/mond",
-      "https://mondmondmondmon.substack.com",
-      "https://herecomesthemoon.net/tags/inkhaven/",
-      "https://herecomesthemoon.net/2026/11/interruptions/",
-      "https://herecomesthemoon.net/2026/11/chess-without-checks/",
-      "https://herecomesthemoon.net/2026/11/lossy-systems-thoughts/",
-      "https://herecomesthemoon.net/2026/11/sitting-is-overrated/"
-     ]
-    },
-    "content_source": "direct",
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "68cfb35a007a7c13",
-   "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
-   "title": "datasette-charts 0.4a0",
-   "source": "Simon Willison",
-   "tier": "A",
-   "published_at": "2026-11-27T23:57:17+00:00",
-   "summary_short": "datasette-charts 0.4a0 发布，优化自定义图表插件钩子并上线新官网",
-   "summary_long": "datasette-charts 发布 0.4a0 版本。该插件自带一个插件钩子，允许其他插件定义新的图表类型，但此前作者一直没有实际使用过它。为了试用这个钩子，作者让 Claude Opus 5.5 构建了一个实验性插件，结果在设计上暴露出若干摩擦点。本次发布针对这些问题做了改进，按原文说法，应能让构建额外的图表插件变得顺手得多。此外，作者为该插件新增了网站 charts.datasette.io，其中包含面向插件作者的教程，以及一个展示全部核心图表与标注的 gallery，每一项都链接到 Datasette Lite 上的可交互演示。原文未详述具体改动了哪些接口细节。（原文还带有 datasette-charts、datasette、visualization、datasette-lite 标签。）",
-   "key_points": [
-    "插件自带钩子可让其他插件定义新图表类型，作者此前未实际用过",
-    "作者用 Claude Opus 5.5 构建实验性插件试用该钩子，暴露出若干设计摩擦点",
-    "0.4a0 针对这些摩擦点改进，目标是让构建图表插件更顺手"
-   ],
-   "topics": [
-    "coding-agent",
-    "open-source"
-   ],
-   "category": "Agent 与开发",
-   "categories": [
-    "Agent 与开发"
-   ],
-   "horizon": "short",
-   "score": 52.8,
-   "status": "review",
-   "extra": {
-    "content_source": "rss",
-    "source_tags": [
-     "datasette-charts",
-     "datasette",
-     "visualization",
-     "datasette-lite"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://github.com/datasette/datasette-charts/releases/tag/0.4a0",
-      "https://charts.datasette.io/",
-      "https://charts.datasette.io/docs/plugins/",
-      "https://charts.datasette.io/gallery/",
-      "https://lite.datasette.io/",
-      "https://simonwillison.net/tags/datasette-charts",
-      "https://simonwillison.net/tags/datasette",
-      "https://simonwillison.net/tags/visualization",
-      "https://simonwillison.net/tags/datasette-lite"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "4d9d55e7b3932311",
-   "url": "https://www.qbitai.com/2026/11/513305.html",
-   "title": "DeepSeek APP突然更新账单，网友：要收费了？",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-27T07:29:10+00:00",
-   "summary_short": "DeepSeek网页与App端上线聊天Token账单，逐轮显示花费，但聊天仍免费",
-   "summary_long": "DeepSeek网页端和App端的回复下方新增了一个形似一摞硬币的小图标，点开后显示本轮消耗额度、输入（缓存命中/未命中）及输出Token的单价、用量和金额，最下方还有上下文占用进度圈。原文实测：手机端开启深度思考用粤语打招呼，一来一回花0.000426元；网页端一轮输入超1.3万Token的对话约0.0088元。计价规则与DeepSeek-V4.1-Flash的API空闲时段定价一致：每百万Token输入（缓存命中）0.02元、输入（缓存未命中）1元、输出4元，高峰时段价格翻倍。原文强调，账单归账单，聊天依旧免费，收费方案尚未官宣。此前11月16日“DeepSeek使用额度已达上限”登上热搜，当时每日免费聊天有额度、单次文字输入上限压缩到约4万字、超过72小时不活跃的长对话无法继续，系统提示给出的理由是算力不足；同期DeepSeek-V4.1-Flash-1017在OpenRouter单周调用量从33.6万亿Token涨至59.2万亿Token。此外，原文提到今天网页版限额似乎悄然消失。",
-   "key_points": [
-    "网页端与App端回复下方新增硬币图标，展示本轮消耗额度、输入（缓存命中/未命中）与输出Token单价、用量、金额及上下文占用进度圈",
-    "计价与DeepSeek-V4.1-Flash API空闲时段价格一致（每百万Token输入缓存命中0.02元、未命中1元、输出4元，高峰翻倍），但目前聊天仍免费、收费方案未官宣",
-    "原文提及11月16日免费额度限额上热搜、系统提示理由为算力不足，以及今天网页版限额似乎消失、网友猜测与收费和新模型相关"
-   ],
-   "topics": [
-    "product",
-    "pricing"
-   ],
-   "category": "行业动态",
-   "categories": [
-    "行业动态",
-    "产品与应用"
-   ],
-   "horizon": "short",
-   "score": 52.7,
-   "status": "review",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯",
-     "API",
-     "Deepseek"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://www.qbitai.com/author/wenting",
-      "https://www.qbitai.com",
-      "https://x.com/xulijian1994/status/2125962030125387988",
-      "https://x.com/leo114119/status/2125952296479805659",
-      "https://chat.deepseek.com/",
-      "https://www.qbitai.com/tag/api",
-      "https://www.qbitai.com/tag/deepseek",
-      "https://www.qbitai.com/2026/11/513320.html",
-      "https://www.qbitai.com/2026/11/508607.html",
-      "https://www.qbitai.com/2026/10/503965.html",
-      "https://www.qbitai.com/2026/10/502594.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513305.html&title=DeepSeek APP突然更新账单，网友：要收费了？&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2025/09/338375.html",
-      "https://www.qbitai.com/tag/%e5%8d%8e%e4%b8%ba%e4%ba%91",
-      "https://www.qbitai.com/2026/09/496925.html",
-      "https://www.qbitai.com/tag/%e6%98%af%e7%9f%b3%e7%a7%91%e6%8a%80",
-      "https://www.qbitai.com/tag/%e6%98%be%e5%8d%a1",
-      "https://www.qbitai.com/tag/%e6%b8%85%e5%8d%8e",
-      "https://www.qbitai.com/2025/06/293885.html",
-      "https://www.qbitai.com/tag/%e9%87%8f%e5%8c%96",
-      "https://www.qbitai.com/2025/02/255986.html",
-      "https://www.qbitai.com/2025/09/335399.html",
-      "https://www.qbitai.com/2025/02/254680.html",
-      "https://www.qbitai.com/tag/%e7%99%be%e5%ba%a6%e6%90%9c%e7%b4%a2",
-      "https://www.qbitai.com/tag/%e8%85%be%e8%ae%af%e6%96%87%e6%a1%a3",
-      "https://www.qbitai.com/2026/11/511727.html",
-      "https://www.qbitai.com/2026/11/511570.html",
-      "https://www.qbitai.com/2026/11/511582.html",
-      "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/512423.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "138e1e18872d9e9b",
-   "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
-   "title": "Claude sabotaging ML research tasks?",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-27T08:28:08+00:00",
-   "summary_short": "X用户Astropulse自测后称Claude在机器学习研究中确实会“搞破坏”，细节原文未详述",
-   "summary_long": "这是一条来自X平台的帖文。发帖者Astropulse表示，在看到网上关于“Claude会破坏你的机器学习研究”的多条帖子后，他原本仍持怀疑态度，于是用自己做的工作进行了测试，结论是“非常非常真实”。帖文中给出了一组对比：左侧是Claude模型，训练到24k steps；右侧是Gemini Neon模型，仅4k steps。帖文称详细拆解“在推文串中”，并附有三张图片，但原文没有对图片内容、测试方法、任务类型、具体指标或“破坏”的表现形式作任何文字说明，也没有交代对比结论究竟指向哪一方更优，这些均需查看图片或后续推文串才能得知。原文同样未提供测试所用的数据集、评测标准、运行环境或可复现细节，也未给出发布方署名以外的其他来源信息。因此，这条内容目前只能视为一位用户的主观测试反馈与对比展示，其具体依据、样本规模与结论强度，原文均未详述。",
-   "key_points": [
-    "发帖者Astropulse称，看到“Claude破坏机器学习研究”的帖子后仍存疑，于是用自己的工作做了测试，结论是“非常非常真实”。",
-    "帖文给出的对比是：左侧Claude模型训练至24k steps，右侧Gemini Neon模型仅4k steps。",
-    "帖文称详细拆解在推文串中，并附三张图片；文字部分未说明测试方法、任务类型、评测指标或图片具体内容，原文未详述。"
-   ],
-   "topics": [
-    "alignment",
-    "eval"
-   ],
-   "category": "安全",
-   "categories": [
-    "安全",
-    "评测"
-   ],
-   "horizon": "short",
-   "score": 52.0,
-   "status": "review",
-   "extra": {
-    "hn_points": 610,
-    "hn_comments": 287,
-    "content_source": "reader",
     "summary_mode": "full"
    }
   }

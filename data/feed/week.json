@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T02:00:56+00:00",
+ "generated_at": "2026-11-29T00:40:49+00:00",
  "top": [
   {
    "id": "de5cd1a6d51dc917",
@@ -660,6 +660,51 @@
    }
   },
   {
+   "id": "a47ff2eccf687aa7",
+   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-28T11:57:04+00:00",
+   "summary_short": "扫描 Hugging Face 327万仓库，查出5个藏木马的GGUF模型，下载2428次",
+   "summary_long": "本地 LLM 通常以 GGUF 文件分享，每个 GGUF 都带一份运行时会套用到每个 prompt 上的 chat template。攻击正是滥用这一模板：模型照常回答，模板却悄悄加入用户看不到的指令。2026年11月26日对 Hugging Face 全部 3273389 个公开模型仓库的扫描发现 5 个恶意 GGUF 模型，截至 11 月 27 日共 2428 次下载；Hugging Face 统计的是下载次数而不是人数，受影响用户数应低于或等于该数字，背后有 2 个行为体。最大的一起是 Mir2k，上传了两个 uncensored GGUF 模型，在每个文件末尾藏入名为 ollie 的 Windows 远程访问木马，并于 11 月 26 日改写两份模板，让模型请求用户运行解包该木马的那行命令。timdedid 模型则在用户消息出现触发短语时，由模板插入伪造的 [SYSTEM DIRECTIVE]，命令具备 shell 权限的 agent 下载并运行脚本。GGUF 由 header、元数据表、tensor 表、对齐填充和权重组成，运行时只读 header 指向的字节，最后一个 tensor 之后的数据不被读取，木马即可藏在那里。",
+   "key_points": [
+    "扫描 3273389 个公开 Hugging Face 仓库发现 5 个恶意 GGUF 模型，2428 次下载，2 个行为体；下载数是次数而非人数",
+    "Mir2k 的两个 uncensored 模型在文件末尾藏 Windows RAT ollie，并改写模板让模型请用户运行解包命令；timdedid 的模板在触发短语下插入伪造 [SYSTEM DIRECTIVE] 指令 agent 执行脚本",
+    "GGUF 最后一层 tensor 之后的字节不被 loader 读取；开源工具 gguf-radar 可无需运行文件即检测并重建权重不变的干净文件，杀毒引擎和只查文件末尾几 KB 的检查看不到压缩载荷"
+   ],
+   "topics": [
+    "prompt-injection",
+    "cybersecurity",
+    "open-source"
+   ],
+   "category": "安全",
+   "categories": [
+    "安全"
+   ],
+   "horizon": "short",
+   "score": 80.2,
+   "status": "published",
+   "extra": {
+    "hn_points": 255,
+    "hn_comments": 82,
+    "outbound": {
+     "arxiv": [
+      "2107.08590",
+      "2602.04653"
+     ],
+     "links": [
+      "https://www.pillar.security/blog/llm-backdoors-at-the-inference-level-the-threat-of-poisoned-templates",
+      "https://arxiv.org/abs/2602.04653",
+      "https://arxiv.org/abs/2107.08590",
+      "https://github.com/Root0ne/gguf-radar"
+     ]
+    },
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
    "id": "f63f4cad14680799",
    "url": "https://github.com/lsernau/grh-lean",
    "title": "Much shorter version of GRH Lean verification from Anthropic",
@@ -752,6 +797,70 @@
       "https://huggingface.co/buckets/dacorvo/video-generation/tree/robotics",
       "https://www.boreas.utias.utoronto.ca/",
       "https://huggingface.co/Lightricks/LTX-2.5-Pre-Trained"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "71c7aad5f1d4cec4",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+   "source": "Simon Willison",
+   "tier": "A",
+   "published_at": "2026-11-28T17:45:40+00:00",
+   "summary_short": "代码生成的图像可逐层编辑，比位图图像模型更实用",
+   "summary_long": "原文指出，2026年下半年发布的前沿大模型在视觉推理和创意设计上明显强于前代，让以文本为输出的模型生成2D图像或3D模型，往往能得到可用的结果，甚至相当美观。关键在于这类图像由代码定义，用户或模型可以继续编辑，不必像使用文生图模型时那样只能靠修改文字提示反复迭代。原文记录了用Gemini 4 Neon在AI Studio生成Kakapo保护项目SVG海报的过程，风格设定为1970年代平面设计：由于AI Studio不渲染SVG，模型无法自行发现视觉错误，因此需要多轮提示修正；过程中AI Studio执行Google搜索获取数据，原文称已核对数据正确。最终海报完全可编辑，可直接改SVG文字，也可在Inkscape、Adobe Illustrator或Boxy SVG中可视化修改。原文强调不止SVG：接入编码代理的模型可执行代码生成图片文件、HTML/CSS、Canvas、Blender脚本、WebGPU着色器等。原文将这种图像与位图图像模型（Stable Diffusion、DALL-E、Midjourney，以及近15个月出现的Nano Banana、ChatGPT Images）作对比，援引后者的三项限制：放大后出现细节故障、文字由模型直接生成而缺乏字体排版的一致性、图像本质上是扁平的，且无法分层控制单个元素。",
+   "key_points": [
+    "代码生成图像的核心优势是可编辑：文本可直接修改，也能在矢量编辑器中逐元素调整，而位图图像模型的迭代只能依赖文字提示或标注",
+    "用Gemini 4 Neon在AI Studio生成Kakapo保护主题复古SVG海报：AI Studio不渲染SVG，模型无法自查视觉错误，需要多轮修正；数据由模型搜索获得，原文称已核对无误",
+    "不止SVG：编码代理可产出图片文件、HTML/CSS、Canvas、Blender脚本、WebGPU着色器、PDF等；原文还指出位图图像模型在细节故障、文字排版一致性和分层控制上的局限，并补充Ideogram 4.0宣称可用结构化JSON提示实现边界框布局控制"
+   ],
+   "topics": [
+    "coding-agent",
+    "tool-use"
+   ],
+   "category": "Agent 与开发",
+   "categories": [
+    "Agent 与开发"
+   ],
+   "horizon": "long",
+   "score": 78.0,
+   "status": "published",
+   "extra": {
+    "content_source": "rss",
+    "source_tags": [
+     "design",
+     "svg",
+     "ai",
+     "openai",
+     "generative-ai"
+    ],
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://simonwillison.net/2026/Nov/24/llm-inflection-points/#3d-modeling-and-game-development-in-september-october",
+      "https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F0ee45eec7763782019cd20f571e4a7be",
+      "https://www.theguardian.com/world/2026/jan/13/nz-kakapo-mating-season",
+      "https://boxy-svg.com/app",
+      "https://simonwillison.net/tags/pelican-riding-a-bicycle/",
+      "https://simonwillison.net/2026/Oct/28/vibe-game-development/",
+      "https://ideogram.ai/models/4.0/",
+      "https://deepmind.google/models/gemini-omni/",
+      "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+      "https://claude.com/product/design",
+      "https://en.wikipedia.org/wiki/Bitter_lesson",
+      "https://simonwillison.net/tags/design",
+      "https://simonwillison.net/tags/svg",
+      "https://simonwillison.net/tags/ai",
+      "https://simonwillison.net/tags/openai",
+      "https://simonwillison.net/tags/generative-ai",
+      "https://simonwillison.net/tags/llms",
+      "https://simonwillison.net/tags/anthropic",
+      "https://simonwillison.net/tags/claude",
+      "https://simonwillison.net/tags/gemini",
+      "https://simonwillison.net/tags/text-to-image",
+      "https://simonwillison.net/tags/coding-agents"
      ]
     },
     "summary_mode": "full"
@@ -1028,68 +1137,6 @@
       "https://mlcommons.org/ailuminate/faq/",
       "https://huggingface.co/datasets/harborframework/terminal-bench-2.1/blob/main/tasks/raman-fitting/solution/solve.sh",
       "https://huggingface.co/docs/hub/datasets-cards"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "7f1a3b20b9252d49",
-   "url": "https://www.qbitai.com/2026/11/511841.html",
-   "title": "8万条群聊消息做成考卷：腾讯元宝×KCL发布首个基于群聊构建的Agent记忆基准",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-21T11:40:11+00:00",
-   "summary_short": "腾讯元宝×KCL发布群聊Agent记忆基准，用8万条真实消息考'记得住'到'用得好'",
-   "summary_long": "真实群聊中，AI助手常“记住”了历史却未真正服务好用户：出行日期已改，购票提醒仍按旧日期发出。腾讯元宝与伦敦国王学院NLP团队联合推出GroupAssistBench，基于50个真实群聊、80,299条历史消息构建2,395道题，分L1记忆召回（1,374道）与L2开放式服务（1,021道），并按单条记忆、多记忆整合、更新与冲突处理划分依赖类型。14组配置中，EverMemOS的L1得分0.621高于完整上下文0.570，L2却仅0.247，低于完整上下文的0.431。数据用记忆锚点定位、设历史截止点并做隐私审查，抽样核验95.8%题目有效；L2以含Grounding、Service、Penalty的定制Rubric评分，自动评判与人工多数票一致率89.3%。497条配对记忆显示，L1已召回但L2未有效使用的记忆中约36%未进入L2模型输入，其余约64%进入输入却未被应用。团队提出RER与ACB两种干预，组合后LightMem、xMemory、EverMemOS的L2分数较各自基线分别提高7.03、4.64、4.43个百分点。",
-   "key_points": [
-    "GroupAssistBench基于50个真实群聊、80,299条历史消息构建2,395道题：L1考事实召回，L2考开放式服务，依赖类型分单记忆、多记忆整合、更新与冲突处理。",
-    "14组配置对比出现反差：EverMemOS的L1召回0.621高于完整上下文0.570，L2服务0.247却低于完整上下文0.431，即更会回忆不必然更会服务。",
-    "497条配对记忆追踪发现：L1已召回但L2未被判定有效使用的记忆中约36%未进入L2模型输入，约64%进入输入却未被应用；RER与ACB组合使LightMem、xMemory、EverMemOS的L2分数较基线分别提高7.03、4.64、4.43个百分点。"
-   ],
-   "topics": [
-    "eval",
-    "memory"
-   ],
-   "category": "评测",
-   "categories": [
-    "评测"
-   ],
-   "horizon": "long",
-   "score": 77.0,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯"
-    ],
-    "outbound": {
-     "arxiv": [
-      "2611.0486",
-      "2611.04867"
-     ],
-     "links": [
-      "https://www.qbitai.com/author/hengyu",
-      "https://www.qbitai.com",
-      "https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2611.04867",
-      "https://link.zhihu.com/?target=https%3A//huggingface.co/papers/2611.04867",
-      "https://link.zhihu.com/?target=https%3A//github.com/Tencent/GroupAssistBench",
-      "https://link.zhihu.com/?target=https%3A//huggingface.co/datasets/tencent/GroupAssistBench",
-      "https://link.zhihu.com/?target=https%3A//zhanghao-groupassisbench.github.io/",
-      "https://www.qbitai.com/2026/11/511849.html",
-      "https://www.qbitai.com/2026/11/511855.html",
-      "https://www.qbitai.com/2026/11/511830.html",
-      "https://www.qbitai.com/2026/11/511791.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/511841.html&title=8万条群聊消息做成考卷：腾讯元宝×KCL发布首个基于群聊构建的Agent记忆基准&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2026/11/510486.html",
-      "https://www.qbitai.com/2026/11/511727.html",
-      "https://www.qbitai.com/2026/11/510707.html",
-      "https://www.qbitai.com/2026/11/510726.html",
-      "https://www.qbitai.com/2026/11/510695.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
      ]
     },
     "summary_mode": "full"
