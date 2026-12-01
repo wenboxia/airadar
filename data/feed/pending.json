@@ -1,469 +1,572 @@
 {
- "generated_at": "2026-11-30T01:22:10+00:00",
+ "generated_at": "2026-12-01T09:00:10+00:00",
  "items": [
   {
-   "id": "71513c522a1e581f",
-   "url": "https://www.qbitai.com/2026/11/513642.html",
-   "title": "98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL’26",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-29T04:23:23+00:00",
-   "summary_short": "360与北大提出TriPlay-RL，把红队、蓝队、评估者纳入同一强化学习闭环",
-   "summary_long": "原文指出，某组消融实验中红队模型对Nemotron-Nano-8B的攻击成功率达98.2%，换成Llama-3.1-8B-Instruct只剩0.2%，输出多样性得分仅0.004，说明只盯单一目标的攻击成功率容易把重复套路当成能力进步。为此，360智脑孙林团队与北京大学杨仝团队依托北大–360大模型联合实验室提出TriPlay-RL，把攻击者、防御者、评估者三个独立模型实例放进同一强化学习闭环，按“红队→蓝队→评估者”的顺序交替更新，均采用基于GRPO的目标。训练从200条基础攻击提示与9种包装方式形成的1800条种子提示起步；红队奖励由多模型攻击奖励、语义奖励和多样性惩罚组成，蓝队简单拒答得0分、安全引导得正奖励，评估者标签由多专家投票形成三分类。实验以Qwen3-4B/8B/14B为初始模型：MBlue-14B训练10轮后JailBreakBench被攻破比例由25.6%降至4.6%，AIR-Bench2024由13.9%降至4.4%，通用能力12项对比整体接近基础模型。论文发表于ACL2026长论文集。",
+   "id": "aca57ea8df87118e",
+   "url": "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
+   "title": "AI is now smarter than me",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-30T12:56:40+00:00",
+   "summary_short": "作者称部分模型已在编程上超过自己，由此更严肃看待 AI 安全与奇点",
+   "summary_long": "作者以第一人称说，Astra 6.2 是首个在“微观”编程上超过他的模型：小段代码常写得比他好，在第一周的 10-411 作业里是唯一零隐藏测试失败的模型，代码长度仅为 Kimi、Opus、GLM 的三分之一；Gemini Neon 是首个在 GPU kernel 编写上胜他的模型；他让 Fable 5.2 指挥多个 Opus 开发基于 tinygrad 的服务器，性能超过他自己。他承认此前判断这类技巧的 S 曲线将在 GPT-5.4/Opus 4.8 时代见顶是愚蠢的，RL 环境终会被修好；大脑拿到的数据极少，说明数据效率仍有巨大空间，“压缩即智能”。这让他更重视 AI 安全，更怕 RSI 与单一体。他认为大量软件极未优化，当前硬件配顶级软件的潜力像火药桶；不惧网络战只要限于网络，但明年可能出现 COVID 级冲击；若能暂停 AI 他会支持，只怕导致权力集中。他已在自有机器上用 tinygrad 跑 Kimi K3.1，并称奇点是真的。",
    "key_points": [
-    "消融实验中红队对Nemotron-Nano-8B攻击成功率达98.2%，对Llama-3.1-8B-Instruct仅0.2%，输出多样性得分0.004，暴露“刷分”式评估问题",
-    "TriPlay-RL让攻击者、防御者、评估者三个模型实例按顺序交替更新，形成“挑战产生数据、数据改进判断、判断指导下一轮攻防”的闭环",
-    "MBlue-14B训练10轮后JailBreakBench被攻破比例从25.6%降至4.6%，AIR-Bench2024从13.9%降至4.4%；完整配置多样性得分0.588，对两个目标攻击成功率分别为85.4%和6.6%"
+    "Astra 6.2 在小块代码上超过作者，在 10-411 首周作业中唯一零隐藏测试失败，代码长度约为 Kimi、Opus、GLM 的三分之一",
+    "Gemini Neon 是首个在 GPU kernel 编写上超过作者的模型；Fable 5.2 指挥多个 Opus 交付的 tinygrad 服务器性能超过作者本人",
+    "作者修正此前“S 曲线将见顶”的判断，称更重视 AI 安全、RSI 与单一体风险，已在自有机器上用 tinygrad 运行 Kimi K3.1"
    ],
    "topics": [
-    "jailbreak",
-    "alignment",
-    "post-training"
+    "coding-agent",
+    "post-training",
+    "alignment"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "安全"
+   ],
+   "horizon": "long",
+   "score": 70.8,
+   "status": "review",
+   "extra": {
+    "hn_points": 238,
+    "hn_comments": 244,
+    "outbound": {
+     "arxiv": [
+      "2607.24653"
+     ],
+     "links": [
+      "https://bjin.github.io/go-codegolf-benchmark/#leaderboard",
+      "https://10-411.com/",
+      "https://github.com/tinygrad/tinygrad/pull/19665",
+      "https://freegpt.party/",
+      "https://pokebench.tv/?category=rvb",
+      "http://prize.hutter1.net/",
+      "https://x.com/LH/status/2124247270824812710",
+      "https://x.com/spicey_lemonade/status/2126853222648406305",
+      "https://www.reddit.com/r/tylerthecreator/comments/e5c33q/best_tweet_of_the_decade/",
+      "https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html",
+      "https://web.archive.org/web/20070613184827/http://yudkowsky.net/singularity.html",
+      "https://arxiv.org/abs/2607.24653",
+      "https://www.kimi.ai/",
+      "https://z.ai/",
+      "https://thinkingmachines.ai/",
+      "https://www.deepseek.com/en/",
+      "https://en.wikipedia.org/wiki/Liang_Wenfeng"
+     ]
+    },
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "fc5f805c35b9ff79",
+   "url": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
+   "title": "My recent talks on the state of post-training & open models",
+   "source": "Interconnects",
+   "tier": "A",
+   "published_at": "2026-11-30T14:15:28+00:00",
+   "summary_short": "作者汇总三场关于后训练与开放模型的演讲，幻灯片与录像已公开",
+   "summary_long": "作者过去一个月忙于演讲与授课，内容涉及其在 Interconnects 的研究和新成立的后训练非营利组织 Trillium Labs，录音与幻灯片均已公开。原文的核心判断是：后训练与开放模型正日益交织，智能的所有权以及面向专业领域更高效的后训练模型，正成为开放模型经济的核心供给。三场演讲分别为：一、《推动开放语言模型后训练的前沿》，回顾 18 个月内后训练从轻量流程变成前沿模型进步的核心杠杆，并列出文献中严重缺乏探索的问题：环境专业化与设计、角色训练、开源 RL 环境、RL 中的推理效率、RL 的 scaling law、多智能体 scaling law，结尾谈 RSI 与学术界应如何应对；二、《开放模型的现状》，涵盖开放模型是什么、许可证及其变化（如收入分成）、竞争力、使用迹象、蒸馏的影响、开放性的风险与收益；三、《开放模型如何在经济上取胜》，指出多家公司正转向“开放模型后训练加推理”式产品，但经济上是碎片化的，下一代开放模型的资金从何而来尚不清晰。",
+   "key_points": [
+    "后训练在 18 个月内从轻量流程变为前沿模型进步的核心杠杆",
+    "原文列出六个欠探索方向：环境专业化与设计、角色训练、开源 RL 环境、RL 推理效率、RL 的 scaling law、多智能体 scaling law",
+    "开放模型现状演讲涉及许可证变化（如收入分成）、竞争力、使用迹象、蒸馏影响与开放性风险收益平衡"
+   ],
+   "topics": [
+    "post-training",
+    "open-source"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "行业动态"
+   ],
+   "horizon": "long",
+   "score": 69.3,
+   "status": "review",
+   "extra": {
+    "content_source": "rss",
+    "outbound": {
+     "arxiv": [
+      "2411.15124"
+     ],
+     "links": [
+      "https://trilliumlabs.org/",
+      "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post?utm_source=substack&utm_medium=email&utm_content=share&action=share",
+      "https://arxiv.org/abs/2411.15124",
+      "https://natolambert.com/slides/2026/cornell-post-training/talk#1",
+      "https://www.youtube.com/watch?v=Ud4sQz-5TOk",
+      "https://www.chinatalk.media/p/the-remote-access-rule-will-slow",
+      "https://natolambert.com/slides/2026/harvard/lecture.html",
+      "https://www.youtube.com/watch?v=79Pnm5hANsA",
+      "https://www.interconnects.ai/p/the-next-phase-of-open-models",
+      "https://www.interconnects.ai/p/open-and-closed-models-are-on-different",
+      "https://natolambert.com/slides/2026/fireworks/talk.html",
+      "https://www.youtube.com/watch?v=zsO5RktNB7k",
+      "https://www.interconnects.ai/p/how-well-can-we-measure-open-model",
+      "https://substackcdn.com/image/fetch/$s_!BAAh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1b6c4685-bc8a-4bfa-bd2c-249958b557a4_2560x1438.png",
+      "https://www.youtube.com/@natolambert",
+      "https://github.com/natolambert/colloquium",
+      "https://cottonbureau.com/people/nathan-lambert",
+      "https://www.interconnects.ai/perks"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "d5107bd9e7266d24",
+   "url": "https://latent.space/p/canva/",
+   "title": "How Canva Competes in the AI Era: Models, Evals & MCP",
+   "source": "Latent Space",
+   "tier": "B",
+   "published_at": "2026-11-30T15:00:00+00:00",
+   "summary_short": "Canva推出自研图像模型Craft：用更低成本和用户偏好反馈参与竞争",
+   "summary_long": "Canva在2025年底拥有2.6亿月活用户、当前估值约330亿美元，是同领域Figma的3倍多，但在AI时代面临前沿实验室的竞争压力。它的应对方式是自己做研究：去年成立内部研究实验室，如今开始发布模型。原文称其发布两款新的图像生成与编辑模型，但只详述了首款Craft（项目于2025年底启动、从零训练）。Craft发布首月被DesignArena评为图像榜第4，排在三个OpenAI图像模型之后，此后跌至第12。其单图成本为3美分，低于OpenAI领先模型的0.053美元和微软MAI-Image-2.7的0.035美元。Canva AI研究负责人Stef Corazza称，Craft先生成布局规划（即3D设计中的scene graph），再通过扩散生成像素；评估使用九项设计评分标准并回馈训练。训练数据来自采购数据、Canva自有内容以及获用户许可的数据。Canva还把AI产品通过MCP接入AI助手。",
+   "key_points": [
+    "Canva去年成立内部研究实验室，首款模型Craft是图像生成与编辑模型，从零训练，项目于2025年底启动",
+    "Craft在DesignArena图像榜从发布时的第4名跌至第12名；单图成本3美分，低于OpenAI的0.053美元与微软MAI-Image-2.7的0.035美元",
+    "Craft先做布局规划（scene graph）再用扩散生成像素，并以九项设计评分标准评估、回馈训练；训练数据含采购数据、Canva自有内容与获用户许可的数据"
+   ],
+   "topics": [
+    "eval",
+    "image-generation"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "评测"
+   ],
+   "horizon": "short",
+   "score": 66.5,
+   "status": "review",
+   "extra": {
+    "content_source": "rss",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://www.linkedin.com/in/stefanocorazza/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.canva.com/newsroom/news/canva-2025-wrap/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.forbes.com.au/news/innovation/canva-sharpens-ai-push-investors-split/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://x.com/canva/status/2113348707223753165",
+      "https://x.com/DesignArena/status/2113349031762268476?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.designarena.ai/leaderboard?tab=image&section=image&utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.designarena.ai/models/gpt-image-2.5-sunburst?category=image&utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://techcrunch.com/2024/07/29/canva-acquires-leonardo-ai-to-boost-its-generative-ai-efforts/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.afr.com/technology/harder-and-harder-why-canva-s-370m-ai-bet-said-yes-20240806-p5jzwa?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://leonardo.ai/phoenix?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://web.archive.org/web/20240721172340/https://leonardo.ai/phoenix/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://latent.space/p/ainews-reve-2-and-ideogram-4-layouts/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.canva.com/canva-ai/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.canva.com/newsroom/news/canva-brush/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://latent.space/p/elorian/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.canva.com/newsroom/news/canva-mcp-video-generation/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.canva.com/newsroom/news/canva-mcp-update/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://www.canva.dev/blog/developers/image-gen-with-craft/?utm_source=latent.space&utm_medium=ainews&utm_campaign=lsbeehiiv",
+      "https://x.com/swyx/status/2125969097276178943"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "ba7e4e05a7c0d277",
+   "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+   "title": "Claude and I found a dwarf planet candidate",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-29T23:39:37+00:00",
+   "summary_short": "用 Claude 在 Rubin 天文台数据中发现约 590 公里宽天体，或为矮行星候选",
+   "summary_long": "作者 Joshua Wolk 称他与 Claude 在智利 Rubin 天文台的 2025 年数据中发现一个矮行星候选天体，位于银河密集星带。按原文，它约为已知太阳系天体的第 50 大（含太阳、行星与卫星），在小行星中排约第 27 位。最初一周找不到更多证据，且该天体未出现在任何更早的巡天记录中，十分可疑。分析期间发布的 Claude 模型 Fable 5.2 发现轨道计算代码中的一个 bug；修复后，团队用旧公开望远镜影像检验了约 500 亿条轨道，仅一条命中：该天体在 2013 至 2019 年间出现在暗能量相机与加拿大-法国-夏威夷望远镜的 13 张档案影像中，等于在公开档案里躺了 12 年，同一条轨道与所有位置吻合在 0.08 角秒内。估算直径约 590 公里，基于反照率推测区间 462 至 707 公里，甚至可能超过 1000 公里。由于尚无法确认其形状，只是矮行星身份的边缘候选。它目前距太阳约为冥王星的两倍，轨道偏心率高（32 至 79 au，相对行星轨道倾角 12°），公转周期 410 年，阳光需 10.9 小时抵达。该天体已向小行星中心提交，尚未命名。",
+   "key_points": [
+    "发现基于 Rubin 天文台 2025 年数据，之后在 2013 至 2019 年的暗能量相机与 CFHT 公开档案影像中找到 13 张记录，构成 12 年轨迹，单条轨道与所有位置吻合在 0.08 角秒内",
+    "Claude 模型 Fable 5.2 指出轨道计算代码中的 bug；修复后团队检验了约 500 亿条轨道，仅一条命中",
+    "尺寸估计约 590 公里（反照率假设下区间 462 至 707 公里，或可超 1000 公里），因形状未确认，仅为矮行星边缘候选；已提交小行星中心、尚无命名，下一步争取正式编号并测定大小与形状（恒星掩星或 ALMA）、搜寻卫星"
+   ],
+   "topics": [
+    "ai-for-science"
+   ],
+   "category": "产品与应用",
+   "categories": [
+    "产品与应用"
+   ],
+   "horizon": "short",
+   "score": 66.3,
+   "status": "review",
+   "extra": {
+    "hn_points": 523,
+    "hn_comments": 197,
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "0e3bf56e0ae9b22b",
+   "url": "https://cirg.org/statements/1/",
+   "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-30T22:55:32+00:00",
+   "summary_short": "Anthropic披露模格量子攻击：仅渐近改进，现实代价极大",
+   "summary_long": "原文称，11月16日Anthropic向数位研究者分享了一批关于格密码的数学结果；格密码是“后量子”密码（PQC，即旨在抵御未来量子计算机攻击的密码系统）的主要类别之一。其发现涉及两类格：结构化格与非结构化格。名为模格的结构化格是若干NIST PQC标准的基础；非结构化格则用于效率较低、但攻击途径可能更少的其他密码系统。Anthropic最突出的主张是一个量子准多项式时间算法，可攻击某些模格问题，包括部分版本的Ring-LWE与Module-LWE。原文同时表示，Anthropic称未改进对任何主流格密码系统的经典（非量子）攻击，也未改进对非结构化格的量子攻击，且报告中的其他结果强化了基于非结构化格的密码学理论基础，被视为支持主流非结构化格系统后量子安全性的有意义证据。就目前NIST结构化格标准（ML-KEM与ML-DSA）而言，该攻击所需计算量远超已知最佳攻击，且需大规模量子计算，其意义是渐近的。原文建议继续向后量子密码迁移，选择各应用可支持的最高安全级别，采用混合方案与敏捷设计，并呼吁NIST等机构优先标准化更多基于多样设计的公钥密码系统，前沿AI实验室应与密码学界共享发现。",
+   "key_points": [
+    "11月16日Anthropic向数位研究者分享了关于格密码的数学结果，涉及结构化格（模格）与非结构化格两类。",
+    "最突出的主张是一个量子准多项式时间算法，可攻击某些模格问题，包括部分版本的Ring-LWE与Module-LWE。",
+    "Anthropic称未改进对任何主流格密码系统的经典攻击，也未改进对非结构化格的量子攻击；其他结果强化了非结构化格密码的理论基础。"
+   ],
+   "topics": [
+    "cybersecurity",
+    "post-quantum-cryptography"
    ],
    "category": "安全",
    "categories": [
     "安全"
    ],
    "horizon": "long",
-   "score": 71.9,
+   "score": 65.1,
    "status": "review",
    "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯"
-    ],
+    "hn_points": 602,
+    "hn_comments": 311,
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://www.qbitai.com/author/jay",
-      "https://www.qbitai.com",
-      "https://aclanthology.org/2026.acl-long.1216/",
-      "https://www.qbitai.com/2026/11/513767.html",
-      "https://www.qbitai.com/2026/11/513753.html",
-      "https://www.qbitai.com/2026/11/513627.html",
-      "https://www.qbitai.com/2026/11/513611.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513642.html&title=98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL’26&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/512916.html",
-      "https://www.qbitai.com/2026/11/512423.html",
-      "https://www.qbitai.com/2026/11/512819.html",
-      "https://www.qbitai.com/2026/11/513535.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
+      "https://github.com/anthropics/formal-math/tree/main/lattices"
      ]
     },
+    "content_source": "direct",
     "summary_mode": "full"
    }
   },
   {
-   "id": "57613bedcd284749",
-   "url": "https://www.qbitai.com/2026/11/513627.html",
-   "title": "审稿人匿名的时代结束了！Claude一句话就能找出谁是谁",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-29T04:20:03+00:00",
-   "summary_short": "Claude仅凭审稿意见就能猜出55.4%的匿名审稿人是谁，AI写出文风指纹引发隐私担忧",
-   "summary_long": "来自马里兰大学、西蒙弗雷泽大学、Google DeepMind、Pangram Labs等机构的研究人员，把ICML 2020内部未公开的3342位审稿人、15136份匿名审稿意见逐份交给五款模型，只问「这是谁写的」，在模型不联网、不提供候选人名单、也不提供可比对历史文章的条件下，Claude Fable 5.2猜对55.4%的作者，是唯一准确率过半的模型；Claude Opus 5.5为48.8%、Gemini 4 Argon为37.7%、GPT-6.1 Sol为22.3%、DeepSeek V4.1 Flash为5.4%。换成其他会议的398份私人审稿意见后，Fable 5.2仍猜对56%，只统计较长的常规审稿意见时达68%。把范围扩大到学术圈外，仅凭一条评论识别Reddit活跃用户的准确率为69%，C++社区达79%，而对不常发言的用户骤降至约2%。研究认为原因在于人的写作习惯构成「文字指纹」，网上文字越多越可能被预训练记住：对Opus 5.5自称熟悉的作者，识别率达92%。同一批实验还显示，大模型可判断文本由人还是AI写成，并可辨认模型所属厂商。",
-   "key_points": [
-    "ICML 2020的15136份未公开匿名审稿意见中，Claude Fable 5.2猜对55.4%的作者，在五款模型中排名第一且唯一超过50%",
-    "识别效果取决于模型对作者文本的熟悉程度，对不熟悉的Reddit用户准确率降至约2%；提高推理强度可把原本8%的识别率提升到38.2%",
-    "AI还能辨识文本来源：Gemini 4 Carbon对纯AI文本检出率97%，Fable 5.2判断文字来源准确率94.4%、创意来源96.6%，对OpenAI、Anthropic、Google三家厂商归属识别达99.8%，对其他八家仅约35%"
-   ],
-   "topics": [
-    "privacy",
-    "eval",
-    "hallucination"
-   ],
-   "category": "安全",
-   "categories": [
-    "安全",
-    "评测"
-   ],
-   "horizon": "long",
-   "score": 59.3,
-   "status": "review",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://www.qbitai.com/author/jay",
-      "https://www.qbitai.com",
-      "https://x.com/atreydesai/status/2123473074230292737",
-      "https://x.com/NielsRogge/status/2124835344616915240",
-      "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247943772&idx=2&sn=6e8daa56186cf414a78d0b296ef12d38&scene=21#wechat_redirect",
-      "https://www.qbitai.com/2026/11/513767.html",
-      "https://www.qbitai.com/2026/11/513753.html",
-      "https://www.qbitai.com/2026/11/513642.html",
-      "https://www.qbitai.com/2026/11/513611.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513627.html&title=审稿人匿名的时代结束了！Claude一句话就能找出谁是谁&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/512916.html",
-      "https://www.qbitai.com/2026/11/512423.html",
-      "https://www.qbitai.com/2026/11/512819.html",
-      "https://www.qbitai.com/2026/11/513535.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "bac68c4c09ffe7d6",
-   "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-   "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
-   "source": "Simon Willison",
+   "id": "a6717829b6bee350",
+   "url": "https://www.crowdgpt.net/",
+   "title": "CrowdGPT – A Collaboratively Trained AI",
+   "source": "Hacker News (AI 高分帖)",
    "tier": "A",
-   "published_at": "2026-11-29T23:58:09+00:00",
-   "summary_short": "播客实录：编码智能体普及一年后，软件工程还剩什么、工程师价值在哪",
-   "summary_long": "作者第二次做客 Lenny Rachitsky 的播客（11 月 16 日录制），作为四月对话的延续，讨论过去十二个月编码智能体被广泛采用后，软件工程发生了哪些变化。被问到是否仍需要资深工程师时，作者回答：理解能构建什么、什么值得构建、其中有哪些取舍、哪些特性重要、如何保证性能与安全，这些都是工程师的职责；唯一正在消退的是坐下来敲出代码的能力，而这恰恰是很多人最喜欢的工作环节。他表示，正因自己具备这些工程能力，才能如此快速地操作这些工具；他难以想象一个不深入技术、不是专精者的人，能做出不仅自用、也能供他人使用的软件。节目还涉及 AI 热潮、默认护城河已经消失、工作变成管理工作、提示注入、递归自我改进、智能体没有自主性等话题，并回查了此前预测：至少在他能观察到的工程师中，已有 50% 的工程师用 AI 写 95% 的代码；至于是资深还是初级工程师更受冲击，他表示不确定，可能是初级。",
+   "published_at": "2026-11-30T19:48:01+00:00",
+   "summary_short": "CrowdGPT：用闲置消费级显卡协同训练的开源AI，模型归参与者",
+   "summary_long": "原文称，传统AI项目都在闭门训练模型，而单家公司训练前沿模型往往需要数据中心里数千块A100，多数人并没有这样的硬件，但数百万人拥有闲置的RTX游戏显卡。CrowdGPT 自称是社区驱动的AI实验室，目标是打造一个“$0、无数据中心、100%开放”的共享AI模型：用户在自己电脑上运行客户端，用已有的消费级GPU参与训练，它支持NVIDIA、AMD、Apple Silicon、Intel，也支持纯CPU（原文称极慢）。客户端分桌面版和无头版，前者显示实时预测、loss历史和训练统计，后者可在终端或服务器上运行，并且随时可以停止。训练数据来自 HuggingFace 上公开的数据集，每块10MB，原文称不会访问或传输本地个人文件、浏览器历史等；客户端只上传模型更新，服务端会校验更新大小、NaN和范数边界，再由同伴交叉验证；屡次违规者会被禁止参与项目。模型权重可在 HuggingFace 免费下载，客户端是单个人类可读的Python文件。安装一条命令即可完成，约需6GB磁盘空间，建议使用独立显卡。原文未给出模型规模、效果数据或时间表。",
    "key_points": [
-    "播客核心话题是编码智能体普及一年来软件工程的变化，是四月对话的延续",
-    "作者认为工程师职责仍在：判断能做什么、该做什么、取舍、性能与安全，只有动手敲代码在消退",
-    "他难以想象非技术、非专精者能做出可供他人使用的软件，称自己的工程能力正是能快速驾驭这些工具的原因"
+    "定位：CrowdGPT 自称是社区驱动的AI实验室，目标是打造免费（$0）、不依赖数据中心、100%开放的共享模型，用人们已有的电脑算力来训练。",
+    "客户端：桌面版用于 Windows、Linux、macOS，显示实时预测、loss历史和训练统计；无头版可以在终端或服务器上运行，支持 CUDA、ROCm、MPS、XPU、CPU，并且可以随时停止。",
+    "隐私与数据：GPU 训练的是从 HuggingFace 公开数据集流式传输的10MB数据块，原文称不访问、不传输个人文件与浏览器历史等本地数据。"
    ],
    "topics": [
-    "coding-agent"
+    "post-training",
+    "open-source",
+    "privacy"
    ],
-   "category": "Agent 与开发",
+   "category": "模型",
    "categories": [
+    "模型",
     "Agent 与开发"
    ],
    "horizon": "long",
-   "score": 56.0,
+   "score": 62.7,
+   "status": "review",
+   "extra": {
+    "hn_points": 441,
+    "hn_comments": 165,
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://github.com/Vxtzq/CrowdGPT",
+      "https://discord.gg/2Shwqj3Xpx",
+      "https://github.com/Crowd-GPT/CrowdGPT-Research/tree/main",
+      "https://github.com/Crowd-GPT",
+      "https://huggingface.co/CrowdGPT",
+      "https://www.reddit.com/r/CrowdGPT/",
+      "https://github.com/Vxtzq/CrowdGPT/blob/main/docs/technical_paper.md",
+      "https://github.com/Vxtzq/CrowdGPT/issues",
+      "https://github.com/Vxtzq/CrowdGPT#manual-installation",
+      "https://xevex.dev",
+      "https://huggingface.co/Vxtzq/crowd-v1.5"
+     ]
+    },
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "108c94cd988fccdb",
+   "url": "https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+   "title": "Private vulnerability reporting is reshaping open source security on GitHub",
+   "source": "GitHub Blog (AI)",
+   "tier": "S",
+   "published_at": "2026-11-30T16:00:00+00:00",
+   "summary_short": "GitHub 私有漏洞报告量激增，2026年前八个月提交 85,520 份，是 2025 年全年的 8.4 倍",
+   "summary_long": "GitHub 介绍私有漏洞报告（PVR）功能：研究者与维护者可在公开仓库中私下披露、讨论并修复漏洞。该功能 2022 年公测、2023 年正式可用。文章统计了从功能上线到 2026 年 8 月的整体趋势，不分析报告正文，也不识别具体报告者。截至 2026 年 9 月 3 日，已有超 190 万个符合条件的公开仓库启用 PVR；2026 年 1—8 月新增 680,651 个，比 2025 年全年多 40.2%。同期研究者提交 85,520 份报告，为 2025 年全年的 8.4 倍。维护者的处理量也在增长，但 2026 年 1—8 月的分诊决策仅覆盖 59.9% 的报告，低于 2024—2025 年平均的 73.4%；待分诊报告从 2025 年底的 6,256 份（28.5%）升至 2026 年 8 月底的 40,440 份（37.6%）。启用率随仓库星数上升：万星以上仓库中超过三分之一已启用。由 PVR 报告产生的已发布公告元数据完整：全部含严重性与受影响版本，78.1% 含 CVSS 评分。原文称增长对开源安全有利，同时带来运营挑战：需帮助维护者处理激增的报告量，又不遗漏重要漏洞。",
+   "key_points": [
+    "2026 年 1—8 月提交 85,520 份私有漏洞报告，是 2025 年全年的 8.4 倍",
+    "截至 2026 年 9 月，超 190 万个符合条件公开仓库启用 PVR，2026 年前八个月新增 680,651 个，同比增 40.2%",
+    "分诊覆盖比例从 2024—2025 年平均 73.4% 降至 59.9%，待分诊报告增至 40,440 份（37.6%）"
+   ],
+   "topics": [
+    "cybersecurity",
+    "open-source"
+   ],
+   "category": "安全",
+   "categories": [
+    "安全"
+   ],
+   "horizon": "short",
+   "score": 59.8,
    "status": "review",
    "extra": {
     "content_source": "rss",
     "source_tags": [
-     "ai",
-     "prompt-injection",
-     "generative-ai",
-     "llms",
-     "podcast-appearances"
+     "Security",
+     "Vulnerability research",
+     "GitHub Security Lab",
+     "open source security",
+     "private vulnerability reporting"
     ],
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
-      "https://simonwillison.net/2026/Apr/2/lennys-podcast/",
-      "https://www.youtube.com/watch?v=izuAcwXLDso",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=437s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=660s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=873s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=1035s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=1358s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=1694s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=2058s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=2230s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=2426s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=2539s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=2673s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=2965s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=3179s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=3478s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=3669s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=3889s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=3992s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=4099s",
-      "https://www.youtube.com/watch?v=izuAcwXLDso&t=4208s",
-      "https://simonwillison.net/tags/ai",
-      "https://simonwillison.net/tags/prompt-injection",
-      "https://simonwillison.net/tags/generative-ai",
-      "https://simonwillison.net/tags/llms",
-      "https://simonwillison.net/tags/podcast-appearances",
-      "https://simonwillison.net/tags/coding-agents",
-      "https://simonwillison.net/tags/deep-blue",
-      "https://simonwillison.net/tags/november-2025-inflection"
+      "https://github.blog/security/supply-chain-security/private-vulnerability-reporting-now-generally-available/",
+      "https://securitylab.github.com/resources/open-source/private-vulnerability-reporting-open-source-security/",
+      "https://docs.github.com/code-security/tutorials/fix-reported-vulnerabilities/collaborate-in-a-fork",
+      "https://docs.github.com/en/rest/security-advisories/repository-advisories#create-a-repository-security-advisory",
+      "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/fix-reported-vulnerabilities/publish-repository-advisory",
+      "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository",
+      "https://gh.io/gh-secure",
+      "https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository#configuring-notifications-for-private-vulnerability-reporting",
+      "https://github.blog/security/vulnerability-research/a-maintainers-guide-to-vulnerability-disclosure-github-tools-to-make-it-simple/",
+      "https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+      "https://github.blog"
      ]
     },
     "summary_mode": "full"
    }
   },
   {
-   "id": "b533416a01051d6a",
-   "url": "https://www.qbitai.com/2026/11/513767.html",
-   "title": "o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-29T14:27:27+00:00",
-   "summary_short": "Noam Brown劝优秀学生辍学加入AI实验室，称AI进步太快、等毕业就晚了",
-   "summary_long": "在OpenAI、红杉资本和Citadel Securities联合举办的“No Limit”扑克机器人编程大赛上，OpenAI科学家Noam Brown对面向在校生及近两年毕业生的参赛者表示，优秀学生现在最好的选择是直接辍学、加入AI实验室。他称最近半年AI进步像踩死油门，未来一两年曲线会更陡，且AI已开始参与制造下一代AI，即递归自我改进。但他也认为现阶段AI严重偏科、不擅长长期规划，人类研究者仍大有用武之地，形成人机互补的“半人马时期”。Brown回顾自己在CMU研究扑克AI八年，参与Libratus、Pluribus、CICERO，2023年加入OpenAI并参与打造o1；他还提到自然语言思维链未必是AI最好的思考方式。原文还列举奥特曼、Neel Nanda类似观点及19岁创业者退学案例。",
+   "id": "3032eb2f1af83c2c",
+   "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+   "title": "Edge AI in wonderland",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-11-30T11:16:32+00:00",
+   "summary_short": "Qwen3-TTS 与 Phonon-31M 实现单核 Arm CPU 端侧实时语音合成",
+   "summary_long": "Arm 的 Gian Marco Iodice 在深圳 Arm Create 活动上分享边缘 AI 进展，并用 Qwen3-TTS 0.6B Base 在自己 vivo X300 安卓手机上生成的本人声音，以中文开场。他介绍 TTS 模型正变得更小、更快、更自然：Qwen3-TTS 0.6B Base 可用本人声音生成英语、中文、日语、意大利语等 10 种语言的语音；Qwen3-TTS 0.6B Custom Voice 支持按语境调节语调、节奏与情感表达；Gradium 的 Phonon-31M 仅 3100 万参数，是紧凑的单语言模型。这些模型能完全在 Arm CPU 上端侧实时运行：Qwen3-TTS 0.6B Custom Voice 在三星 Galaxy S26 上以单核加 SME2 加速，延迟约 240 毫秒；Phonon-31M 在树莓派 5 上单核延迟约 128 毫秒，生成速度为实时的 2.5 倍。他还提到 Arm AI Portal 让预优化模型更易用于 Arm 设备，并认为 AI 正走向像笔一样深度融入日常的普及型技术。",
    "key_points": [
-    "Noam Brown在“No Limit”扑克机器人编程大赛上劝优秀学生直接辍学加入AI实验室，理由是AI进步太快，等毕业再入局就晚了。",
-    "他称最近半年AI进步加速，未来一两年曲线更陡；AI已开始参与制造下一代AI（递归自我改进），但现阶段仍偏科、缺长期规划，人类研究者可与AI优势互补。",
-    "Brown有CMU八年扑克AI研究经历，参与Libratus、Pluribus、CICERO，2023年加入OpenAI并参与o1；原文还提到奥特曼、Neel Nanda有类似“不必读满”观点，以及19岁创业者退学创业案例。"
+    "Qwen3-TTS 0.6B Base 能用本人声音生成 10 种语言的语音，Custom Voice 版本可按语境控制语调、节奏和情感",
+    "Gradium 的 Phonon-31M 仅 3100 万参数，是面向资源受限设备的紧凑单语言 TTS 模型",
+    "实测：Qwen3-TTS 0.6B Custom Voice 在 Galaxy S26 单核加 SME2 延迟约 240ms；Phonon-31M 在树莓派 5 单核延迟约 128ms，快于实时 2.5 倍"
    ],
    "topics": [
-    "reasoning"
+    "edge-ai",
+    "tts",
+    "on-device-inference"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型"
+   ],
+   "horizon": "short",
+   "score": 59.4,
+   "status": "review",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/arm_create_combined.png",
+      "https://huggingface.co/Arm/qwen3-tts-0-6b-base-mix-precision",
+      "https://huggingface.co/Arm/qwen3-tts-0-6b-custom-voice-mix-precision",
+      "https://huggingface.co/gradium/phonon-31m-en-compute-flow",
+      "https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/tts-performance-rtfx-and-first-chunk-bold-thread.png",
+      "https://www.arm.com/technologies/sme2?utm_source=hugging-face&utm_medium=social-organic&utm_campaign=mk24_developer_na&utm_content=blog",
+      "https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/speech-only-pipeline-white-simplified.gif",
+      "https://huggingface.co/Arm/silero-vad-fp32-onnx",
+      "https://huggingface.co/Arm/parakeet-tdt-0-6b-v3-int8-litert",
+      "https://huggingface.co/Arm/hy-mt2-1-8b-2bit-translation-gguf",
+      "https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/2-bit-per-channel-quantization-scales.png",
+      "https://github.com/google-ai-edge/litert",
+      "https://github.com/pytorch/executorch",
+      "https://github.com/alibaba/mnn",
+      "https://github.com/ggml-org/llama.cpp",
+      "https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/pinocchio-italian-combined.gif",
+      "https://developer.arm.com/ai/models?utm_source=hugging-face&utm_medium=social-organic&utm_campaign=mk24_developer_na&utm_content=blog",
+      "https://huggingface.co/Arm",
+      "https://huggingface.co/Arm/yolo26n-int8w-litert",
+      "https://huggingface.co/Arm/depth-anything-v3-small-mix-precision",
+      "https://huggingface.co/Arm/zipdepth-fp16-executorch",
+      "https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/object_detection_depth_estimation.png",
+      "https://huggingface.co/Arm/nemotron-3-diarization-litert-fp32",
+      "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm",
+      "https://github.com/google-ai-edge/LiteRT-LM",
+      "https://huggingface.co/Arm/neudecide-int4-executorch",
+      "https://huggingface.co/Arm/flux2-klein-4b-generation-int4-320px",
+      "https://huggingface.co/Arm/mobile-sam-int8-xnnpack-executorch",
+      "https://huggingface.co/datasets/Arm/edge-ai-in-wonderland-assets/resolve/main/flux-mobile-sam-demo-10s-blue-labels.gif"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "1aac4b3cae948665",
+   "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+   "title": "The Organizational AI Gap",
+   "source": "Ethan Mollick",
+   "tier": "C",
+   "published_at": "2026-11-30T22:03:20+00:00",
+   "summary_short": "原文分析小团队用AI提效却致组织压力，并提出2x2框架",
+   "summary_long": "原文从多地高管听到相似情况：公司内两三人小团队用AI后生产力达一年前的10到100倍，迅速完成过去数十人耗时数月的项目，并越过法务、市场、工程和销售边界；但这未带来全公司生产力繁荣，反而造成巨大组织压力、激烈政治内斗，以及如何协调工作、培训其他人、在三个人可完成一个部门工作时如何运营公司的紧迫问题。原文称AI能力曲线持续变陡，并举例称与Anthropic最新模型合作的数学家证明了黎曼猜想，而此前预测远晚于此。原文认为组织难以利用AI，很大原因是AI仍是“单人”技术：一万名员工各有一个强大AI，不过是一万个私人AI账户，没有组织优势。作者与Lilach Mollick提出2x2框架，两个维度是AI作为参与者/实体还是共享基础设施/工具，以及维持型还是颠覆型，形成AI队友、共享技能、黑暗与暮光工厂、组织操作系统四象限；原文随后讨论AI队友，如Claude Tag进入Slack，但指出有帮助的助手并非组织角色。",
+   "key_points": [
+    "原文称，一些两三人小团队用AI后生产力提升10到100倍，能快速完成过去数十人耗时数月的项目，却引发组织压力和政治内斗。",
+    "原文认为AI仍是单人技术：一万名员工各有强大AI只是私人账户，无法形成组织优势。",
+    "作者与Lilach Mollick提出2x2框架，按AI是实体/工具、维持/颠覆划分为AI队友、共享技能、黑暗与暮光工厂、组织操作系统四象限；原文以Claude Tag为例讨论AI队友但指出助手并非组织角色。"
+   ],
+   "topics": [
+    "enterprise-adoption",
+    "org-design",
+    "product"
    ],
    "category": "行业动态",
    "categories": [
     "行业动态"
    ],
-   "horizon": "short",
-   "score": 55.7,
+   "horizon": "long",
+   "score": 56.4,
    "status": "review",
    "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯"
-    ],
+    "content_source": "rss",
     "outbound": {
-     "arxiv": [],
+     "arxiv": [
+      "2605.24050",
+      "2609.29901",
+      "2611.02633"
+     ],
      "links": [
-      "https://www.qbitai.com/author/jay",
-      "https://www.qbitai.com",
-      "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247913071&idx=2&sn=12433bff30c6632c29d544f079230507&scene=21#wechat_redirect",
-      "https://www.youtube.com/watch?v=tRaFbDFBl\\_A",
-      "https://the-decoder.com/openai-o1-co-creator-noam-brown-urges-promising-students-to-drop-out-as-ai-enters-a-very-steep-rate-of-progress/",
-      "https://www.wsj.com/tech/ai/ai-college-dropouts-ecc665b7",
-      "https://www.youtube.com/watch?v=MfMq4sVJSFc",
-      "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247943772&idx=2&sn=6e8daa56186cf414a78d0b296ef12d38&scene=21#wechat_redirect",
-      "https://www.qbitai.com/2026/11/513753.html",
-      "https://www.qbitai.com/2026/11/513642.html",
-      "https://www.qbitai.com/2026/11/513627.html",
-      "https://www.qbitai.com/2026/11/513611.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513767.html&title=o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/512916.html",
-      "https://www.qbitai.com/2026/11/512423.html",
-      "https://www.qbitai.com/2026/11/513535.html",
-      "https://www.qbitai.com/2026/11/512819.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
+      "https://substackcdn.com/image/fetch/$s_!MmXQ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F80174496-7c67-46fd-9318-24dd88e08bb4_2400x1524.png",
+      "https://co-existence.ai/",
+      "https://substackcdn.com/image/fetch/$s_!D5f9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe72835d8-4736-41c2-a975-5b151c1598ea_1600x1300.svg",
+      "https://substackcdn.com/image/fetch/$s_!x39Z!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F150e30df-df53-4de7-a905-af906450b6ee_1670x925.png",
+      "https://arxiv.org/abs/2609.29901",
+      "https://substackcdn.com/image/fetch/$s_!q-CI!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f7b060a-ff01-4909-948e-feb56e44b65e_2400x1575.png",
+      "https://arxiv.org/abs/2611.02633",
+      "https://substackcdn.com/image/fetch/$s_!e7fh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F818fc41e-9871-4839-be91-0735fb4446fb_2400x2792.png",
+      "https://arxiv.org/abs/2605.24050",
+      "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+      "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi",
+      "https://www.oneusefulthing.org/p/agency-and-agents",
+      "https://substackcdn.com/image/fetch/$s_!HliL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F37699736-f8d8-4387-bea3-1661da1b8b10_3200x1876.png",
+      "https://www.penguinrandomhouse.com/books/787906/vibe-by-adam-grant/",
+      "https://www.simonandschuster.com/books/Situated/Angela-Duckworth/9781668005941",
+      "https://www.simonandschuster.com/books/The-Insider-Advantage/Matthew-Bidwell/9781668079171",
+      "https://substackcdn.com/image/fetch/$s_!fa-D!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2dcc94e0-0048-441a-8a35-f2fd665cd8eb_3200x1860.png",
+      "https://www.oneusefulthing.org/subscribe?",
+      "https://www.oneusefulthing.org/p/the-organizational-ai-gap?utm_source=substack&utm_medium=email&utm_content=share&action=share"
      ]
     },
     "summary_mode": "full"
    }
   },
   {
-   "id": "319c1a1713244bb2",
-   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-29T10:46:31+00:00",
-   "summary_short": "Antigravity CLI 1.5.17 自定义 agent 每 token 消耗 4 倍 Gemini 配额",
-   "summary_long": "GitHub issue #1890 报告 Antigravity CLI 出现回归：从 1.5.17 起，运行 `agy acp --agent <custom-agent>` 时，在完全相同的自定义 agent、模型和提示下，每个 token 消耗的 Gemini 周配额与 5 小时配额恰好是 1.5.16 的 4.00 倍；而使用默认 agent（即不带 --agent 的 `agy acp`）时，两个版本每 token 消耗的配额完全相同。报告者指出，1.5.17 的发布说明中没有任何地方提到自定义 agent 存在 4 倍系数。复现方式是：在含 .git 的空目录下放置一个无工具、单行提示的最小自定义 agent（.agents/agents/notools-custom.md），先用 `agy -p \"/usage\" --output-format json` 反复读取，直到连续两次结果一致，记录 gemini-weekly 与 gemini-5h 的 remaining_fraction 作为基线；再用最小 stdio ACP 客户端（initialize → authenticate → session/new → session/set_model → session/prompt）以 Gemini 4 Neon (XHigh) 跑一轮后对比。环境为 Fedora",
+   "id": "177193510e3da430",
+   "url": "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/",
+   "title": "🔬 Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research",
+   "source": "Latent Space",
+   "tier": "B",
+   "published_at": "2026-11-30T18:51:36+00:00",
+   "summary_short": "果蝇大脑图谱如何从8纳米切片变成可搜索接线图，离能预测行为的仿真还有多远",
+   "summary_long": "在 Latent Space AI for Science 播客中，主持人 RJ Honicky 与 Brandon Anderson 对话 Google Research 科学家 Viren Jain，讨论其团队如何绘制神经元与突触图谱，并把图谱用于研究。节目从一张曾以“大脑上传”之名走红的果蝇大脑图谱切入，说明团队实际构建的是什么，以及要把接线图变成能预测行为的仿真还需要什么。Jain 介绍了从 8 纳米层级的果蝇脑切片到可搜索接线图的流程：这一过程既依赖机器学习，也需要人工校对。他还谈到果蝇如何把头部方向转化为飞行路径、接线图能揭示突触与神经递质的哪些信息、用光显微镜的膨胀显微技术观察分子细节，以及用 Neuroglancer 浏览 PB 级脑影像。节目还延伸到：斑马鱼活动记录对连接组局限性的提示、小鼠脑图谱可能揭示药物如何作用于神经回路，以及检验大脑仿真需要什么。",
    "key_points": [
-    "1.5.17 中 `agy acp --agent <custom-agent>` 每 token 消耗的 Gemini 周配额与 5 小时配额为 1.5.16 的 4.00 倍，1.5.16 未出现此现象。",
-    "默认 agent（不带 --agent）在 1.5.16 与 1.5.17 每 token 消耗相同；1.5.17 发布说明未提及自定义 agent 的 4 倍倍率。",
-    "复现需一个无工具的最小自定义 agent 文件和最小 stdio ACP 客户端，通过对比 /usage 输出中 gemini-weekly、gemini-5h 的 remaining_fraction 验证。"
+    "团队把 8 纳米层级的果蝇脑切片重建为可搜索的神经接线图，流程依赖机器学习加人工校对",
+    "膨胀显微用于观察分子细节，Neuroglancer 用于浏览 PB 级脑影像",
+    "节目讨论了斑马鱼活动记录对连接组局限的提示、小鼠脑图谱与药物对神经回路的作用，以及检验大脑仿真所需的条件"
    ],
    "topics": [
-    "coding-agent"
+    "ai-for-science",
+    "connectomics",
+    "neuroimaging"
+   ],
+   "category": "产品与应用",
+   "categories": [
+    "产品与应用"
+   ],
+   "horizon": "long",
+   "score": 54.5,
+   "status": "review",
+   "extra": {
+    "content_source": "rss",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/",
+      "https://sites.research.google/gr/neural-mapping/impact/"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "f85e2047fdfb6fdb",
+   "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+   "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-11-29T19:54:02+00:00",
+   "summary_short": "X 用户称 Anthropic 在理论密码分析上取得重大突破，正式声明尚未发布",
+   "summary_long": "X 用户 Andrew Curran 发文称，Anthropic 在理论密码分析上取得重大突破。据其描述，相关结果于 11 月 17 日在 MIT CSAIL 一场仅限受邀的闭门 Lattice Frontier Workshop 上展示；NIST 后量子标准专家出席了首日“负责任（不）披露”讨论。次日中午，原定题为“理解 Anthropic 成果”的 30 分钟议程已被改为“讨论”。一个名为 Cryptography Incident Review Group 的 21 人新组织已上线，仅有“声明即将发布”的占位链接；MIT 会议日程上的 14 位学术组织者、主持人与讲者全部为该组织创始成员。Anthropic 工程师 Steve Weis（9 月曾用 Claude 分解 896 位 RSA 测试密钥）是最早在 X 上分享该网站的人之一；会议主持人 Vinod Vaikuntanathan 教授发帖称，密码学未来不能只依赖既有假设在 AI 面前继续成立。Curran 据此推测，这是格密码或相关方向的推进，但尚未构成对已部署系统的实际攻击；他还预计最早下周一会有正式公布，这部分属于其个人推断。",
+   "key_points": [
+    "据帖文，Anthropic 成果于 11 月 17 日在 MIT CSAIL 闭门 Lattice Frontier Workshop 展示，NIST 后量子标准专家参与首日“负责任（不）披露”讨论",
+    "次日中午原“Understanding the Anthropic results”议程被改为“Discussion”",
+    "21 人 Cryptography Incident Review Group 上线，仅有“Forthcoming statement”占位链接；MIT 会议日程上的 14 位组织者、主持人与讲者全部为创始成员"
+   ],
+   "topics": [
+    "reasoning",
+    "cybersecurity"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "安全"
+   ],
+   "horizon": "short",
+   "score": 53.7,
+   "status": "review",
+   "extra": {
+    "hn_points": 643,
+    "hn_comments": 604,
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "8f4aa0deafacda07",
+   "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+   "title": "DeadInternetStudios/100x-engineer-skill — 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+   "source": "GitHub Trending (AI)",
+   "tier": "B",
+   "published_at": "2026-11-23T11:06:07+00:00",
+   "summary_short": "前Cursor工程师的100x技能可将提示词转为经形式化验证的生产级代码",
+   "summary_long": "",
+   "key_points": [
+    "100x 是一项 skill",
+    "作者为一名前 Cursor 工程师",
+    "可将提示词（prompts）转为代码"
+   ],
+   "topics": [
+    "coding-agent",
+    "harness"
    ],
    "category": "Agent 与开发",
    "categories": [
     "Agent 与开发",
     "开源项目"
    ],
-   "horizon": "short",
-   "score": 53.2,
+   "horizon": "long",
+   "score": 52.7,
    "status": "review",
    "extra": {
-    "hn_points": 594,
-    "hn_comments": 294,
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%221.5.17%22",
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%22ACP%22",
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%22bug%22",
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%22comp%3Aagent%20capabilities%22",
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%22comp%3Abilling%2Fquota%22",
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%22comp%3Acustomizations%22",
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%22regression%20issue%22",
-      "https://github.com/google-antigravity/antigravity-cli/issues?q=state%3Aopen%20label%3A%22subtype%3Aubuntu%2FLinux%22",
-      "https://github.com/mascarenhas",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issue-6620444933",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1886",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1872",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1884",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#event-37336229972",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7193143801",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7212394373",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7218977375",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7219695843",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7222453375",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7228660501",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#event-37511182406",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7256316298",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7256521209",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#event-37614357640",
-      "https://github.com/EstebanForge/pi-extensions/commit/6695c5cc178ee9c941e0a0e754d3e9a7660b01de",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7257834576",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7257957815",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7258747019",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7258974912",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7259512082",
-      "https://github.com/aberoham/contained-antigravity",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7259798517",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7260966931",
-      "https://labs.anaskhan.me/open-letter/",
-      "https://x.com/AnxKhn/status/2127112418094641219",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7261203243",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#event-37629994641",
-      "https://github.com/MrAres259/gemini-subagents/commit/3cd7658b5a62a366de1962372b0ae3dd579014c4",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7263404374",
-      "https://github.com/google-antigravity/antigravity-cli/issues/1890#issuecomment-7264795342"
-     ]
-    },
-    "content_source": "direct",
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "25cd82e65ef5e585",
-   "url": "https://www.qbitai.com/2026/11/513721.html",
-   "title": "腾讯AI赛马：WorkBuddy已立",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-29T06:48:54+00:00",
-   "summary_short": "腾讯WorkBuddy日活破千万，成办公Agent主力",
-   "summary_long": "腾讯WorkBuddy在公测八个多月后成为其办公Agent主力。11月18日，腾讯总裁刘炽平在第三季度业绩会上披露，WorkBuddy最近7天毛收入按年化折算超过5亿美元，是上线七年的腾讯会议两倍以上；三季度收入是二季度的5倍以上。腾讯披露其日活用户突破1000万，用户每天合计消耗超过100万亿Token，按大模型Token消耗量计已成为国内规模最大的AI应用。6月推出的企业版已落地50多个行业。产品沿用CodeBuddy的底座和Agent SDK，1月做出内部版本，3月9日正式公测。此后腾讯内部还有QClaw、Marvis等桌面Agent赛马；9月24日QClaw宣布三个月后停运并引导迁移至WorkBuddy。10月WorkBuddy与企业微信接通，腾讯发布Buddy One；汤道生称其为腾讯现阶段重要战略产品。腾讯云三季度收入增速提升，WorkBuddy与MaaS、GPU租赁共同推动增长。",
-   "key_points": [
-    "刘炽平披露WorkBuddy最近7天毛收入年化超5亿美元，三季度收入为二季度5倍以上；日活破1000万，日耗Token超100万亿。",
-    "WorkBuddy沿用CodeBuddy底座和Agent SDK，1月做出内部版本，3月9日公测，6月推出企业版并落地50多个行业。",
-    "腾讯内部桌面Agent赛马后，QClaw于9月24日宣布将停运并迁移至WorkBuddy；WorkBuddy获更高投入优先级，并与企业微信、Buddy One等打通。"
-   ],
-   "topics": [
-    "product"
-   ],
-   "category": "产品与应用",
-   "categories": [
-    "产品与应用",
-    "行业动态"
-   ],
-   "horizon": "short",
-   "score": 53.0,
-   "status": "review",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯",
-     "Agent"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://www.qbitai.com/author/linfangzhou",
-      "https://www.qbitai.com",
-      "https://www.qbitai.com/tag/agent",
-      "https://www.qbitai.com/2026/11/513695.html",
-      "https://www.qbitai.com/2026/11/513654.html",
-      "https://www.qbitai.com/2026/11/513125.html",
-      "https://www.qbitai.com/2026/11/513101.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513721.html&title=腾讯AI赛马：WorkBuddy已立&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2025/12/361202.html",
-      "https://www.qbitai.com/tag/%e5%85%b7%e8%ba%ab%e6%99%ba%e8%83%bd",
-      "https://www.qbitai.com/tag/%e5%8e%9f%e5%8a%9b%e7%81%b5%e6%9c%ba",
-      "https://www.qbitai.com/tag/%e5%a4%9a%e6%99%ba%e8%83%bd%e4%bd%93%e5%8d%8f%e4%bd%9c",
-      "https://www.qbitai.com/2026/07/464169.html",
-      "https://www.qbitai.com/tag/%e7%b1%b3%e5%93%88%e6%b8%b8",
-      "https://www.qbitai.com/tag/%e8%94%a1%e6%b5%a9%e5%ae%87",
-      "https://www.qbitai.com/2026/06/433516.html",
-      "https://www.qbitai.com/tag/opc",
-      "https://www.qbitai.com/2025/12/365574.html",
-      "https://www.qbitai.com/tag/infra",
-      "https://www.qbitai.com/tag/%e8%85%be%e8%ae%af%e4%ba%91",
-      "https://www.qbitai.com/2025/09/332580.html",
-      "https://www.qbitai.com/tag/ai%e5%b8%82%e5%9c%ba",
-      "https://www.qbitai.com/2025/08/319295.html",
-      "https://www.qbitai.com/tag/360",
-      "https://www.qbitai.com/tag/ai",
-      "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/512916.html",
-      "https://www.qbitai.com/2026/11/512423.html",
-      "https://www.qbitai.com/2026/11/512819.html",
-      "https://www.qbitai.com/2026/11/513535.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "c9dbe3601205eb07",
-   "url": "https://www.qbitai.com/2026/11/513695.html",
-   "title": "“AI股神”167页内部信曝光：A社之外，皆为输家",
-   "source": "量子位",
-   "tier": "B",
-   "published_at": "2026-11-29T06:37:47+00:00",
-   "summary_short": "前OpenAI研究员167页内部信外泄：RSI已开启，Anthropic 2027年将登顶",
-   "summary_long": "据量子位报道，前OpenAI研究员、对冲基金经理Leopold Aschenbrenner写给基金投资者的167页保密内部信外泄，在硅谷与华尔街疯传。他称RSI（递归自进化）已经开启：Anthropic研究员每工作1小时，后台就有19小时智能体在跑实验，人均代码合并量飙到2024年的45倍以上；按其基金模型推演，2027年将实现相当于过去3年基准速度的AI进步，2027年底出现完全自动化的“超级AI研究员”，2028年步入ASI。他判断2026年主线是单线程辅助智能体，2027年新范式是高持久性多智能体构成的“虚拟部门”；机器人本质是软件问题，2027年下半年迎来“ChatGPT时刻”。投资上他重仓Anthropic，预计其2027年底年化收入破1万亿美元、登顶全球市值第一；看好SK海力士，看空英伟达、阿斯麦、微软、苹果、SpaceX与特斯拉。其基金7月单月净值较高点跌67%，三季度亏65%，成立以来累计净收益+477.6%。",
-   "key_points": [
-    "RSI（递归自进化）被视为已开启，算法效率曲线开始向上弯曲，2027年一年相当于过去三年进步，2028年进入ASI",
-    "2027年范式为高持久性多智能体（HPMA）“虚拟部门”，由常驻“参谋长”模型统筹子智能体；机器人将在2027年下半年迎来“ChatGPT时刻”",
-    "看好Anthropic（推理毛利率86%、综合利润率42%）与SK海力士，看空英伟达、阿斯麦、微软、苹果、SpaceX与特斯拉"
-   ],
-   "topics": [
-    "multi-agent",
-    "agent-loop"
-   ],
-   "category": "行业动态",
-   "categories": [
-    "行业动态"
-   ],
-   "horizon": "short",
-   "score": 51.8,
-   "status": "review",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "资讯",
-     "Anthropic"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://www.qbitai.com/author/linfangzhou",
-      "https://www.qbitai.com",
-      "https://www.qbitai.com/tag/anthropic",
-      "https://www.qbitai.com/2026/11/513721.html",
-      "https://www.qbitai.com/2026/11/513654.html",
-      "https://www.qbitai.com/2026/11/513125.html",
-      "https://www.qbitai.com/2026/11/513101.html",
-      "https://service.weibo.com/share/share.php?url=https://www.qbitai.com/2026/11/513695.html&title=“AI股神”167页内部信曝光：A社之外，皆为输家&appkey=4017757111&searchPic=true&ralateUid=6105753431",
-      "https://www.qbitai.com/2025/08/326827.html",
-      "https://www.qbitai.com/tag/claude",
-      "https://www.qbitai.com/tag/gpt-4",
-      "https://www.qbitai.com/tag/openai",
-      "https://www.qbitai.com/2024/11/218003.html",
-      "https://www.qbitai.com/2025/06/290983.html",
-      "https://www.qbitai.com/tag/ai%e4%ba%ba%e6%89%8d",
-      "https://www.qbitai.com/2025/07/316099.html",
-      "https://www.qbitai.com/tag/%e8%9e%8d%e8%b5%84",
-      "https://www.qbitai.com/2024/03/125865.html",
-      "https://www.qbitai.com/tag/claude-3",
-      "https://www.qbitai.com/tag/%e5%a4%a7%e6%a8%a1%e5%9e%8b",
-      "https://www.qbitai.com/2026/11/507038.html",
-      "https://www.qbitai.com/tag/claude-code",
-      "https://www.qbitai.com/2026/11/512195.html",
-      "https://www.qbitai.com/2026/11/512916.html",
-      "https://www.qbitai.com/2026/11/512423.html",
-      "https://www.qbitai.com/2026/11/512819.html",
-      "https://www.qbitai.com/2026/11/513535.html",
-      "https://weibo.com/qbitai?is_all=1",
-      "https://www.zhihu.com/org/liang-zi-wei-48/activities",
-      "https://www.toutiao.com/c/user/53624121633/#mid=1556041376883713",
-      "https://beian.miit.gov.cn/"
-     ]
-    },
-    "summary_mode": "full"
+    "stars": 3030,
+    "language": "JavaScript",
+    "summary_mode": "brief"
    }
   }
  ]
