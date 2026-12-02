@@ -1,25 +1,24 @@
 {
- "generated_at": "2026-12-01T09:00:10+00:00",
- "date": "2026-12-01",
- "run_id": "20261201-085746",
+ "generated_at": "2026-12-02T15:40:32+00:00",
+ "date": "2026-12-02",
+ "run_id": "20261202-153738",
  "top": [
   {
-   "id": "7d2ca2b8649f4f28",
-   "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+   "id": "a404d4615ff2ffe7",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
    "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
    "source": "GitHub Blog (AI)",
    "tier": "S",
    "published_at": "2026-11-30T17:30:00+00:00",
-   "summary_short": "多个小模型审查者并行优于单个强模型，Copilot 据此重建代码审查分档",
-   "summary_long": "随着 agent 编写越来越多的代码，每个 PR 合并前仍需审查，人工无法逐行读完，团队开始借助 AI。但 AI 审查者要跨过很高的门槛：漏掉真实 bug，就没人信任它的沉默；误报太多，就没人读它的评论。因此它必须同时做到发现可行动的 bug、压低误报、控制延迟与成本。原文提出，在固定价格下，多个较小的独立审查者搭配互补模型，往往优于单个更强模型的审查者，并用这一思路重建了 Copilot code review 的 Lite 与 Balanced 档，新增面向最高风险 PR 的 Max 档。文中用例子说明原理：若某审查者发现某 bug 的概率为 60%，并行跑两次独立审查，至少一次发现的概率升至 84%，成本翻倍；跑三次升至 94%，成本三倍；通式为 1−(1−p)^n，关键是只需一个审查者发现即可。代价是要等最慢的审查者，审查时间可能小幅增加。同模型重复运行到第三次后收益递减，且每个模型因训练而有各自的强项与盲点。用 ReviewBench 测量，在每 PR 3 美元时，组合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键 bug 捕获率从 61.3% 升至 66.2%，提高 4.9 个百分点。合并多方结果时采用投票与 agentic aggregation 两种策略去重并去除误报；投票按票数阈值抑制低置信发现，快速且成本低。",
+   "summary_short": "Copilot 代码审查改用多个互补小模型并行评审，同价位查错率更高",
+   "summary_long": "原文指出，AI 智能体写的代码越来越多，每个 PR 合并前仍需审查，人类审查者读不完全部代码，团队因此借助 AI。但 AI 审查者门槛很高：漏掉真实缺陷就没人信任，误报太多就没人看，还要控制延迟与成本。文章的核心发现是：在固定价格下，多个使用互补模型的小型独立审查器，往往优于单个更强模型的审查器。原文以概率说明——如果单个审查器发现某个缺陷的概率是 60%，并行运行两次会把这一概率提高到 84%（成本翻倍），运行三次则提高到 94%（成本三倍）；第三次之后收益递减，而且各模型有各自的盲区。据 ReviewBench 测量，在每 PR 3 美元价位，组合 GPT-6.1 Sol 与 Claude Opus 5.5 把关键缺陷发现率从 61.3% 提升到 66.2%，提高 4.9 个百分点。为把多方结果合成一份统一评审，Copilot code review 用投票与 agentic aggregation 两种策略去重并剔除误报。",
    "key_points": [
-    "固定价格下，多个较小的独立审查者使用互补模型，往往优于单个更强模型的审查者；这是重建 Copilot code review 各档位的依据",
-    "概率示例：单次命中率 60% 的审查者并行跑两次可将至少一次命中的概率提到 84%、三次到 94%，成本同步翻倍与三倍；同模型重复在第三次后收益递减",
-    "ReviewBench 上每 PR 3 美元时，组合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键 bug 捕获率从 61.3% 升至 66.2%（+4.9 个百分点）；结果合并靠投票与 agentic aggregation 去重、去误报"
+    "在固定价格下，多个互补模型的小型独立审查器常优于单个更强模型的审查器；Copilot code review 据此重建了 Lite 与 Balanced 两档，并新增面向高风险 PR 的 Max 档",
+    "概率模型显示：如果单个审查器发现某个缺陷的概率为 60%，并行运行两次会升至 84%，运行三次会升至 94%；第三次之后收益递减，而且各模型因训练存在各自的盲区",
+    "ReviewBench 测量显示，在每 PR 3 美元价位，组合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键缺陷发现率从 61.3% 升至 66.2%；合并审查结果时使用投票与 agentic aggregation 去重、剔除低票与误报"
    ],
    "topics": [
     "multi-agent",
-    "harness",
     "coding-agent"
    ],
    "category": "Agent 与开发",
@@ -27,7 +26,7 @@
     "Agent 与开发"
    ],
    "horizon": "long",
-   "score": 87.9,
+   "score": 86.4,
    "status": "published",
    "extra": {
     "content_source": "rss",
@@ -39,294 +38,238 @@
     "outbound": {
      "arxiv": [],
      "links": [
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#why-does-this-work-a-simple-example",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#same-model-and-mixed-model-reviews",
       "https://review-bench.ai/",
       "https://github.blog/ai-and-ml/github-copilot/reviewbench-an-open-benchmark-for-ai-code-review/",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#cohesive-reviews",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#new-review-tiers",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-we-measure",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#what-is-the-difference-in-coverage-and-quality",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-much-do-the-tiers-cost",
       "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-long-does-each-tier-take",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#just-a-starting-point",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#next-review-effort-that-fits-the-change",
       "https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals",
-      "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-      "https://github.blog"
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#acknowledgments",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "https://blog.github.com"
      ]
     },
     "summary_mode": "full"
    }
   },
   {
-   "id": "1ce9d49b2793cc51",
-   "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
-   "title": "A Visual Guide to Agent Harnesses",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-30T16:45:17+00:00",
-   "summary_short": "30多张自制图从源码拆解Pi等四种agent harness的设计差异",
-   "summary_long": "原文讨论如何理解 agent harness：LLM 本身只是“文本进、文本出”的无状态机器，harness 则是模型之外的一切，包括构造提示词、执行工具、保存会话、施加护栏；两者合起来才构成 agent。作者与合著者为《An Illustrated Guide to AI Agents》做了一款教学用 harness TinyAgent，并以此出发阅读 Pi、OpenCode、Hermes、OpenClaw 四个框架的源码，用 30 多张自制图展示其内部结构；由于框架更新快，作者固定了各自的版本快照（TinyAgent v0.1.1、pi v1.2.0、OpenCode v2.0.29、Hermes 0e427d7、OpenClaw v2026.10.3）。原文指出：把同一个 LLM 放进不同 harness 会得到四个完全不同的 agent——Pi 最极简，OpenCode 用共享服务器服务不同客户端，Hermes 把 skills 循环回记忆，OpenClaw 有 30 多个聊天频道。体量上 TinyAgent 因要放进书里而很小，Pi 与 OpenCode 中等，OpenClaw 相当庞大；作者还区分了核心应用与插件。四者都有可读、改、执行代码的 Coding 内核，Hermes 与 OpenClaw 另加个人助理层，支持 Slack 等聊天连接器。",
+   "id": "9481c9bad7bc5229",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T15:50:26+00:00",
+   "summary_short": "模型不变只改 harness，CUGA 在 VAKRA 多跳任务成功率从 19% 升至 52.8%",
+   "summary_long": "CUGA 是开源 agent。团队在 VAKRA 基准上用 GPT-OSS-120B 测试：模型不变，只改 harness，即模型看到什么、如何调工具、如何给出最终答案。VAKRA 从 BI API、工具选择、多跳、多源多跳四方面评分。未改动的 CUGA 在样本任务上工具选择成功率 12%、多跳 19%，同模型的 LangGraph ReAct 参考 agent 为 50.5% 与 25.1%；所检查的失败都指向 harness 而非模型。原文给出的教训：数百个名称与 schema 相近的 API 全塞进 prompt 会让模型选错工具或编造参数，工具选择应在模型看到目录前单独成步；默认的代码优先执行会先写好整条调用链，多跳任务中易用错中间结果，需看一步结果再走下一步；答案必须来自模型实际看过的数据。这些教训被做成可复用配置项，原文列出三点，第一点为原生函数调用，之后内容截断。改进后 CUGA 四项能力均超过同模型 LangGraph ReAct，多跳 19% 升至 52.8%，全部开源，VAKRA 集成放在单独 adapter。",
    "key_points": [
-    "LLM 无状态，harness 负责生成提示词、执行工具、存储会话、执行护栏，二者合起来才是 agent",
-    "同一个 LLM 放进四个 harness 会得到四个不同 agent：Pi 最极简、OpenCode 用共享服务器对接不同客户端、Hermes 把 skills 回灌记忆、OpenClaw 有 30 多个聊天频道",
-    "作者固定版本快照对比源码，并指出 OpenClaw 代码体量最庞大，Pi 与 OpenCode 中等，教学用 TinyAgent 最小"
+    "原文认为 harness 控制模型看到什么、如何调工具、如何给出最终答案；前沿模型对弱 harness 更宽容，100B 级开权重模型往往不能，而企业出于成本、隐私或本地部署常必须使用开权重模型",
+    "未改动的 CUGA 在 VAKRA 样本任务上工具选择成功率 12%、多跳 19%，同模型 LangGraph ReAct 参考 agent 为 50.5% 与 25.1%；原文称检查过的失败都指向 harness 而非模型",
+    "教训转为可复用配置项：工具选择单独成步、多跳需逐步查看结果而非代码优先一次写完整条链、答案须来自模型实际看过的数据；原文列出三点，第一点为原生函数调用，后续内容被截断"
    ],
    "topics": [
     "harness",
-    "agent-loop",
-    "context-engineering"
+    "tool-use",
+    "agent-loop"
    ],
    "category": "Agent 与开发",
    "categories": [
     "Agent 与开发"
    ],
    "horizon": "long",
-   "score": 83.7,
+   "score": 85.8,
    "status": "published",
    "extra": {
-    "hn_points": 275,
-    "hn_comments": 46,
+    "content_source": "direct",
     "outbound": {
      "arxiv": [
-      "2210.03629",
-      "2303.11366",
-      "2305.16291",
-      "2402.01030",
-      "2611.32946"
+      "2510.23856",
+      "2608.12282"
      ],
      "links": [
-      "https://substack.com/@maartengrootendorst",
-      "https://github.com/earendil-works/pi",
-      "https://github.com/anomalyco/opencode",
-      "https://github.com/nousresearch/hermes-agent",
-      "https://github.com/openclaw/openclaw",
-      "https://substackcdn.com/image/fetch/$s_!cKej!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F978ac9a2-79f5-4d7a-bc32-bd7308752988_1456x1316.png",
-      "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models",
-      "https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents",
-      "https://substackcdn.com/image/fetch/$s_!yn5M!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F40936b9b-3c83-4138-a950-1d7ce45345ff_1456x776.png",
-      "https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/tree/2fbd07e593",
-      "https://github.com/earendil-works/pi/tree/381a2d8eb62b9f7e4c710cf66aa516f8a92cb9bd",
-      "https://github.com/anomalyco/opencode/tree/34d8ded0c58dd66808c1d60e081e8c66da12a896",
-      "https://github.com/NousResearch/hermes-agent/tree/0e427d788d253630d38a3a51cd76849e73cd6925",
-      "https://github.com/openclaw/openclaw/tree/a05ccb5b279d513b3248955fb79265d2dbd55c70",
-      "https://substackcdn.com/image/fetch/$s_!yV1r!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffd0a623b-cab0-4732-b66c-d8a17f8ca572_1456x468.png",
-      "https://substackcdn.com/image/fetch/$s_!Cs0o!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3673b8ee-7cbe-4775-a756-e70a85aac400_1456x508.png",
-      "https://substackcdn.com/image/fetch/$s_!pqiD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F514ca202-fa85-4679-bbd7-feb2001682a5_1456x796.png",
-      "https://substackcdn.com/image/fetch/$s_!FdQW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F679bbd68-3df7-45df-872f-1326131130a9_1456x716.png",
-      "https://substackcdn.com/image/fetch/$s_!hATD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F934011e7-2c36-4256-a6f2-efd29f927bc6_1456x584.png",
-      "https://arxiv.org/abs/2210.03629",
-      "https://substackcdn.com/image/fetch/$s_!Pn3y!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F384189d0-d323-4c01-9ade-74fdd9edb37b_1456x572.png",
-      "https://substackcdn.com/image/fetch/$s_!mvB6!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F802c573f-2e01-49dd-9737-ae10fb4796a6_1456x1034.png",
-      "https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/2fbd07e593/src/illustrated_agents/agent.py#L46-L80",
-      "https://substackcdn.com/image/fetch/$s_!uW04!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F66d320c5-2f3e-4b0b-a6de-ef26d9a78ce4_1456x572.png",
-      "https://substackcdn.com/image/fetch/$s_!DtUd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F49b1d416-239d-42b1-9002-2690ecde2572_1456x628.png",
-      "https://substackcdn.com/image/fetch/$s_!wIJJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F698a3c7a-d380-4209-ae58-17d060e634b7_1456x820.png",
-      "https://substackcdn.com/image/fetch/$s_!MR-f!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8ec767a9-d3b9-4ced-bb2d-2f0d35adcf5c_1456x680.png",
-      "https://substackcdn.com/image/fetch/$s_!Q0FL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc64e0c64-8f8a-478b-975c-9013157a76b0_1456x764.png",
-      "https://substackcdn.com/image/fetch/$s_!SOuV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F76f780ec-1be5-4d85-a8f0-5d858a3d71fc_1456x644.png",
-      "https://github.com/earendil-works/pi/blob/381a2d8eb62b9f7e4c710cf66aa516f8a92cb9bd/packages/agent/src/agent-loop.ts#L294-L308",
-      "https://substackcdn.com/image/fetch/$s_!Wd6P!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffc58d9f3-2f1d-4068-8d60-dbf9ab7af48f_1456x620.png",
-      "https://substackcdn.com/image/fetch/$s_!vlA_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7796563e-6c87-4d39-b455-dd125e244e0a_1456x820.png",
-      "https://substackcdn.com/image/fetch/$s_!1Js1!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6de739a1-92d9-4d80-bb9a-ba46ec46446b_1456x772.png",
-      "https://arxiv.org/abs/2402.01030",
-      "https://substackcdn.com/image/fetch/$s_!m9vO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4110b277-0732-4e94-8fcf-b648e8cab3ad_1456x688.png",
-      "https://substackcdn.com/image/fetch/$s_!ayrQ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5978e98-306f-4f7b-b26b-9432963fb113_1456x868.png",
-      "https://substackcdn.com/image/fetch/$s_!Ba1V!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc0ee4fbb-28f3-4de6-93d7-38611208982a_1456x636.png",
-      "https://substackcdn.com/image/fetch/$s_!cuK1!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7680b7c6-13a6-438f-b416-ae375b9185b5_1456x904.png",
-      "https://substackcdn.com/image/fetch/$s_!AdOE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fba74c935-7b22-40ae-a8b3-0af2b73b627e_1456x904.png",
-      "https://substackcdn.com/image/fetch/$s_!Q5Y-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2b2f282a-8ea6-4a9c-bde7-d13385f8100a_1456x696.png"
+      "https://github.com/cuga-project/cuga-agent",
+      "https://github.com/IBM/vakra",
+      "https://huggingface.co/openai/gpt-oss-120b",
+      "https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png",
+      "https://cuga.dev/",
+      "https://arxiv.org/abs/2510.23856",
+      "https://arxiv.org/abs/2608.12282",
+      "https://huggingface.co/datasets/ibm-research/VAKRA",
+      "https://ibm-research-vakra.hf.space/",
+      "https://research.ibm.com/blog/cuga-agent-framework",
+      "https://huggingface.co/blog/ibm-research/cuga-on-hugging-face",
+      "https://huggingface.co/blog/ibm-research/cuga-apps",
+      "https://huggingface.co/blog/ibm-research/cuga-harness",
+      "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
+      "https://www.ibm.com/new/announcements/introducing-vakra-benchmark",
+      "https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis",
+      "https://sites.google.com/view/vakrasemeval2027"
      ]
     },
-    "content_source": "direct",
     "summary_mode": "full"
    }
   },
   {
-   "id": "e093bb0035b60f22",
-   "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-   "title": "State of Open Source on Hugging Face: Fall 2026",
+   "id": "8ce253a3f85cd04a",
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
    "source": "Hugging Face Blog",
    "tier": "S",
-   "published_at": "2026-11-30T22:15:02+00:00",
-   "summary_short": "Hugging Face 秋季开源报告：开源模型仅落后闭源前沿数月，成本约十分之一",
-   "summary_long": "Hugging Face 团队发布《State of Open Source》秋季报告，检视开源 AI 整体格局及自 2026 年夏季以来的变化，并延续其春季与 2025 年的系列分析。报告称 Hub 目前托管逾 300 万个公开模型、100 万数据集和 150 万 Space，十个月内新增约 200 万仓库。Qwen3.8-27B 首月获逾 1.3 万点赞，为史上最快，三个月内突破 1.8 万；最受青睐的开源模型多数来自中国实验室（Qwen、Kimi、DeepSeek）。报告称开源模型仅落后闭源前沿约几个月、成本约十分之一；AI World 综合榜显示领先开源版本落后 2 至 5 个月。GLM-5.2 在单轮网页设计评测中超过 Claude Fable 5，输出 token 标价为每百万 4.40 美元对 50 美元。Kimi K3 在 GPQA Diamond 得 93.5%；DeepSWE 统一测试框架下 GLM-5.3 与 Kimi K3 均解决 69% 任务。报告也指出追赶并不均衡，尤其在科研领域。",
+   "published_at": "2026-12-01T15:56:55+00:00",
+   "summary_short": "开源深度研究智能体DR Tulu 2发布：4B参数在9/10基准领先。",
+   "summary_long": "DR Tulu 2 是原文发布的开源深度研究（DR）智能体，同时推出 DR-Anything 框架，用于自动构建和扩展模拟训练环境。原文称，DR-Tulu2-4B 仅 4B 参数且不使用蒸馏，在 10 项高难基准中的 9 项上刷新开放 DR 智能体最优成绩。它在覆盖通用网页、金融和科学研究的 10 项基准上，平均准确率比带页面摘要器的最强开放基线 Tongyi DeepResearch 高 9.7 分，也比基于更大 Nemotron 3 Super 120B-A12B 构建的 DR 智能体高逾 8 分。原文指出，DR 智能体的 RL 训练依赖带评分标准的题目和搜索环境，训练时常用商业搜索 API，带来成本、限流和第三方依赖瓶颈。DR-Anything 从文档集合和少量种子问题构建本地搜索环境、训练题与评分标准，把搜索移到离线；实验显示 100 个问题即可提升新任务表现，模拟训练迁移到实时网页搜索未观察到 sim-to-real gap。团队开放模型权重、方法、训练基础设施和模拟环境。",
    "key_points": [
-    "Hub 规模：逾 300 万公开模型、100 万数据集、150 万 Space，十个月内新增约 200 万仓库；机器人与评测数据集一年增长 15 倍",
-    "成本与差距：开源模型落后闭源前沿约 2 至 5 个月，成本约为十分之一；DeepSWE 上 GLM-5.3 每任务 3.99 美元，Fable 5 为 13.41 美元，完成率仅差 1 个百分点",
-    "生态分布：最受青睐的开源模型多数来自中国实验室 Qwen、Kimi、DeepSeek；西欧与韩国的主权模型（Mistral、Apertus 等）同期发布；科研领域追赶不均"
-   ],
-   "topics": [
-    "open-source",
-    "eval"
-   ],
-   "category": "行业动态",
-   "categories": [
-    "行业动态",
-    "评测"
-   ],
-   "horizon": "short",
-   "score": 81.6,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [
-      "2510.11977",
-      "2610.15542"
-     ],
-     "links": [
-      "https://huggingface.co/blog/state-of-open-models-summer-2026",
-      "https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026",
-      "https://huggingface.co/blog/evijit/hf-hub-ecosystem-overview",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-1.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-2.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-3.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-4.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-5.png",
-      "https://aileaderboard.franri.dev/scatter?logo=1&color=white&view=date",
-      "https://huggingface.co/zai-org/GLM-5.2",
-      "https://notes.designarena.ai/how-glm-5-2-beat-fable-5-at-website-design/",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png",
-      "https://huggingface.co/moonshotai/Kimi-K3#3-evaluation-results",
-      "https://deepswe.datacurve.ai/",
-      "https://huggingface.co/zai-org/GLM-5.3",
-      "https://huggingface.co/moonshotai/Kimi-K3",
-      "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
-      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "https://llm-stats.com/benchmarks/biomysterybench",
-      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-      "https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release",
-      "https://huggingface.co/blog/dlouapre/physics-intern",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-7.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-8.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-9.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-10.png",
-      "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-12.png",
-      "https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png",
-      "https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.5",
-      "https://huggingface.co/spaces/Supertone/supertonic-3",
-      "https://huggingface.co/docs/hub/agents-mcp",
-      "https://huggingface.co/docs/hub/agents-skills",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "39c5aa0c0843bc0f",
-   "url": "https://huggingface.co/blog/nvidia/autofa",
-   "title": "AutoFA: Towards Targeted AI Improvement",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-11-30T13:56:10+00:00",
-   "summary_short": "AutoFA开源工具包：超越聚合分数，分析模型为何失败",
-   "summary_long": "评估分数只能说明模型失败的频率，不能说明失败的方式和原因；同一个失败在聚合指标中可能来自误读图像、利用评测捷径或被错误参考答案惩罚，而每种情况需要不同干预，例如改进训练数据、修改奖励信号、调整评估框架或修正基准。失败分类法试图用共享错误类别弥合这一差距，但预定义类别常掩盖需要不同修复的机制，模型演化后也难以捕捉未知的新失败模式，难以在无人持续监督下保持全面可用。NVIDIA 在原文中介绍 AutoFA：一个面向失败分析的新开源工具包，目标是超越聚合分数和静态分类法，更系统地理解模型如何以及为何失败。原文将失败模式定义为跨轨迹、有时跨基准反复出现的模式，捕捉共享行为、症状或机制，而非单个错误答案或基准类别。文中用 CharXiv 图表问答和 DeepSWE 编码代理两个例子说明这一分析方式。",
-   "key_points": [
-    "评估分数只告诉失败频率，不告诉失败方式与原因；误读图像、利用评测捷径、错误参考答案等不同失败需要不同干预。",
-    "AutoFA 是 NVIDIA 提出的开源失败分析工具包，目标是超越聚合分数和静态分类法，系统理解模型如何及为何失败。",
-    "原文用 CharXiv 与 DeepSWE 例子说明失败模式：模型会依据基准答案惯例假设“总有一个答案”，或自行假设任务未声明的规则；CharXiv 案例中该模式解释 BabyVision 26%、CharXiv 21%、ChartQA Pro 12% 的失败。"
-   ],
-   "topics": [
-    "eval",
-    "harness",
-    "coding-agent"
-   ],
-   "category": "评测",
-   "categories": [
-    "评测",
-    "Agent 与开发"
-   ],
-   "horizon": "long",
-   "score": 81.3,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [
-      "2607.28802"
-     ],
-     "links": [
-      "https://github.com/NVIDIA/AutoFA",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/7xqi7dmumZm1zS_GRD7MZ.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/uzDhu383-nqb_1P46ULmM.png",
-      "https://arxiv.org/abs/2607.28802",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/tw3ZkPLi9QMIIUu8ldBM_.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/13X0siTZGvWIO9EdP0rNw.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/j084cqFhdJ4x_rvgf7IpF.png",
-      "https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/wbgtBdcasjC7WEHz3k--F.png",
-      "http://github.com/NVIDIA/AutoFA",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/bBL4tr4W7AmaGt-_mpLJM.png"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "3b4689b77f79c134",
-   "url": "https://arxiv.org/abs/2611.37727v1",
-   "title": "Granite Docling V2: Technical Report",
-   "source": "论文（被提及）",
-   "tier": "A",
-   "published_at": "2026-11-27T16:44:26+00:00",
-   "summary_short": "两个紧凑视觉语言模型把页面图像直接转成保结构、省 token 的 DocLang 标记",
-   "summary_long": "Granite Docling V2 包含两个紧凑视觉语言模型（500M 与 2B），围绕“文档表示应同时保留结构与文本”的原则设计。模型把页面图像直接转成 DocLang：一种结构化标记语言，每个元素带类型、页面位置与阅读顺序，覆盖标题、段落、行内数学、含完整单元格结构的表格、公式、代码、嵌套列表、图片及说明。DocLang 兼顾紧凑分词，位置坐标映射为单个 token，表格比 HTML 更省 token，标注、训练与评估共用同一表示。数据以 DocLang 标注整理，训练分四阶段：通过图像说明做视觉-语言对齐、在分辨率与上下文课程下学习页面到 DocLang 转换的预训练、监督微调，以及基于 DocLang 输出计算可验证奖励的强化学习。2B 由 Granite 4.0 1B 剪枝蒸馏以加快解码；500M 基于 Granite 4.0 350M 并加可学习密度路由器，仅对密集页面分配额外视觉 token。强化学习引入元素级信用分配、前缀条件 rollout 与有效性门。评估以 DocLang 原生标注基准、按整页结构打分；因修订公开基准真值，分数与原基准不可比。",
-   "key_points": [
-    "提出 DocLang 结构化标记语言，每个元素携带类型、页面位置与阅读顺序，并用单一表示贯穿标注、训练与评估",
-    "训练四阶段：视觉-语言对齐、文档预训练（分辨率与上下文课程）、监督微调、以及在 DocLang 输出上计算可验证奖励的强化学习",
-    "2B 由 Granite 4.0 1B 剪枝蒸馏以加速解码；500M 基于 Granite 4.0 350M 并加入可学习密度路由器，只给密集页面分配额外视觉 token"
+    "DR-Tulu2-4B 仅 4B 参数、无蒸馏，在 10 项基准中的 9 项上为开放 DR 智能体最优。",
+    "在通用网页、金融、科研 10 项基准上平均比 Tongyi DeepResearch（带页面摘要器）高 9.7 分，比基于 Nemotron 3 Super 120B-A12B 的 DR 智能体高逾 8 分。",
+    "DR-Anything 用文档集合和少量种子问题自动生成多样搜索任务与本地模拟搜索环境；100 个问题即可提升新任务表现，模拟到真实网页搜索未观察到 sim-to-real gap。"
    ],
    "topics": [
     "post-training",
-    "eval"
+    "agent-loop",
+    "open-source"
    ],
    "category": "模型",
    "categories": [
     "模型",
-    "研究论文"
+    "Agent 与开发"
    ],
    "horizon": "long",
-   "score": 80.2,
+   "score": 85.5,
    "status": "published",
    "extra": {
-    "authors": [
-     "Ahmed Nassar",
-     "Matteo Omenetti",
-     "Christoph Auer",
-     "Cesar Berrospi Ramis",
-     "Michele Dolfi",
-     "Said Gürbüz",
-     "Viktor Kuropiatnyk",
-     "Nikolaos Livathinos"
-    ],
-    "author_count": 19,
-    "arxiv_via": "mention",
-    "mentioned_by": [
-     "Hugging Face Blog"
-    ],
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://allenai.org/papers/dr-tulu2",
+      "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "https://huggingface.co/collections/allenai/dr-tulu2",
+      "https://github.com/allenai/dr-tulu2",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/QQq0wmkssD9S-AMbK1H9Q.png",
+      "https://www.datocms-assets.com/64837/1796108032-fig-accuracy-vs-cost-linear.png",
+      "https://allenai.org/blog/beyond-the-model",
+      "https://allenai.org/blog/dr-tulu",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/byOBFiOG56KqKnDQ_JnBQ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/yxcwV102u-L9aGm0FXy6G.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mZ-jRFDzGV_LxXyYGFwnX.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/R52HVD3o3Q8fHrf-nuqdL.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/L9KMQtqa_ss0P3n8H0JWl.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/JnffwHrgEdJQvgnonutFg.png",
+      "https://www.datocms-assets.com/64837/1796116466-dr-tulu2-four-research-benchmarks-cream.png"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "a20805e4e2a8c492",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-12-01T16:27:59+00:00",
+   "summary_short": "Claude 5分钟缓存过期重建占总账单23.1%，GPT为9.3%",
+   "summary_long": "原文统计2026年10月24日至11月22日共30天的编码代理流量（Claude Code、OpenCode、Codex、Pi、Kilo）：因开发者离开导致缓存过期重建的费用占Claude总账单23.1%，GPT为9.3%。两家按token计的缓存倍率相同（读0.05倍、写1.25倍输入价），差别在默认TTL——Claude为5分钟，GPT为30分钟（下限）。停顿超30分钟时两者接近（7.8%对8.5%），但5到30分钟的停顿中Claude损失15.2%，GPT仅0.8%。210,000 token的Claude Opus 5.5会话停顿8分钟，0.04美元的缓存读变为1.05美元缓存写，该窗口内81%的Opus 5.5停顿会触发。命中率呈断崖：Anthropic API在4:45–5:00为98.4%，5:15–5:30跌至6.5%；GPT-6.1 Sol在Azure上维持95.8%至27–29分钟，31–33分钟降至1.9%。更长TTL选项采用率低，OpenCode为0%，Claude Code多数路由2%–10%。",
+   "key_points": [
+    "30天跨五种编码工具的流量统计中，Claude总账单23.1%用于重建过期提示缓存，GPT为9.3%",
+    "差异来源是默认TTL：Claude 5分钟、GPT 30分钟（下限），而两家的缓存读写倍率相同；5至30分钟的停顿Claude损失15.2%账单，GPT仅0.8%",
+    "缓存命中率出现断崖：Anthropic API在5:00后从98.4%跌至6.5%，GPT-6.1 Sol在Azure上到31–33分钟才降至1.9%；Claude的1小时长TTL选项采用率低（OpenCode 0%，Claude Code多数路由2%–10%）"
+   ],
+   "topics": [
+    "coding-agent",
+    "context-engineering"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型"
+   ],
+   "horizon": "short",
+   "score": 82.3,
+   "status": "published",
+   "extra": {
+    "hn_points": 436,
+    "hn_comments": 196,
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "1892b127ca8ef8d1",
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-02T15:06:47+00:00",
+   "summary_short": "EVA-Bench扩展至9语言，暴露英语评测测不出的语音智能体缺陷",
+   "summary_long": "现有语音智能体基准（包括EVA-Bench初版）多以英语评测，但企业语音智能体常需服务多语言来电者。原文指出三类英语评测无法暴露的语言特有问题：一是实体识别，如日语中字母Q与数字9同读kyū，来电者用母语字母拼读而系统以罗马化形式存储；二是语法性别与正式度，如动词形式与设定人设性别不符、法语tu/vous、日语敬语，印地语中动词与对话者性别一致时还可能误判来电者性别；三是跨语言边界，如印地语中英混说属常态、英文产品名与外来词、后端数据为英文或罗马化形式、需翻译工具输出。为此发布EVA-Multilingual，覆盖全部213个企业场景、9种语言（英语加8种）。场景横跨航空客服、医疗HR与IT服务管理三个领域，沿用EVA-A（任务完成、忠实性、语音保真）与EVA-X（对话推进、简洁、轮次）两套指标。原文称对六个语音智能体系统做了评测，但所给文本未列出具体结果。",
+   "key_points": [
+    "EVA-Multilingual覆盖全部213个企业场景、9种语言（英语加8种），针对英语评测测不到的语言特有问题。",
+    "三类语言特有问题：实体识别（如日语Q与9同音）、语法性别与正式度（法语tu/vous、日语敬语）、跨语言边界（英印混说、英文产品名与罗马化存储）。",
+    "沿用EVA-A（任务完成、忠实性、语音保真）与EVA-X（对话推进、简洁、轮次）两套指标，场景涵盖航空客服、医疗HR与ITSM三个领域。"
+   ],
+   "topics": [
+    "eval"
+   ],
+   "category": "评测",
+   "categories": [
+    "评测"
+   ],
+   "horizon": "long",
+   "score": 79.8,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [
+      "2604.04847",
+      "2605.13841",
+      "2607.27453"
+     ],
+     "links": [
+      "https://arxiv.org/abs/2605.13841",
+      "https://servicenow.github.io/eva/",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/EHO4iUm6k5jHBREzJoQKM.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/LfPaZvO1eFM0MeXd6MKKk.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/HWfqcBppjLGu6QWfM90dw.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/qlRmbqimwCBPAkUSGcNlT.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/AwZpSwUuJ8_JxJV-GRDvE.png",
+      "https://servicenow.github.io/eva/#results",
+      "https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language",
+      "https://arxiv.org/abs/2604.04847",
+      "https://arxiv.org/abs/2607.27453"
+     ]
+    },
     "summary_mode": "full"
    }
   }
  ],
  "items": [
   {
-   "id": "7d2ca2b8649f4f28",
-   "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+   "id": "a404d4615ff2ffe7",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
    "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
    "source": "GitHub Blog (AI)",
    "tier": "S",
    "published_at": "2026-11-30T17:30:00+00:00",
-   "summary_short": "多个小模型审查者并行优于单个强模型，Copilot 据此重建代码审查分档",
-   "summary_long": "随着 agent 编写越来越多的代码，每个 PR 合并前仍需审查，人工无法逐行读完，团队开始借助 AI。但 AI 审查者要跨过很高的门槛：漏掉真实 bug，就没人信任它的沉默；误报太多，就没人读它的评论。因此它必须同时做到发现可行动的 bug、压低误报、控制延迟与成本。原文提出，在固定价格下，多个较小的独立审查者搭配互补模型，往往优于单个更强模型的审查者，并用这一思路重建了 Copilot code review 的 Lite 与 Balanced 档，新增面向最高风险 PR 的 Max 档。文中用例子说明原理：若某审查者发现某 bug 的概率为 60%，并行跑两次独立审查，至少一次发现的概率升至 84%，成本翻倍；跑三次升至 94%，成本三倍；通式为 1−(1−p)^n，关键是只需一个审查者发现即可。代价是要等最慢的审查者，审查时间可能小幅增加。同模型重复运行到第三次后收益递减，且每个模型因训练而有各自的强项与盲点。用 ReviewBench 测量，在每 PR 3 美元时，组合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键 bug 捕获率从 61.3% 升至 66.2%，提高 4.9 个百分点。合并多方结果时采用投票与 agentic aggregation 两种策略去重并去除误报；投票按票数阈值抑制低置信发现，快速且成本低。",
+   "summary_short": "Copilot 代码审查改用多个互补小模型并行评审，同价位查错率更高",
+   "summary_long": "原文指出，AI 智能体写的代码越来越多，每个 PR 合并前仍需审查，人类审查者读不完全部代码，团队因此借助 AI。但 AI 审查者门槛很高：漏掉真实缺陷就没人信任，误报太多就没人看，还要控制延迟与成本。文章的核心发现是：在固定价格下，多个使用互补模型的小型独立审查器，往往优于单个更强模型的审查器。原文以概率说明——如果单个审查器发现某个缺陷的概率是 60%，并行运行两次会把这一概率提高到 84%（成本翻倍），运行三次则提高到 94%（成本三倍）；第三次之后收益递减，而且各模型有各自的盲区。据 ReviewBench 测量，在每 PR 3 美元价位，组合 GPT-6.1 Sol 与 Claude Opus 5.5 把关键缺陷发现率从 61.3% 提升到 66.2%，提高 4.9 个百分点。为把多方结果合成一份统一评审，Copilot code review 用投票与 agentic aggregation 两种策略去重并剔除误报。",
    "key_points": [
-    "固定价格下，多个较小的独立审查者使用互补模型，往往优于单个更强模型的审查者；这是重建 Copilot code review 各档位的依据",
-    "概率示例：单次命中率 60% 的审查者并行跑两次可将至少一次命中的概率提到 84%、三次到 94%，成本同步翻倍与三倍；同模型重复在第三次后收益递减",
-    "ReviewBench 上每 PR 3 美元时，组合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键 bug 捕获率从 61.3% 升至 66.2%（+4.9 个百分点）；结果合并靠投票与 agentic aggregation 去重、去误报"
+    "在固定价格下，多个互补模型的小型独立审查器常优于单个更强模型的审查器；Copilot code review 据此重建了 Lite 与 Balanced 两档，并新增面向高风险 PR 的 Max 档",
+    "概率模型显示：如果单个审查器发现某个缺陷的概率为 60%，并行运行两次会升至 84%，运行三次会升至 94%；第三次之后收益递减，而且各模型因训练存在各自的盲区",
+    "ReviewBench 测量显示，在每 PR 3 美元价位，组合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键缺陷发现率从 61.3% 升至 66.2%；合并审查结果时使用投票与 agentic aggregation 去重、剔除低票与误报"
    ],
    "topics": [
     "multi-agent",
-    "harness",
     "coding-agent"
    ],
    "category": "Agent 与开发",
@@ -334,7 +277,7 @@
     "Agent 与开发"
    ],
    "horizon": "long",
-   "score": 87.9,
+   "score": 86.4,
    "status": "published",
    "extra": {
     "content_source": "rss",
@@ -346,391 +289,325 @@
     "outbound": {
      "arxiv": [],
      "links": [
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#why-does-this-work-a-simple-example",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#same-model-and-mixed-model-reviews",
       "https://review-bench.ai/",
       "https://github.blog/ai-and-ml/github-copilot/reviewbench-an-open-benchmark-for-ai-code-review/",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#cohesive-reviews",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#new-review-tiers",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-we-measure",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#what-is-the-difference-in-coverage-and-quality",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-much-do-the-tiers-cost",
       "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-long-does-each-tier-take",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#just-a-starting-point",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#next-review-effort-that-fits-the-change",
       "https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals",
-      "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-      "https://github.blog"
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#acknowledgments",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "https://blog.github.com"
      ]
     },
     "summary_mode": "full"
    }
   },
   {
-   "id": "1ce9d49b2793cc51",
-   "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
-   "title": "A Visual Guide to Agent Harnesses",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-30T16:45:17+00:00",
-   "summary_short": "30多张自制图从源码拆解Pi等四种agent harness的设计差异",
-   "summary_long": "原文讨论如何理解 agent harness：LLM 本身只是“文本进、文本出”的无状态机器，harness 则是模型之外的一切，包括构造提示词、执行工具、保存会话、施加护栏；两者合起来才构成 agent。作者与合著者为《An Illustrated Guide to AI Agents》做了一款教学用 harness TinyAgent，并以此出发阅读 Pi、OpenCode、Hermes、OpenClaw 四个框架的源码，用 30 多张自制图展示其内部结构；由于框架更新快，作者固定了各自的版本快照（TinyAgent v0.1.1、pi v1.2.0、OpenCode v2.0.29、Hermes 0e427d7、OpenClaw v2026.10.3）。原文指出：把同一个 LLM 放进不同 harness 会得到四个完全不同的 agent——Pi 最极简，OpenCode 用共享服务器服务不同客户端，Hermes 把 skills 循环回记忆，OpenClaw 有 30 多个聊天频道。体量上 TinyAgent 因要放进书里而很小，Pi 与 OpenCode 中等，OpenClaw 相当庞大；作者还区分了核心应用与插件。四者都有可读、改、执行代码的 Coding 内核，Hermes 与 OpenClaw 另加个人助理层，支持 Slack 等聊天连接器。",
+   "id": "9481c9bad7bc5229",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T15:50:26+00:00",
+   "summary_short": "模型不变只改 harness，CUGA 在 VAKRA 多跳任务成功率从 19% 升至 52.8%",
+   "summary_long": "CUGA 是开源 agent。团队在 VAKRA 基准上用 GPT-OSS-120B 测试：模型不变，只改 harness，即模型看到什么、如何调工具、如何给出最终答案。VAKRA 从 BI API、工具选择、多跳、多源多跳四方面评分。未改动的 CUGA 在样本任务上工具选择成功率 12%、多跳 19%，同模型的 LangGraph ReAct 参考 agent 为 50.5% 与 25.1%；所检查的失败都指向 harness 而非模型。原文给出的教训：数百个名称与 schema 相近的 API 全塞进 prompt 会让模型选错工具或编造参数，工具选择应在模型看到目录前单独成步；默认的代码优先执行会先写好整条调用链，多跳任务中易用错中间结果，需看一步结果再走下一步；答案必须来自模型实际看过的数据。这些教训被做成可复用配置项，原文列出三点，第一点为原生函数调用，之后内容截断。改进后 CUGA 四项能力均超过同模型 LangGraph ReAct，多跳 19% 升至 52.8%，全部开源，VAKRA 集成放在单独 adapter。",
    "key_points": [
-    "LLM 无状态，harness 负责生成提示词、执行工具、存储会话、执行护栏，二者合起来才是 agent",
-    "同一个 LLM 放进四个 harness 会得到四个不同 agent：Pi 最极简、OpenCode 用共享服务器对接不同客户端、Hermes 把 skills 回灌记忆、OpenClaw 有 30 多个聊天频道",
-    "作者固定版本快照对比源码，并指出 OpenClaw 代码体量最庞大，Pi 与 OpenCode 中等，教学用 TinyAgent 最小"
+    "原文认为 harness 控制模型看到什么、如何调工具、如何给出最终答案；前沿模型对弱 harness 更宽容，100B 级开权重模型往往不能，而企业出于成本、隐私或本地部署常必须使用开权重模型",
+    "未改动的 CUGA 在 VAKRA 样本任务上工具选择成功率 12%、多跳 19%，同模型 LangGraph ReAct 参考 agent 为 50.5% 与 25.1%；原文称检查过的失败都指向 harness 而非模型",
+    "教训转为可复用配置项：工具选择单独成步、多跳需逐步查看结果而非代码优先一次写完整条链、答案须来自模型实际看过的数据；原文列出三点，第一点为原生函数调用，后续内容被截断"
    ],
    "topics": [
     "harness",
-    "agent-loop",
-    "context-engineering"
+    "tool-use",
+    "agent-loop"
    ],
    "category": "Agent 与开发",
    "categories": [
     "Agent 与开发"
    ],
    "horizon": "long",
-   "score": 83.7,
+   "score": 85.8,
    "status": "published",
    "extra": {
-    "hn_points": 275,
-    "hn_comments": 46,
+    "content_source": "direct",
     "outbound": {
      "arxiv": [
-      "2210.03629",
-      "2303.11366",
-      "2305.16291",
-      "2402.01030",
-      "2611.32946"
+      "2510.23856",
+      "2608.12282"
      ],
      "links": [
-      "https://substack.com/@maartengrootendorst",
-      "https://github.com/earendil-works/pi",
-      "https://github.com/anomalyco/opencode",
-      "https://github.com/nousresearch/hermes-agent",
-      "https://github.com/openclaw/openclaw",
-      "https://substackcdn.com/image/fetch/$s_!cKej!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F978ac9a2-79f5-4d7a-bc32-bd7308752988_1456x1316.png",
-      "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models",
-      "https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents",
-      "https://substackcdn.com/image/fetch/$s_!yn5M!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F40936b9b-3c83-4138-a950-1d7ce45345ff_1456x776.png",
-      "https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/tree/2fbd07e593",
-      "https://github.com/earendil-works/pi/tree/381a2d8eb62b9f7e4c710cf66aa516f8a92cb9bd",
-      "https://github.com/anomalyco/opencode/tree/34d8ded0c58dd66808c1d60e081e8c66da12a896",
-      "https://github.com/NousResearch/hermes-agent/tree/0e427d788d253630d38a3a51cd76849e73cd6925",
-      "https://github.com/openclaw/openclaw/tree/a05ccb5b279d513b3248955fb79265d2dbd55c70",
-      "https://substackcdn.com/image/fetch/$s_!yV1r!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffd0a623b-cab0-4732-b66c-d8a17f8ca572_1456x468.png",
-      "https://substackcdn.com/image/fetch/$s_!Cs0o!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3673b8ee-7cbe-4775-a756-e70a85aac400_1456x508.png",
-      "https://substackcdn.com/image/fetch/$s_!pqiD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F514ca202-fa85-4679-bbd7-feb2001682a5_1456x796.png",
-      "https://substackcdn.com/image/fetch/$s_!FdQW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F679bbd68-3df7-45df-872f-1326131130a9_1456x716.png",
-      "https://substackcdn.com/image/fetch/$s_!hATD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F934011e7-2c36-4256-a6f2-efd29f927bc6_1456x584.png",
-      "https://arxiv.org/abs/2210.03629",
-      "https://substackcdn.com/image/fetch/$s_!Pn3y!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F384189d0-d323-4c01-9ade-74fdd9edb37b_1456x572.png",
-      "https://substackcdn.com/image/fetch/$s_!mvB6!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F802c573f-2e01-49dd-9737-ae10fb4796a6_1456x1034.png",
-      "https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/2fbd07e593/src/illustrated_agents/agent.py#L46-L80",
-      "https://substackcdn.com/image/fetch/$s_!uW04!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F66d320c5-2f3e-4b0b-a6de-ef26d9a78ce4_1456x572.png",
-      "https://substackcdn.com/image/fetch/$s_!DtUd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F49b1d416-239d-42b1-9002-2690ecde2572_1456x628.png",
-      "https://substackcdn.com/image/fetch/$s_!wIJJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F698a3c7a-d380-4209-ae58-17d060e634b7_1456x820.png",
-      "https://substackcdn.com/image/fetch/$s_!MR-f!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8ec767a9-d3b9-4ced-bb2d-2f0d35adcf5c_1456x680.png",
-      "https://substackcdn.com/image/fetch/$s_!Q0FL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc64e0c64-8f8a-478b-975c-9013157a76b0_1456x764.png",
-      "https://substackcdn.com/image/fetch/$s_!SOuV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F76f780ec-1be5-4d85-a8f0-5d858a3d71fc_1456x644.png",
-      "https://github.com/earendil-works/pi/blob/381a2d8eb62b9f7e4c710cf66aa516f8a92cb9bd/packages/agent/src/agent-loop.ts#L294-L308",
-      "https://substackcdn.com/image/fetch/$s_!Wd6P!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffc58d9f3-2f1d-4068-8d60-dbf9ab7af48f_1456x620.png",
-      "https://substackcdn.com/image/fetch/$s_!vlA_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7796563e-6c87-4d39-b455-dd125e244e0a_1456x820.png",
-      "https://substackcdn.com/image/fetch/$s_!1Js1!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6de739a1-92d9-4d80-bb9a-ba46ec46446b_1456x772.png",
-      "https://arxiv.org/abs/2402.01030",
-      "https://substackcdn.com/image/fetch/$s_!m9vO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4110b277-0732-4e94-8fcf-b648e8cab3ad_1456x688.png",
-      "https://substackcdn.com/image/fetch/$s_!ayrQ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5978e98-306f-4f7b-b26b-9432963fb113_1456x868.png",
-      "https://substackcdn.com/image/fetch/$s_!Ba1V!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc0ee4fbb-28f3-4de6-93d7-38611208982a_1456x636.png",
-      "https://substackcdn.com/image/fetch/$s_!cuK1!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7680b7c6-13a6-438f-b416-ae375b9185b5_1456x904.png",
-      "https://substackcdn.com/image/fetch/$s_!AdOE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fba74c935-7b22-40ae-a8b3-0af2b73b627e_1456x904.png",
-      "https://substackcdn.com/image/fetch/$s_!Q5Y-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2b2f282a-8ea6-4a9c-bde7-d13385f8100a_1456x696.png"
+      "https://github.com/cuga-project/cuga-agent",
+      "https://github.com/IBM/vakra",
+      "https://huggingface.co/openai/gpt-oss-120b",
+      "https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png",
+      "https://cuga.dev/",
+      "https://arxiv.org/abs/2510.23856",
+      "https://arxiv.org/abs/2608.12282",
+      "https://huggingface.co/datasets/ibm-research/VAKRA",
+      "https://ibm-research-vakra.hf.space/",
+      "https://research.ibm.com/blog/cuga-agent-framework",
+      "https://huggingface.co/blog/ibm-research/cuga-on-hugging-face",
+      "https://huggingface.co/blog/ibm-research/cuga-apps",
+      "https://huggingface.co/blog/ibm-research/cuga-harness",
+      "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
+      "https://www.ibm.com/new/announcements/introducing-vakra-benchmark",
+      "https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis",
+      "https://sites.google.com/view/vakrasemeval2027"
      ]
     },
-    "content_source": "direct",
     "summary_mode": "full"
    }
   },
   {
-   "id": "e093bb0035b60f22",
-   "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-   "title": "State of Open Source on Hugging Face: Fall 2026",
+   "id": "8ce253a3f85cd04a",
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
    "source": "Hugging Face Blog",
    "tier": "S",
-   "published_at": "2026-11-30T22:15:02+00:00",
-   "summary_short": "Hugging Face 秋季开源报告：开源模型仅落后闭源前沿数月，成本约十分之一",
-   "summary_long": "Hugging Face 团队发布《State of Open Source》秋季报告，检视开源 AI 整体格局及自 2026 年夏季以来的变化，并延续其春季与 2025 年的系列分析。报告称 Hub 目前托管逾 300 万个公开模型、100 万数据集和 150 万 Space，十个月内新增约 200 万仓库。Qwen3.8-27B 首月获逾 1.3 万点赞，为史上最快，三个月内突破 1.8 万；最受青睐的开源模型多数来自中国实验室（Qwen、Kimi、DeepSeek）。报告称开源模型仅落后闭源前沿约几个月、成本约十分之一；AI World 综合榜显示领先开源版本落后 2 至 5 个月。GLM-5.2 在单轮网页设计评测中超过 Claude Fable 5，输出 token 标价为每百万 4.40 美元对 50 美元。Kimi K3 在 GPQA Diamond 得 93.5%；DeepSWE 统一测试框架下 GLM-5.3 与 Kimi K3 均解决 69% 任务。报告也指出追赶并不均衡，尤其在科研领域。",
+   "published_at": "2026-12-01T15:56:55+00:00",
+   "summary_short": "开源深度研究智能体DR Tulu 2发布：4B参数在9/10基准领先。",
+   "summary_long": "DR Tulu 2 是原文发布的开源深度研究（DR）智能体，同时推出 DR-Anything 框架，用于自动构建和扩展模拟训练环境。原文称，DR-Tulu2-4B 仅 4B 参数且不使用蒸馏，在 10 项高难基准中的 9 项上刷新开放 DR 智能体最优成绩。它在覆盖通用网页、金融和科学研究的 10 项基准上，平均准确率比带页面摘要器的最强开放基线 Tongyi DeepResearch 高 9.7 分，也比基于更大 Nemotron 3 Super 120B-A12B 构建的 DR 智能体高逾 8 分。原文指出，DR 智能体的 RL 训练依赖带评分标准的题目和搜索环境，训练时常用商业搜索 API，带来成本、限流和第三方依赖瓶颈。DR-Anything 从文档集合和少量种子问题构建本地搜索环境、训练题与评分标准，把搜索移到离线；实验显示 100 个问题即可提升新任务表现，模拟训练迁移到实时网页搜索未观察到 sim-to-real gap。团队开放模型权重、方法、训练基础设施和模拟环境。",
    "key_points": [
-    "Hub 规模：逾 300 万公开模型、100 万数据集、150 万 Space，十个月内新增约 200 万仓库；机器人与评测数据集一年增长 15 倍",
-    "成本与差距：开源模型落后闭源前沿约 2 至 5 个月，成本约为十分之一；DeepSWE 上 GLM-5.3 每任务 3.99 美元，Fable 5 为 13.41 美元，完成率仅差 1 个百分点",
-    "生态分布：最受青睐的开源模型多数来自中国实验室 Qwen、Kimi、DeepSeek；西欧与韩国的主权模型（Mistral、Apertus 等）同期发布；科研领域追赶不均"
-   ],
-   "topics": [
-    "open-source",
-    "eval"
-   ],
-   "category": "行业动态",
-   "categories": [
-    "行业动态",
-    "评测"
-   ],
-   "horizon": "short",
-   "score": 81.6,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [
-      "2510.11977",
-      "2610.15542"
-     ],
-     "links": [
-      "https://huggingface.co/blog/state-of-open-models-summer-2026",
-      "https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026",
-      "https://huggingface.co/blog/evijit/hf-hub-ecosystem-overview",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-1.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-2.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-3.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-4.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-5.png",
-      "https://aileaderboard.franri.dev/scatter?logo=1&color=white&view=date",
-      "https://huggingface.co/zai-org/GLM-5.2",
-      "https://notes.designarena.ai/how-glm-5-2-beat-fable-5-at-website-design/",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png",
-      "https://huggingface.co/moonshotai/Kimi-K3#3-evaluation-results",
-      "https://deepswe.datacurve.ai/",
-      "https://huggingface.co/zai-org/GLM-5.3",
-      "https://huggingface.co/moonshotai/Kimi-K3",
-      "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
-      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "https://llm-stats.com/benchmarks/biomysterybench",
-      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-      "https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release",
-      "https://huggingface.co/blog/dlouapre/physics-intern",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-7.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-8.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-9.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-10.png",
-      "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-12.png",
-      "https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png",
-      "https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.5",
-      "https://huggingface.co/spaces/Supertone/supertonic-3",
-      "https://huggingface.co/docs/hub/agents-mcp",
-      "https://huggingface.co/docs/hub/agents-skills",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png",
-      "https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "39c5aa0c0843bc0f",
-   "url": "https://huggingface.co/blog/nvidia/autofa",
-   "title": "AutoFA: Towards Targeted AI Improvement",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-11-30T13:56:10+00:00",
-   "summary_short": "AutoFA开源工具包：超越聚合分数，分析模型为何失败",
-   "summary_long": "评估分数只能说明模型失败的频率，不能说明失败的方式和原因；同一个失败在聚合指标中可能来自误读图像、利用评测捷径或被错误参考答案惩罚，而每种情况需要不同干预，例如改进训练数据、修改奖励信号、调整评估框架或修正基准。失败分类法试图用共享错误类别弥合这一差距，但预定义类别常掩盖需要不同修复的机制，模型演化后也难以捕捉未知的新失败模式，难以在无人持续监督下保持全面可用。NVIDIA 在原文中介绍 AutoFA：一个面向失败分析的新开源工具包，目标是超越聚合分数和静态分类法，更系统地理解模型如何以及为何失败。原文将失败模式定义为跨轨迹、有时跨基准反复出现的模式，捕捉共享行为、症状或机制，而非单个错误答案或基准类别。文中用 CharXiv 图表问答和 DeepSWE 编码代理两个例子说明这一分析方式。",
-   "key_points": [
-    "评估分数只告诉失败频率，不告诉失败方式与原因；误读图像、利用评测捷径、错误参考答案等不同失败需要不同干预。",
-    "AutoFA 是 NVIDIA 提出的开源失败分析工具包，目标是超越聚合分数和静态分类法，系统理解模型如何及为何失败。",
-    "原文用 CharXiv 与 DeepSWE 例子说明失败模式：模型会依据基准答案惯例假设“总有一个答案”，或自行假设任务未声明的规则；CharXiv 案例中该模式解释 BabyVision 26%、CharXiv 21%、ChartQA Pro 12% 的失败。"
-   ],
-   "topics": [
-    "eval",
-    "harness",
-    "coding-agent"
-   ],
-   "category": "评测",
-   "categories": [
-    "评测",
-    "Agent 与开发"
-   ],
-   "horizon": "long",
-   "score": 81.3,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [
-      "2607.28802"
-     ],
-     "links": [
-      "https://github.com/NVIDIA/AutoFA",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/7xqi7dmumZm1zS_GRD7MZ.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/uzDhu383-nqb_1P46ULmM.png",
-      "https://arxiv.org/abs/2607.28802",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/tw3ZkPLi9QMIIUu8ldBM_.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/13X0siTZGvWIO9EdP0rNw.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/j084cqFhdJ4x_rvgf7IpF.png",
-      "https://github.com/NVIDIA/AutoFA/issues/new?template=failure_mode_proposal.yml",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/wbgtBdcasjC7WEHz3k--F.png",
-      "http://github.com/NVIDIA/AutoFA",
-      "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/bBL4tr4W7AmaGt-_mpLJM.png"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "3b4689b77f79c134",
-   "url": "https://arxiv.org/abs/2611.37727v1",
-   "title": "Granite Docling V2: Technical Report",
-   "source": "论文（被提及）",
-   "tier": "A",
-   "published_at": "2026-11-27T16:44:26+00:00",
-   "summary_short": "两个紧凑视觉语言模型把页面图像直接转成保结构、省 token 的 DocLang 标记",
-   "summary_long": "Granite Docling V2 包含两个紧凑视觉语言模型（500M 与 2B），围绕“文档表示应同时保留结构与文本”的原则设计。模型把页面图像直接转成 DocLang：一种结构化标记语言，每个元素带类型、页面位置与阅读顺序，覆盖标题、段落、行内数学、含完整单元格结构的表格、公式、代码、嵌套列表、图片及说明。DocLang 兼顾紧凑分词，位置坐标映射为单个 token，表格比 HTML 更省 token，标注、训练与评估共用同一表示。数据以 DocLang 标注整理，训练分四阶段：通过图像说明做视觉-语言对齐、在分辨率与上下文课程下学习页面到 DocLang 转换的预训练、监督微调，以及基于 DocLang 输出计算可验证奖励的强化学习。2B 由 Granite 4.0 1B 剪枝蒸馏以加快解码；500M 基于 Granite 4.0 350M 并加可学习密度路由器，仅对密集页面分配额外视觉 token。强化学习引入元素级信用分配、前缀条件 rollout 与有效性门。评估以 DocLang 原生标注基准、按整页结构打分；因修订公开基准真值，分数与原基准不可比。",
-   "key_points": [
-    "提出 DocLang 结构化标记语言，每个元素携带类型、页面位置与阅读顺序，并用单一表示贯穿标注、训练与评估",
-    "训练四阶段：视觉-语言对齐、文档预训练（分辨率与上下文课程）、监督微调、以及在 DocLang 输出上计算可验证奖励的强化学习",
-    "2B 由 Granite 4.0 1B 剪枝蒸馏以加速解码；500M 基于 Granite 4.0 350M 并加入可学习密度路由器，只给密集页面分配额外视觉 token"
+    "DR-Tulu2-4B 仅 4B 参数、无蒸馏，在 10 项基准中的 9 项上为开放 DR 智能体最优。",
+    "在通用网页、金融、科研 10 项基准上平均比 Tongyi DeepResearch（带页面摘要器）高 9.7 分，比基于 Nemotron 3 Super 120B-A12B 的 DR 智能体高逾 8 分。",
+    "DR-Anything 用文档集合和少量种子问题自动生成多样搜索任务与本地模拟搜索环境；100 个问题即可提升新任务表现，模拟到真实网页搜索未观察到 sim-to-real gap。"
    ],
    "topics": [
     "post-training",
-    "eval"
+    "agent-loop",
+    "open-source"
    ],
    "category": "模型",
    "categories": [
     "模型",
-    "研究论文"
+    "Agent 与开发"
    ],
    "horizon": "long",
-   "score": 80.2,
+   "score": 85.5,
    "status": "published",
    "extra": {
-    "authors": [
-     "Ahmed Nassar",
-     "Matteo Omenetti",
-     "Christoph Auer",
-     "Cesar Berrospi Ramis",
-     "Michele Dolfi",
-     "Said Gürbüz",
-     "Viktor Kuropiatnyk",
-     "Nikolaos Livathinos"
-    ],
-    "author_count": 19,
-    "arxiv_via": "mention",
-    "mentioned_by": [
-     "Hugging Face Blog"
-    ],
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "ced071965c2ec024",
-   "url": "https://weights-as-code.pages.dev/",
-   "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-30T13:00:19+00:00",
-   "summary_short": "LLM写程序生成模型97%初始权重，免梯度下降，支持无训练知识更新",
-   "summary_long": "原文提出\"权重空间编程\"（WSP）：让LLM直接读写网络权重、不经梯度下降，但此前仅限于小网络或对现有模型的稀疏编辑。作者改为让LLM写一个编译器，把318亿token的语料统计编译成7.96 GiB稀疏表，占模型存储字节97%以上，全程无一步梯度；冻结这些表后仅在其上训练1.03亿参数网络，Transformer经第四层后的Engram模块及与输出logits的门控融合读取表内容。单GPU训练100亿token，词级困惑度46.4，比参数匹配的无表模型52.1低11%，按Kaplan缩放律约等于把网络放大1.5倍，十个任务零样本平均准确率提升1.2点。预训练后外部编辑层无需训练即可加事实：1万条WikiBigEdit顺序编辑中，编辑问题答对99.9%、改写97.4%，98.2%无关答案不变，困惑度仅变动0.003%，每条12毫秒；微调与LoRA最多只召回36.3%，困惑度升至1000以上。原文亦指出把事实写进表内会失败。",
-   "key_points": [
-    "LLM写的编译器把31.8B token语料统计变成7.96 GiB稀疏表，占模型存储字节97%以上、零梯度步；只在冻结表之上训练103M参数网络",
-    "单GPU训练10B token：词级困惑度46.4，低于参数匹配基线52.1（低11%），按Kaplan缩放律约等于网络大1.5倍，十个任务零样本平均+1.2点；且保留表条目越多困惑度越低，未见饱和",
-    "外部编辑层不训练即可加事实：1万条WikiBigEdit顺序编辑答对99.9%、改写97.4%，98.2%无关答案不变，困惑度仅变动0.003%，每条12ms；对照的微调/LoRA最多召回36.3%且困惑度超1000"
-   ],
-   "topics": [
-    "knowledge-editing",
-    "weight-space-programming",
-    "model-architecture"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型"
-   ],
-   "horizon": "long",
-   "score": 78.2,
-   "status": "published",
-   "extra": {
-    "hn_points": 509,
-    "hn_comments": 172,
+    "content_source": "direct",
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://github.com/Kim-Ai-gpu/wtable-lm"
+      "https://allenai.org/papers/dr-tulu2",
+      "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "https://huggingface.co/collections/allenai/dr-tulu2",
+      "https://github.com/allenai/dr-tulu2",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/QQq0wmkssD9S-AMbK1H9Q.png",
+      "https://www.datocms-assets.com/64837/1796108032-fig-accuracy-vs-cost-linear.png",
+      "https://allenai.org/blog/beyond-the-model",
+      "https://allenai.org/blog/dr-tulu",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/byOBFiOG56KqKnDQ_JnBQ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/yxcwV102u-L9aGm0FXy6G.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mZ-jRFDzGV_LxXyYGFwnX.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/R52HVD3o3Q8fHrf-nuqdL.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/L9KMQtqa_ss0P3n8H0JWl.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/JnffwHrgEdJQvgnonutFg.png",
+      "https://www.datocms-assets.com/64837/1796116466-dr-tulu2-four-research-benchmarks-cream.png"
      ]
     },
-    "content_source": "direct",
     "summary_mode": "full"
    }
   },
   {
-   "id": "7d9b2122caf56112",
-   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-11-30T15:10:01+00:00",
-   "summary_short": "IBM 开源 Granite Docling V2：2B/500M 双模型一步转换结构化文档",
-   "summary_long": "原文指出，文档中的表格、公式、代码、列表、图片以及阅读顺序都承载含义，而多数转换工具会在处理过程中丢失部分信息。IBM Docling 团队发布 Granite Docling V2，包含 2B 与 500M 两个紧凑开源模型，可把任意页面一步转换为完整结构化文档，是 SmolDocling 与 Granite Docling 258M 之后的新版本。2B 模型在十项基准上准确率最高、页面布局最佳，可处理密集页面、小字号、复杂表格与公式，覆盖科学论文、财报、表单、报纸与幻灯片；500M 模型准确率接近，单 GPU 上达每秒 18.49 页，只对需要细看的页面增加细节处理，以保持速度。两模型均使用 DocLang 格式，保留每个元素的类型、页面位置与阅读顺序，可经 Docling 转为 Markdown、HTML 或 JSON，供检索、RAG 与 agent 使用，也可只请求表格、公式或文本。模型以 Apache 2.0 许可开放，支持 Hugging Face Transformers、vLLM、MLX-VLM 与 Docling。",
+   "id": "a20805e4e2a8c492",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-12-01T16:27:59+00:00",
+   "summary_short": "Claude 5分钟缓存过期重建占总账单23.1%，GPT为9.3%",
+   "summary_long": "原文统计2026年10月24日至11月22日共30天的编码代理流量（Claude Code、OpenCode、Codex、Pi、Kilo）：因开发者离开导致缓存过期重建的费用占Claude总账单23.1%，GPT为9.3%。两家按token计的缓存倍率相同（读0.05倍、写1.25倍输入价），差别在默认TTL——Claude为5分钟，GPT为30分钟（下限）。停顿超30分钟时两者接近（7.8%对8.5%），但5到30分钟的停顿中Claude损失15.2%，GPT仅0.8%。210,000 token的Claude Opus 5.5会话停顿8分钟，0.04美元的缓存读变为1.05美元缓存写，该窗口内81%的Opus 5.5停顿会触发。命中率呈断崖：Anthropic API在4:45–5:00为98.4%，5:15–5:30跌至6.5%；GPT-6.1 Sol在Azure上维持95.8%至27–29分钟，31–33分钟降至1.9%。更长TTL选项采用率低，OpenCode为0%，Claude Code多数路由2%–10%。",
    "key_points": [
-    "2B 模型在十项文档转换基准上准确率最高、页面布局最佳；500M 模型准确率接近，单 GPU 每秒 18.49 页",
-    "输出采用 DocLang 开放格式，由 IBM、NVIDIA、Red Hat、ABBYY、HumanSignal 在 LF AI & Data 下成立的工作组开发，保留元素类型、位置与阅读顺序",
-    "两种模型均以 Apache 2.0 许可开放，可用 Hugging Face Transformers、vLLM、MLX-VLM 和 Docling 运行；Docling for IBM watsonx 中另有 2B Flash 与 500M Flash，准确率相同但更快"
+    "30天跨五种编码工具的流量统计中，Claude总账单23.1%用于重建过期提示缓存，GPT为9.3%",
+    "差异来源是默认TTL：Claude 5分钟、GPT 30分钟（下限），而两家的缓存读写倍率相同；5至30分钟的停顿Claude损失15.2%账单，GPT仅0.8%",
+    "缓存命中率出现断崖：Anthropic API在5:00后从98.4%跌至6.5%，GPT-6.1 Sol在Azure上到31–33分钟才降至1.9%；Claude的1小时长TTL选项采用率低（OpenCode 0%，Claude Code多数路由2%–10%）"
    ],
    "topics": [
-    "open-source",
-    "rag",
-    "product"
+    "coding-agent",
+    "context-engineering"
    ],
    "category": "模型",
    "categories": [
     "模型"
    ],
    "horizon": "short",
-   "score": 76.5,
+   "score": 82.3,
+   "status": "published",
+   "extra": {
+    "hn_points": 436,
+    "hn_comments": 196,
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "1892b127ca8ef8d1",
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-02T15:06:47+00:00",
+   "summary_short": "EVA-Bench扩展至9语言，暴露英语评测测不出的语音智能体缺陷",
+   "summary_long": "现有语音智能体基准（包括EVA-Bench初版）多以英语评测，但企业语音智能体常需服务多语言来电者。原文指出三类英语评测无法暴露的语言特有问题：一是实体识别，如日语中字母Q与数字9同读kyū，来电者用母语字母拼读而系统以罗马化形式存储；二是语法性别与正式度，如动词形式与设定人设性别不符、法语tu/vous、日语敬语，印地语中动词与对话者性别一致时还可能误判来电者性别；三是跨语言边界，如印地语中英混说属常态、英文产品名与外来词、后端数据为英文或罗马化形式、需翻译工具输出。为此发布EVA-Multilingual，覆盖全部213个企业场景、9种语言（英语加8种）。场景横跨航空客服、医疗HR与IT服务管理三个领域，沿用EVA-A（任务完成、忠实性、语音保真）与EVA-X（对话推进、简洁、轮次）两套指标。原文称对六个语音智能体系统做了评测，但所给文本未列出具体结果。",
+   "key_points": [
+    "EVA-Multilingual覆盖全部213个企业场景、9种语言（英语加8种），针对英语评测测不到的语言特有问题。",
+    "三类语言特有问题：实体识别（如日语Q与9同音）、语法性别与正式度（法语tu/vous、日语敬语）、跨语言边界（英印混说、英文产品名与罗马化存储）。",
+    "沿用EVA-A（任务完成、忠实性、语音保真）与EVA-X（对话推进、简洁、轮次）两套指标，场景涵盖航空客服、医疗HR与ITSM三个领域。"
+   ],
+   "topics": [
+    "eval"
+   ],
+   "category": "评测",
+   "categories": [
+    "评测"
+   ],
+   "horizon": "long",
+   "score": 79.8,
    "status": "published",
    "extra": {
     "content_source": "direct",
     "outbound": {
      "arxiv": [
-      "2611.37727"
+      "2604.04847",
+      "2605.13841",
+      "2607.27453"
      ],
      "links": [
-      "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png",
-      "https://docling.ai",
-      "https://huggingface.co/ds4sd/SmolDocling-256M-preview",
-      "https://huggingface.co/ibm-granite/granite-docling-258M",
-      "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
-      "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
-      "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png",
-      "https://doclang.ai",
-      "https://github.com/huggingface/transformers",
-      "https://github.com/vllm-project/vllm",
-      "https://github.com/Blaizzy/mlx-vlm",
-      "https://github.com/docling-project/docling",
-      "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground",
-      "https://docling.ai/benchmarks/",
-      "https://arxiv.org/pdf/2611.37727"
+      "https://arxiv.org/abs/2605.13841",
+      "https://servicenow.github.io/eva/",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/EHO4iUm6k5jHBREzJoQKM.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/LfPaZvO1eFM0MeXd6MKKk.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/HWfqcBppjLGu6QWfM90dw.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/qlRmbqimwCBPAkUSGcNlT.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/AwZpSwUuJ8_JxJV-GRDvE.png",
+      "https://servicenow.github.io/eva/#results",
+      "https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language",
+      "https://arxiv.org/abs/2604.04847",
+      "https://arxiv.org/abs/2607.27453"
      ]
     },
     "summary_mode": "full"
    }
   },
   {
-   "id": "4dbb5820bd85079e",
-   "url": "https://huggingface.co/blog/allenai/olmicro",
-   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-11-30T16:17:39+00:00",
-   "summary_short": "开源五款275M–2.7B模型，全流程开放含1707个检查点",
-   "summary_long": "原文称，2023年发布的Pythia因采用统一的训练方法和中间检查点，成为被广泛用于研究的小型模型系列，但其最大模型在MMLU上仅接近随机水平，上下文长度只有2,048 token，因此研究者希望得到能在普通硬件上研究的小型开放模型。为此，Olmicro发布了五款完全开放的基础模型（275M、450M、810M、1.4B、2.7B），它们采用同一套三阶段训练方法：预训练使用423B至5.07万亿token（视规模而定），中期训练追加1,000亿精选token，长上下文扩展再追加1,000亿token，使上下文长度达到64K。这些模型采用混合架构，其中80%为循环Gated DeltaNet层、20%为全注意力层，基于Olmo Hybrid架构，并去掉了位置编码。训练275M模型约需单台八卡NVIDIA B300节点一天，训练2.7B约需16台这样的节点一周。团队公开全部五个模型、训练数据、代码、评测结果及1,707个中间检查点。原文称，2.7B模型在训练token数明显少于多数同规模模型的情况下仍与它们相当；最小的模型只需较少算力进行后训练，就能显著提升数学推理能力。Olmicro是“Beyond the Model”系列四次发布中的第一个。",
+   "id": "d8c1c57edd927f6a",
+   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+   "title": "Anthropic suspended us in the busiest week of the year",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-12-01T15:41:50+00:00",
+   "summary_short": "AI客服公司测试流量被误判为蒸馏，主力Claude模型突遭停用",
+   "summary_long": "一家做电商AI客服agent的公司在黑色星期五后最繁忙的一周里，其主力Claude模型突然停止响应，每个请求只返回“claude-opus-5-5 is suspended for this organization”，事前没有邮件、事后也没有解释。一周前，其推理服务商的Trust & Safety团队致信称部分流量“似不符合Anthropic使用政策”，即疑似蒸馏，也就是用Claude的回答训练自有模型，并限24小时内说明。该公司称自身并不训练模型，被标记的其实是测试套件：每次改动上线前，用固定脚本化的客服对话在当前版本与改动版本上各跑数遍，再由模型给答案打分，以在客户之前发现回归。他们当天回复，说明流量来源、所用密钥与提示词，确认未用任何输出训练，并询问如何让这类流量被识别为评测，提出专用密钥白名单、请求元数据等方案；当晚再次致信，并表示愿提供代码与日志、接受通话，但一周内未获回复，模型随后被停用。因每次调用都配有不同模型家族的fallback，调用自动转至OpenAI的GPT模型，商户未受影响；之后又将受影响部分固定到仍可用的旧版Claude。原文提到其日均模型支出约1300美元、近1000美元用于Claude Opus 5.5，并称不反对蒸馏检查，问题出在被标记之后。",
    "key_points": [
-    "五款完全开放基础模型，规模275M至2.7B，共享同一套三阶段训练方法，上下文最长64K",
-    "混合架构为80%循环Gated DeltaNet层加20%全注意力层，源自Olmo Hybrid，并去掉位置编码",
-    "公开全部模型、数据、代码、评测结果与1,707个中间检查点，最小模型单节点约一天可完成预训练"
+    "停用发生在黑色星期五之后最繁忙的一周，请求只返回“claude-opus-5-5 is suspended for this organization”，事前无预警、事后无解释",
+    "触发原因疑似蒸馏判定：被标记的实为该公司上线前运行的固定脚本化客服对话测试套件；公司当天回复说明并提出白名单、请求元数据等方案，一周内未获任何回应",
+    "因每次调用配置了跨模型家族fallback，调用自动切换至OpenAI的GPT模型，商户未受影响；公司日均模型支出约1300美元，其中近1000美元用于Claude Opus 5.5"
+   ],
+   "topics": [
+    "distillation",
+    "eval",
+    "abuse-detection"
+   ],
+   "category": "安全",
+   "categories": [
+    "安全",
+    "评测"
+   ],
+   "horizon": "short",
+   "score": 79.2,
+   "status": "published",
+   "extra": {
+    "hn_points": 487,
+    "hn_comments": 354,
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "6c1f442dff00b5bf",
+   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "source": "Google DeepMind Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T16:58:29+00:00",
+   "summary_short": "Antigravity 新增两项文献定制：数据集整理与引文核查",
+   "summary_long": "原文介绍在智能体科研工作台 Antigravity 中，Scientific Literature 插件新增两项定制能力。原文指出，每年有数百万篇论文发表，关键测量数据散落在正文、图表和补充表格里，逐条核对参考文献与论断十分繁琐，规模化获取完整论文也慢且脆弱。Dataset Curator 可跨 PDF、图表与补充材料提取并合并定量和定性数据，把数周的人工表格整理压缩到数小时，同时将提取的数据点直接链接回论文出处，便于溯源。Citation Checker 则对照权威数据库核验参考文献条目，并检查被引文献的文本是否在逻辑上支持文中的每一条论断，帮助作者、审稿人和读者发现可能虚构的引用与缺乏依据的归因。此外，Paper Finder 技能增强了在开放仓储中检索开放获取 PDF、XML、图表和补充材料的能力，并遵守速率限制。两项定制均以严格的来源与可追溯性为基础。原文以森林种植园碳封存研究为例说明工作流，但该部分内容未完整呈现。",
+   "key_points": [
+    "Dataset Curator：跨 PDF、图表和补充材料提取定量与定性数据，数周人工整理缩短到数小时，数据点可链接回原文出处",
+    "Citation Checker：对照权威数据库核验参考文献条目，并检查被引文献文本是否支持文中论断，以发现虚构引用和无依据归因",
+    "Paper Finder 技能负责从开放仓储程序化检索开放获取 PDF、XML、图表和补充材料，并遵守速率限制"
+   ],
+   "topics": [
+    "product",
+    "tool-use",
+    "hallucination"
+   ],
+   "category": "产品与应用",
+   "categories": [
+    "产品与应用"
+   ],
+   "horizon": "short",
+   "score": 78.0,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://antigravity.google/use-cases/science",
+      "https://www.google.com/url?q=https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf&sa=D&source=docs&ust=1796048670018896&usg=AOvVaw1ZGZQmmoK8ej3XDS5AVoYr",
+      "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf",
+      "https://gptzero.me/news/iclr-2026",
+      "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf",
+      "https://antigravity.google/blog/teamwork-when-ai-becomes-a-research-partner",
+      "https://research.google/blog/analyzing-technical-documents-with-deep-review/",
+      "https://doi.org/10.1038/s41598-018-21510-x",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5814411/",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_skills_for_antigravity_towards_efficient_and_reliable_scientific_workflows.pdf"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "32f300015a9033fe",
+   "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "source": "Google DeepMind Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T17:01:46+00:00",
+   "summary_short": "谷歌DeepMind开源细胞响应预测模型CellGemma，单卡即可虚拟筛选药物",
+   "summary_long": "谷歌DeepMind发布开放基础模型CellGemma，用于预测人类细胞对候选疗法的响应。原文指出，药物在细胞内常引发跨通路连锁反应，响应还依赖细胞类型等背景，研究者往往只能凭直觉在实验台上试错，过程慢且贵，只有极小部分策略被真正测试。CellGemma基于Gemma 4 E4B架构，体量小，无需昂贵云端集群，可在单块现代工作站GPU上快速、私密、低成本地做大规模虚拟筛选。它在逾5.64亿个细胞状态上训练，覆盖小分子药物、细胞因子、CRISPR基因扰动及患者肿瘤数据集中的实际治疗四类干预，并能同时建模多个基因改变的组合效应；为近2万个人类基因各设专属token，从细胞基线状态出发预测其相对平均响应的偏离。其规模为去年27B模型的六分之一，却比简单统计平均多捕捉近50%真实生物信号。与学术伙伴合作，该模型预测已在实验室验证，找出了使耐药肿瘤细胞对CAR T免疫疗法敏感的候选药物。",
+   "key_points": [
+    "基于Gemma 4 E4B架构，体量小，可在单块现代工作站GPU上运行，无需昂贵云端算力集群，支持快速、私密、低成本的大规模虚拟筛选",
+    "在逾5.64亿个细胞状态上训练，覆盖小分子药物、细胞因子、CRISPR基因扰动和患者肿瘤数据集中的实际治疗，并能同时建模多个基因改变的组合效应",
+    "规模为去年27B模型的六分之一，却比简单统计平均多捕捉近50%的真实生物信号；为近2万个人类基因各设专属token"
    ],
    "topics": [
     "open-source",
-    "post-training",
-    "reasoning"
+    "drug-discovery",
+    "foundation-model"
    ],
    "category": "模型",
    "categories": [
     "模型"
    ],
-   "horizon": "short",
+   "horizon": "long",
    "score": 75.3,
    "status": "published",
    "extra": {
@@ -738,20 +615,19 @@
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://allenai.org/papers/olmicro",
-      "https://huggingface.co/collections/allenai/olmicro",
-      "https://github.com/allenai/olmicro",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png",
-      "https://allenai.org/blog/beyond-the-model",
-      "https://allenai.org/blog/olmohybrid",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/tDjONUwp0ifDmWDTqO53G.png",
-      "https://github.com/allenai/olmo-eval",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u30IBttmNjAENwm4D7Ekf.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/5v-v89xkDs6XB6-7nOaBb.png",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/KDQ9j8V2ZcXl3QVRhPB3F.png",
-      "https://huggingface.co/datasets/allenai/Dolci-Think-SFT-7B",
-      "https://allenai.org/blog/olmo3"
+      "https://twitter.com/intent/tweet?text=CellGemma%3A%20Predicting%20cell%20responses%20to%20help%20accelerate%20cancer%20research%20%40google&url=https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "https://www.facebook.com/sharer/sharer.php?caption=CellGemma%3A%20Predicting%20cell%20responses%20to%20help%20accelerate%20cancer%20research&u=https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "https://www.linkedin.com/shareArticle?mini=true&url=https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/&title=CellGemma%3A%20Predicting%20cell%20responses%20to%20help%20accelerate%20cancer%20research",
+      "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+      "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+      "https://blog.google/innovation-and-ai/products/google-gemma-ai-cancer-therapy-discovery/",
+      "https://gemma.ai/models/cellgemma/model-card/#benchmark-results",
+      "http://cell.com/cell/fulltext/S0092-8674(26)00651-3?__cf_chl_rt_tk=g_0vVylEsmHupOFSjfmbqb6wuTYvwc3iGfiwLUnB9KQ-1795029875-1.0.1.1-rT88VIpYgO32Lbi8zR.bqWUlAsibGT3m7UofwSJdGYE",
+      "https://huggingface.co/spaces/google/cellgemma",
+      "https://gemma.ai/models/cellgemma/inference/",
+      "https://aistudio.google.com/apps/bundled/cellgemma-studio",
+      "https://huggingface.co/google/cellgemma-e4b",
+      "https://forms.gle/6LCpRxyXA31hSYmy5"
      ]
     },
     "summary_mode": "full"

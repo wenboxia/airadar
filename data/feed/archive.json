@@ -1,6 +1,328 @@
 {
- "generated_at": "2026-12-01T09:00:10+00:00",
+ "generated_at": "2026-12-02T15:40:32+00:00",
  "items": [
+  {
+   "id": "1892b127ca8ef8d1",
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-02T15:06:47+00:00",
+   "summary_short": "EVA-Bench扩展至9语言，暴露英语评测测不出的语音智能体缺陷",
+   "summary_long": "现有语音智能体基准（包括EVA-Bench初版）多以英语评测，但企业语音智能体常需服务多语言来电者。原文指出三类英语评测无法暴露的语言特有问题：一是实体识别，如日语中字母Q与数字9同读kyū，来电者用母语字母拼读而系统以罗马化形式存储；二是语法性别与正式度，如动词形式与设定人设性别不符、法语tu/vous、日语敬语，印地语中动词与对话者性别一致时还可能误判来电者性别；三是跨语言边界，如印地语中英混说属常态、英文产品名与外来词、后端数据为英文或罗马化形式、需翻译工具输出。为此发布EVA-Multilingual，覆盖全部213个企业场景、9种语言（英语加8种）。场景横跨航空客服、医疗HR与IT服务管理三个领域，沿用EVA-A（任务完成、忠实性、语音保真）与EVA-X（对话推进、简洁、轮次）两套指标。原文称对六个语音智能体系统做了评测，但所给文本未列出具体结果。",
+   "key_points": [
+    "EVA-Multilingual覆盖全部213个企业场景、9种语言（英语加8种），针对英语评测测不到的语言特有问题。",
+    "三类语言特有问题：实体识别（如日语Q与9同音）、语法性别与正式度（法语tu/vous、日语敬语）、跨语言边界（英印混说、英文产品名与罗马化存储）。",
+    "沿用EVA-A（任务完成、忠实性、语音保真）与EVA-X（对话推进、简洁、轮次）两套指标，场景涵盖航空客服、医疗HR与ITSM三个领域。"
+   ],
+   "topics": [
+    "eval"
+   ],
+   "category": "评测",
+   "categories": [
+    "评测"
+   ],
+   "horizon": "long",
+   "score": 79.8,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [
+      "2604.04847",
+      "2605.13841",
+      "2607.27453"
+     ],
+     "links": [
+      "https://arxiv.org/abs/2605.13841",
+      "https://servicenow.github.io/eva/",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/EHO4iUm6k5jHBREzJoQKM.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/LfPaZvO1eFM0MeXd6MKKk.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/HWfqcBppjLGu6QWfM90dw.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/qlRmbqimwCBPAkUSGcNlT.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/66d0b470cc4d59dba5c70879/ScAO8Xqqn38jo99dpPk5e.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/AwZpSwUuJ8_JxJV-GRDvE.png",
+      "https://servicenow.github.io/eva/#results",
+      "https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language",
+      "https://arxiv.org/abs/2604.04847",
+      "https://arxiv.org/abs/2607.27453"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "32f300015a9033fe",
+   "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "source": "Google DeepMind Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T17:01:46+00:00",
+   "summary_short": "谷歌DeepMind开源细胞响应预测模型CellGemma，单卡即可虚拟筛选药物",
+   "summary_long": "谷歌DeepMind发布开放基础模型CellGemma，用于预测人类细胞对候选疗法的响应。原文指出，药物在细胞内常引发跨通路连锁反应，响应还依赖细胞类型等背景，研究者往往只能凭直觉在实验台上试错，过程慢且贵，只有极小部分策略被真正测试。CellGemma基于Gemma 4 E4B架构，体量小，无需昂贵云端集群，可在单块现代工作站GPU上快速、私密、低成本地做大规模虚拟筛选。它在逾5.64亿个细胞状态上训练，覆盖小分子药物、细胞因子、CRISPR基因扰动及患者肿瘤数据集中的实际治疗四类干预，并能同时建模多个基因改变的组合效应；为近2万个人类基因各设专属token，从细胞基线状态出发预测其相对平均响应的偏离。其规模为去年27B模型的六分之一，却比简单统计平均多捕捉近50%真实生物信号。与学术伙伴合作，该模型预测已在实验室验证，找出了使耐药肿瘤细胞对CAR T免疫疗法敏感的候选药物。",
+   "key_points": [
+    "基于Gemma 4 E4B架构，体量小，可在单块现代工作站GPU上运行，无需昂贵云端算力集群，支持快速、私密、低成本的大规模虚拟筛选",
+    "在逾5.64亿个细胞状态上训练，覆盖小分子药物、细胞因子、CRISPR基因扰动和患者肿瘤数据集中的实际治疗，并能同时建模多个基因改变的组合效应",
+    "规模为去年27B模型的六分之一，却比简单统计平均多捕捉近50%的真实生物信号；为近2万个人类基因各设专属token"
+   ],
+   "topics": [
+    "open-source",
+    "drug-discovery",
+    "foundation-model"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型"
+   ],
+   "horizon": "long",
+   "score": 75.3,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://twitter.com/intent/tweet?text=CellGemma%3A%20Predicting%20cell%20responses%20to%20help%20accelerate%20cancer%20research%20%40google&url=https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "https://www.facebook.com/sharer/sharer.php?caption=CellGemma%3A%20Predicting%20cell%20responses%20to%20help%20accelerate%20cancer%20research&u=https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "https://www.linkedin.com/shareArticle?mini=true&url=https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/&title=CellGemma%3A%20Predicting%20cell%20responses%20to%20help%20accelerate%20cancer%20research",
+      "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+      "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+      "https://blog.google/innovation-and-ai/products/google-gemma-ai-cancer-therapy-discovery/",
+      "https://gemma.ai/models/cellgemma/model-card/#benchmark-results",
+      "http://cell.com/cell/fulltext/S0092-8674(26)00651-3?__cf_chl_rt_tk=g_0vVylEsmHupOFSjfmbqb6wuTYvwc3iGfiwLUnB9KQ-1795029875-1.0.1.1-rT88VIpYgO32Lbi8zR.bqWUlAsibGT3m7UofwSJdGYE",
+      "https://huggingface.co/spaces/google/cellgemma",
+      "https://gemma.ai/models/cellgemma/inference/",
+      "https://aistudio.google.com/apps/bundled/cellgemma-studio",
+      "https://huggingface.co/google/cellgemma-e4b",
+      "https://forms.gle/6LCpRxyXA31hSYmy5"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "6c1f442dff00b5bf",
+   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "source": "Google DeepMind Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T16:58:29+00:00",
+   "summary_short": "Antigravity 新增两项文献定制：数据集整理与引文核查",
+   "summary_long": "原文介绍在智能体科研工作台 Antigravity 中，Scientific Literature 插件新增两项定制能力。原文指出，每年有数百万篇论文发表，关键测量数据散落在正文、图表和补充表格里，逐条核对参考文献与论断十分繁琐，规模化获取完整论文也慢且脆弱。Dataset Curator 可跨 PDF、图表与补充材料提取并合并定量和定性数据，把数周的人工表格整理压缩到数小时，同时将提取的数据点直接链接回论文出处，便于溯源。Citation Checker 则对照权威数据库核验参考文献条目，并检查被引文献的文本是否在逻辑上支持文中的每一条论断，帮助作者、审稿人和读者发现可能虚构的引用与缺乏依据的归因。此外，Paper Finder 技能增强了在开放仓储中检索开放获取 PDF、XML、图表和补充材料的能力，并遵守速率限制。两项定制均以严格的来源与可追溯性为基础。原文以森林种植园碳封存研究为例说明工作流，但该部分内容未完整呈现。",
+   "key_points": [
+    "Dataset Curator：跨 PDF、图表和补充材料提取定量与定性数据，数周人工整理缩短到数小时，数据点可链接回原文出处",
+    "Citation Checker：对照权威数据库核验参考文献条目，并检查被引文献文本是否支持文中论断，以发现虚构引用和无依据归因",
+    "Paper Finder 技能负责从开放仓储程序化检索开放获取 PDF、XML、图表和补充材料，并遵守速率限制"
+   ],
+   "topics": [
+    "product",
+    "tool-use",
+    "hallucination"
+   ],
+   "category": "产品与应用",
+   "categories": [
+    "产品与应用"
+   ],
+   "horizon": "short",
+   "score": 78.0,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://antigravity.google/use-cases/science",
+      "https://www.google.com/url?q=https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf&sa=D&source=docs&ust=1796048670018896&usg=AOvVaw1ZGZQmmoK8ej3XDS5AVoYr",
+      "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_accurate_scientific_dataset_curation_with_gemini.pdf",
+      "https://gptzero.me/news/iclr-2026",
+      "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_checking_scientific_citations_with_antigravity.pdf",
+      "https://antigravity.google/blog/teamwork-when-ai-becomes-a-research-partner",
+      "https://research.google/blog/analyzing-technical-documents-with-deep-review/",
+      "https://doi.org/10.1038/s41598-018-21510-x",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5814411/",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://storage.googleapis.com/deepmind-media/papers/google_deepmind_science_skills_for_antigravity_towards_efficient_and_reliable_scientific_workflows.pdf"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "a20805e4e2a8c492",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-12-01T16:27:59+00:00",
+   "summary_short": "Claude 5分钟缓存过期重建占总账单23.1%，GPT为9.3%",
+   "summary_long": "原文统计2026年10月24日至11月22日共30天的编码代理流量（Claude Code、OpenCode、Codex、Pi、Kilo）：因开发者离开导致缓存过期重建的费用占Claude总账单23.1%，GPT为9.3%。两家按token计的缓存倍率相同（读0.05倍、写1.25倍输入价），差别在默认TTL——Claude为5分钟，GPT为30分钟（下限）。停顿超30分钟时两者接近（7.8%对8.5%），但5到30分钟的停顿中Claude损失15.2%，GPT仅0.8%。210,000 token的Claude Opus 5.5会话停顿8分钟，0.04美元的缓存读变为1.05美元缓存写，该窗口内81%的Opus 5.5停顿会触发。命中率呈断崖：Anthropic API在4:45–5:00为98.4%，5:15–5:30跌至6.5%；GPT-6.1 Sol在Azure上维持95.8%至27–29分钟，31–33分钟降至1.9%。更长TTL选项采用率低，OpenCode为0%，Claude Code多数路由2%–10%。",
+   "key_points": [
+    "30天跨五种编码工具的流量统计中，Claude总账单23.1%用于重建过期提示缓存，GPT为9.3%",
+    "差异来源是默认TTL：Claude 5分钟、GPT 30分钟（下限），而两家的缓存读写倍率相同；5至30分钟的停顿Claude损失15.2%账单，GPT仅0.8%",
+    "缓存命中率出现断崖：Anthropic API在5:00后从98.4%跌至6.5%，GPT-6.1 Sol在Azure上到31–33分钟才降至1.9%；Claude的1小时长TTL选项采用率低（OpenCode 0%，Claude Code多数路由2%–10%）"
+   ],
+   "topics": [
+    "coding-agent",
+    "context-engineering"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型"
+   ],
+   "horizon": "short",
+   "score": 82.3,
+   "status": "published",
+   "extra": {
+    "hn_points": 436,
+    "hn_comments": 196,
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "8ce253a3f85cd04a",
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T15:56:55+00:00",
+   "summary_short": "开源深度研究智能体DR Tulu 2发布：4B参数在9/10基准领先。",
+   "summary_long": "DR Tulu 2 是原文发布的开源深度研究（DR）智能体，同时推出 DR-Anything 框架，用于自动构建和扩展模拟训练环境。原文称，DR-Tulu2-4B 仅 4B 参数且不使用蒸馏，在 10 项高难基准中的 9 项上刷新开放 DR 智能体最优成绩。它在覆盖通用网页、金融和科学研究的 10 项基准上，平均准确率比带页面摘要器的最强开放基线 Tongyi DeepResearch 高 9.7 分，也比基于更大 Nemotron 3 Super 120B-A12B 构建的 DR 智能体高逾 8 分。原文指出，DR 智能体的 RL 训练依赖带评分标准的题目和搜索环境，训练时常用商业搜索 API，带来成本、限流和第三方依赖瓶颈。DR-Anything 从文档集合和少量种子问题构建本地搜索环境、训练题与评分标准，把搜索移到离线；实验显示 100 个问题即可提升新任务表现，模拟训练迁移到实时网页搜索未观察到 sim-to-real gap。团队开放模型权重、方法、训练基础设施和模拟环境。",
+   "key_points": [
+    "DR-Tulu2-4B 仅 4B 参数、无蒸馏，在 10 项基准中的 9 项上为开放 DR 智能体最优。",
+    "在通用网页、金融、科研 10 项基准上平均比 Tongyi DeepResearch（带页面摘要器）高 9.7 分，比基于 Nemotron 3 Super 120B-A12B 的 DR 智能体高逾 8 分。",
+    "DR-Anything 用文档集合和少量种子问题自动生成多样搜索任务与本地模拟搜索环境；100 个问题即可提升新任务表现，模拟到真实网页搜索未观察到 sim-to-real gap。"
+   ],
+   "topics": [
+    "post-training",
+    "agent-loop",
+    "open-source"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "Agent 与开发"
+   ],
+   "horizon": "long",
+   "score": 85.5,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://allenai.org/papers/dr-tulu2",
+      "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "https://huggingface.co/collections/allenai/dr-tulu2",
+      "https://github.com/allenai/dr-tulu2",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/QQq0wmkssD9S-AMbK1H9Q.png",
+      "https://www.datocms-assets.com/64837/1796108032-fig-accuracy-vs-cost-linear.png",
+      "https://allenai.org/blog/beyond-the-model",
+      "https://allenai.org/blog/dr-tulu",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/byOBFiOG56KqKnDQ_JnBQ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/yxcwV102u-L9aGm0FXy6G.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mZ-jRFDzGV_LxXyYGFwnX.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/R52HVD3o3Q8fHrf-nuqdL.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/L9KMQtqa_ss0P3n8H0JWl.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/JnffwHrgEdJQvgnonutFg.png",
+      "https://www.datocms-assets.com/64837/1796116466-dr-tulu2-four-research-benchmarks-cream.png"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "9481c9bad7bc5229",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-01T15:50:26+00:00",
+   "summary_short": "模型不变只改 harness，CUGA 在 VAKRA 多跳任务成功率从 19% 升至 52.8%",
+   "summary_long": "CUGA 是开源 agent。团队在 VAKRA 基准上用 GPT-OSS-120B 测试：模型不变，只改 harness，即模型看到什么、如何调工具、如何给出最终答案。VAKRA 从 BI API、工具选择、多跳、多源多跳四方面评分。未改动的 CUGA 在样本任务上工具选择成功率 12%、多跳 19%，同模型的 LangGraph ReAct 参考 agent 为 50.5% 与 25.1%；所检查的失败都指向 harness 而非模型。原文给出的教训：数百个名称与 schema 相近的 API 全塞进 prompt 会让模型选错工具或编造参数，工具选择应在模型看到目录前单独成步；默认的代码优先执行会先写好整条调用链，多跳任务中易用错中间结果，需看一步结果再走下一步；答案必须来自模型实际看过的数据。这些教训被做成可复用配置项，原文列出三点，第一点为原生函数调用，之后内容截断。改进后 CUGA 四项能力均超过同模型 LangGraph ReAct，多跳 19% 升至 52.8%，全部开源，VAKRA 集成放在单独 adapter。",
+   "key_points": [
+    "原文认为 harness 控制模型看到什么、如何调工具、如何给出最终答案；前沿模型对弱 harness 更宽容，100B 级开权重模型往往不能，而企业出于成本、隐私或本地部署常必须使用开权重模型",
+    "未改动的 CUGA 在 VAKRA 样本任务上工具选择成功率 12%、多跳 19%，同模型 LangGraph ReAct 参考 agent 为 50.5% 与 25.1%；原文称检查过的失败都指向 harness 而非模型",
+    "教训转为可复用配置项：工具选择单独成步、多跳需逐步查看结果而非代码优先一次写完整条链、答案须来自模型实际看过的数据；原文列出三点，第一点为原生函数调用，后续内容被截断"
+   ],
+   "topics": [
+    "harness",
+    "tool-use",
+    "agent-loop"
+   ],
+   "category": "Agent 与开发",
+   "categories": [
+    "Agent 与开发"
+   ],
+   "horizon": "long",
+   "score": 85.8,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [
+      "2510.23856",
+      "2608.12282"
+     ],
+     "links": [
+      "https://github.com/cuga-project/cuga-agent",
+      "https://github.com/IBM/vakra",
+      "https://huggingface.co/openai/gpt-oss-120b",
+      "https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png",
+      "https://cuga.dev/",
+      "https://arxiv.org/abs/2510.23856",
+      "https://arxiv.org/abs/2608.12282",
+      "https://huggingface.co/datasets/ibm-research/VAKRA",
+      "https://ibm-research-vakra.hf.space/",
+      "https://research.ibm.com/blog/cuga-agent-framework",
+      "https://huggingface.co/blog/ibm-research/cuga-on-hugging-face",
+      "https://huggingface.co/blog/ibm-research/cuga-apps",
+      "https://huggingface.co/blog/ibm-research/cuga-harness",
+      "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
+      "https://www.ibm.com/new/announcements/introducing-vakra-benchmark",
+      "https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis",
+      "https://sites.google.com/view/vakrasemeval2027"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "d8c1c57edd927f6a",
+   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+   "title": "Anthropic suspended us in the busiest week of the year",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-12-01T15:41:50+00:00",
+   "summary_short": "AI客服公司测试流量被误判为蒸馏，主力Claude模型突遭停用",
+   "summary_long": "一家做电商AI客服agent的公司在黑色星期五后最繁忙的一周里，其主力Claude模型突然停止响应，每个请求只返回“claude-opus-5-5 is suspended for this organization”，事前没有邮件、事后也没有解释。一周前，其推理服务商的Trust & Safety团队致信称部分流量“似不符合Anthropic使用政策”，即疑似蒸馏，也就是用Claude的回答训练自有模型，并限24小时内说明。该公司称自身并不训练模型，被标记的其实是测试套件：每次改动上线前，用固定脚本化的客服对话在当前版本与改动版本上各跑数遍，再由模型给答案打分，以在客户之前发现回归。他们当天回复，说明流量来源、所用密钥与提示词，确认未用任何输出训练，并询问如何让这类流量被识别为评测，提出专用密钥白名单、请求元数据等方案；当晚再次致信，并表示愿提供代码与日志、接受通话，但一周内未获回复，模型随后被停用。因每次调用都配有不同模型家族的fallback，调用自动转至OpenAI的GPT模型，商户未受影响；之后又将受影响部分固定到仍可用的旧版Claude。原文提到其日均模型支出约1300美元、近1000美元用于Claude Opus 5.5，并称不反对蒸馏检查，问题出在被标记之后。",
+   "key_points": [
+    "停用发生在黑色星期五之后最繁忙的一周，请求只返回“claude-opus-5-5 is suspended for this organization”，事前无预警、事后无解释",
+    "触发原因疑似蒸馏判定：被标记的实为该公司上线前运行的固定脚本化客服对话测试套件；公司当天回复说明并提出白名单、请求元数据等方案，一周内未获任何回应",
+    "因每次调用配置了跨模型家族fallback，调用自动切换至OpenAI的GPT模型，商户未受影响；公司日均模型支出约1300美元，其中近1000美元用于Claude Opus 5.5"
+   ],
+   "topics": [
+    "distillation",
+    "eval",
+    "abuse-detection"
+   ],
+   "category": "安全",
+   "categories": [
+    "安全",
+    "评测"
+   ],
+   "horizon": "short",
+   "score": 79.2,
+   "status": "published",
+   "extra": {
+    "hn_points": 487,
+    "hn_comments": 354,
+    "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
   {
    "id": "e093bb0035b60f22",
    "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
@@ -122,6 +444,63 @@
       "https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals",
       "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
       "https://github.blog"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "a404d4615ff2ffe7",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+   "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+   "source": "GitHub Blog (AI)",
+   "tier": "S",
+   "published_at": "2026-11-30T17:30:00+00:00",
+   "summary_short": "Copilot 代码审查改用多个互补小模型并行评审，同价位查错率更高",
+   "summary_long": "原文指出，AI 智能体写的代码越来越多，每个 PR 合并前仍需审查，人类审查者读不完全部代码，团队因此借助 AI。但 AI 审查者门槛很高：漏掉真实缺陷就没人信任，误报太多就没人看，还要控制延迟与成本。文章的核心发现是：在固定价格下，多个使用互补模型的小型独立审查器，往往优于单个更强模型的审查器。原文以概率说明——如果单个审查器发现某个缺陷的概率是 60%，并行运行两次会把这一概率提高到 84%（成本翻倍），运行三次则提高到 94%（成本三倍）；第三次之后收益递减，而且各模型有各自的盲区。据 ReviewBench 测量，在每 PR 3 美元价位，组合 GPT-6.1 Sol 与 Claude Opus 5.5 把关键缺陷发现率从 61.3% 提升到 66.2%，提高 4.9 个百分点。为把多方结果合成一份统一评审，Copilot code review 用投票与 agentic aggregation 两种策略去重并剔除误报。",
+   "key_points": [
+    "在固定价格下，多个互补模型的小型独立审查器常优于单个更强模型的审查器；Copilot code review 据此重建了 Lite 与 Balanced 两档，并新增面向高风险 PR 的 Max 档",
+    "概率模型显示：如果单个审查器发现某个缺陷的概率为 60%，并行运行两次会升至 84%，运行三次会升至 94%；第三次之后收益递减，而且各模型因训练存在各自的盲区",
+    "ReviewBench 测量显示，在每 PR 3 美元价位，组合 GPT-6.1 Sol 与 Claude Opus 5.5 使关键缺陷发现率从 61.3% 升至 66.2%；合并审查结果时使用投票与 agentic aggregation 去重、剔除低票与误报"
+   ],
+   "topics": [
+    "multi-agent",
+    "coding-agent"
+   ],
+   "category": "Agent 与开发",
+   "categories": [
+    "Agent 与开发"
+   ],
+   "horizon": "long",
+   "score": 86.4,
+   "status": "published",
+   "extra": {
+    "content_source": "rss",
+    "source_tags": [
+     "AI & ML",
+     "GitHub Copilot",
+     "GitHub Copilot code review"
+    ],
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#why-does-this-work-a-simple-example",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#same-model-and-mixed-model-reviews",
+      "https://review-bench.ai/",
+      "https://github.blog/ai-and-ml/github-copilot/reviewbench-an-open-benchmark-for-ai-code-review/",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#cohesive-reviews",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#new-review-tiers",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-we-measure",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#what-is-the-difference-in-coverage-and-quality",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-much-do-the-tiers-cost",
+      "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#how-long-does-each-tier-take",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#just-a-starting-point",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#next-review-effort-that-fits-the-change",
+      "https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/#acknowledgments",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "https://blog.github.com"
      ]
     },
     "summary_mode": "full"
@@ -2878,53 +3257,6 @@
     "source_tags": [
      "Product"
     ],
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "715137d9352475f8",
-   "url": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
-   "title": "What is the best harness for each model?",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-17T14:53:43+00:00",
-   "summary_short": "大规模评测显示：换模型时或需换harness，各模型最佳性价比harness不同",
-   "summary_long": "原文介绍 FrontierHarness Eval v1.1：与 Baseten 合作，用 83B tokens、27,280 次 agent 运行构建 harness 排行榜，回答换模型时是否也该换 harness、每个模型的最佳 harness 是什么。v1.1 覆盖 22 个 harness 配置、5 个模型、62 个终端任务、每任务 4 次尝试，规模为 v1.0 的 76 倍。结果显示，各模型的最佳性价比 harness 不同：GLM-5.3 配 Codex CLI，GLM-5.3 Flash 配 Pi，DeepSeek V4.1 Flash 1017 配 ZCode，Muse 配 Oh My Pi，Kimi-K3 配 Alma。成本排名跨模型变化很大，按每任务成本，harness 中位数移动 11/22 位；Codex CLI 从 GLM-5.3 下第 1 降至 Kimi-K3 下第 16。总体上 OpenCode v2 每任务成本最低（$0.561），Pi、Codex CLI、ZCode 通过率最高（61.9%）。原文据此建议，换模型时应考虑换 harness。",
-   "key_points": [
-    "测试规模：22 个 harness 配置 × 5 个模型 × 62 个任务 × 4 次尝试，共 83B tokens、27,280 次运行，为 v1.0 的 76 倍。",
-    "各模型最佳性价比 harness 不同；原文建议换模型时考虑换 harness。",
-    "成本排名跨模型大幅变动：按每任务成本，harness 中位数移动 11/22 位，Codex CLI 从 GLM-5.3 下第 1 到 Kimi-K3 下第 16。"
-   ],
-   "topics": [
-    "eval",
-    "harness",
-    "coding-agent"
-   ],
-   "category": "评测",
-   "categories": [
-    "评测",
-    "Agent 与开发"
-   ],
-   "horizon": "short",
-   "score": 82.8,
-   "status": "published",
-   "extra": {
-    "hn_points": 335,
-    "hn_comments": 115,
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://www.baseten.co/",
-      "https://frontierharness.org/",
-      "https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/src/core/system-prompt.ts#L64-L114",
-      "https://github.com/harbor-framework/harbor",
-      "https://hub.harborframework.com/",
-      "https://www.baseten.co/products/model-apis/",
-      "https://runta.com/docs/integrations/harbor/",
-      "https://runta.com/pricing/"
-     ]
-    },
-    "content_source": "direct",
     "summary_mode": "full"
    }
   },
