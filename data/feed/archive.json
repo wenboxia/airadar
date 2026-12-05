@@ -1,6 +1,124 @@
 {
- "generated_at": "2026-12-03T20:12:16+00:00",
+ "generated_at": "2026-12-05T01:49:09+00:00",
  "items": [
+  {
+   "id": "294380d1fa5d8b93",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-04T15:30:06+00:00",
+   "summary_short": "Ash把π0.5压缩约60%，让VLA可跑在边缘设备上",
+   "summary_long": "机器人底层控制可在板载运行，但驱动它的视觉-语言-动作模型（VLA）常因算力与内存不足而依赖云端，带来延迟和断网风险。原文介绍，团队用CompactifAI对Physical Intelligence的开源机器人模型π0.5做压缩，得到Ash-Droid与Ash-Libero，两者均比原模型小约60%，权重文件从7.47GB降至约3GB。原文表格称，二者在公开基准上得分更高，运行时间少40-50%、内存约减半；在Jetson Orin Nano Super 8GB上原模型无法装入，而Ash可运行，在Raspberry Pi 5上INT8延迟从16.9秒降至7.1秒。其意义在于让VLA不再受云端链路约束，可装进现成边缘计算机。原文未详述完整训练细节。",
+   "key_points": [
+    "Ash是把CompactifAI用于π0.5得到的紧凑VLA，分Ash-Droid和Ash-Libero，参数约1.51B/1.46B，比π0.5的3.62B少约60%。",
+    "原文数据称公开基准得分更高，TensorRT延迟少40-50%、峰值内存约减半；Jetson Orin Nano Super 8GB上原版无法装入，Ash可运行。",
+    "方法分四步：张量网络分析、按组件压缩、以全尺寸模型为教师重训练修复；原文该段末尾截断，后续未详述。"
+   ],
+   "topics": [
+    "post-training",
+    "reasoning",
+    "product"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "产品与应用"
+   ],
+   "horizon": "long",
+   "score": 76.2,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [
+      "2306.03310",
+      "2403.12945",
+      "2504.16054",
+      "2510.03827",
+      "2602.11337",
+      "2604.09860"
+     ],
+     "links": [
+      "https://huggingface.co/MultiverseComputingCAI/Ash-DROID",
+      "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png",
+      "https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/",
+      "https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif",
+      "https://arxiv.org/abs/2504.16054",
+      "https://github.com/Physical-Intelligence/openpi",
+      "https://arxiv.org/abs/2510.03827",
+      "https://vlaleaderboard.com",
+      "https://arxiv.org/abs/2602.11337",
+      "https://molmospaces.allen.ai/leaderboard",
+      "https://arxiv.org/abs/2604.09860",
+      "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html",
+      "https://arxiv.org/abs/2306.03310",
+      "https://arxiv.org/abs/2403.12945"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "dbb2285f26a4166a",
+   "url": "https://huggingface.co/blog/qwen4",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-04T00:00:00+00:00",
+   "summary_short": "Alibaba Qwen 团队开源 Qwen4-35B-A3B：原生多模态 MoE，1M 上下文",
+   "summary_long": "Qwen4-35B-A3B 由 Alibaba Qwen Team 发布在 Hugging Face，Apache-2.0 许可。它是原生多模态 MoE 模型：约 35B 主参数、每 token 约 3.8B 激活参数，另有约 20.5B Per-Layer N-gram Embedding 参数，合计约 56B。支持文本、图像、视频输入并输出文本，原生上下文窗口为 1M token。文本解码器重复十次四层结构：前三层为 Gated DeltaNet，更新固定大小内存；第四层为 Qwen Sparse Attention，索引器按四个 token 一组，每个查询最多选 512 组、至多 2,048 个 token。层间用四条残差流和可学习门控混合，每个 MoE 块选 8 个专家加共享专家。第二解码层的 PLE 表有 20.5B 参数，每个 token 只读 16 行。视觉部分用 ViT 把图像切成 16×16 块，并做 2×2 空间合并；视频按每秒 2 帧采样、相邻帧成对处理。文中还列出 BF16、FP8、OMLX、GGUF 等 checkpoint，以及 GGUF/OMLX 的 MTP drafter 与可调 reasoning_effort，并称已与 Qwen 团队合作在 transformers、llama.cpp、vLLM、SGLang、MLX 等实现 day-0 支持；b",
+   "key_points": [
+    "规格：原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活参数、约 20.5B PLE 参数（合计约 56B），256 个路由专家，1M token 上下文，Apache-2.0",
+    "架构：四层结构重复十次（前三层 Gated DeltaNet、第四层 Qwen Sparse Attention），四条残差流加学习门控，第二解码层放置 20.5B 参数的 per-layer embedding 表",
+    "生态与推理：提供 BF16/FP8/OMLX/GGUF 版本，GGUF 与 OMLX 有 MTP drafter、可调 reasoning_effort，并称在 transformers、llama.cpp、vLLM、SGLang、MLX、Inference Providers/Endpoints 等实现 day-0 支持"
+   ],
+   "topics": [
+    "open-source",
+    "reasoning"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型"
+   ],
+   "horizon": "short",
+   "score": 83.7,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://github.com/huggingface/blog/blob/main/qwen4.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png",
+      "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e",
+      "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+      "https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B",
+      "https://huggingface.co/docs/trl/en/async_grpo_trainer",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets",
+      "https://github.com/merveenoyan/specbench/blob/main/README.md",
+      "https://llama.app/docs/introduction",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm",
+      "https://github.com/huggingface/gcloud-containers",
+      "https://endpoints.huggingface.co/catalog",
+      "https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
   {
    "id": "e320273d07e810e5",
    "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
@@ -94,6 +212,51 @@
       "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png"
      ]
     },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "386f9e1a00807ab0",
+   "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-12-03T15:52:34+00:00",
+   "summary_short": "MiniMax开源权重原生多模态MoE模型M4，2.74T总参数、1M上下文",
+   "summary_long": "MiniMax发布MiniMax-M4技术报告，模型权重将随后开放。M4是一个开放权重的原生多模态混合专家（MoE）模型，总参数2.74T，每token激活66B，上下文窗口达1M token。为继续扩展模型智能，团队通过深度模型—系统协同设计提升算力效率，并扩大可用算力覆盖的加速器范围；借助硬件感知的模型设计把训练与推理负载推到硬件功耗上限，实现高算力利用率。针对不同硬件的HBM容量限制，原文提出MiniMax Sparse Attention 2（MSA2）与MFlashKV，使运行时KV缓存可直接卸载到SSD而不损害延迟。在强化学习（RL）算力扩展上采用先扩后收策略：跨多个集群并行与领域专家训练专用模型，再通过多教师同策略蒸馏（MOPD）将其能力整合进单一统一模型。评估显示M4在长程编程与智能体任务上表现有竞争力，且在Ascend 950DT上吞吐高于、延迟低于许多运行于GB300的较小开放权重模型。",
+   "key_points": [
+    "开放权重、原生多模态MoE，总参数2.74T、每token激活66B、1M token上下文，权重将随后发布",
+    "提出MSA2与MFlashKV，把运行时KV缓存直接卸载到SSD以缓解HBM容量约束且不牺牲延迟",
+    "RL采用先扩后收：多集群并行训练专用模型，再用多教师同策略蒸馏（MOPD）合并为单一模型"
+   ],
+   "topics": [
+    "post-training",
+    "open-source"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "开源项目"
+   ],
+   "horizon": "long",
+   "score": 83.2,
+   "status": "published",
+   "extra": {
+    "hn_points": 563,
+    "hn_comments": 201,
+    "outbound": {
+     "arxiv": [],
+     "links": [
+      "https://agent.minimax.io/",
+      "https://platform.minimax.io/docs/guides/text-generation",
+      "https://www.minimax.io",
+      "https://modelscope.cn/organization/minimax",
+      "https://platform.minimaxi.com/docs/faq/contact-us",
+      "https://discord.com/invite/DPC4AHFCBw",
+      "https://github.com/MiniMax-AI/MiniMax-M4"
+     ]
+    },
+    "content_source": "direct",
     "summary_mode": "full"
    }
   },
@@ -2584,52 +2747,6 @@
    }
   },
   {
-   "id": "80d31a6dee298bbd",
-   "url": "https://huggingface.co/blog/inkling2mini",
-   "title": "Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-11-20T00:00:00+00:00",
-   "summary_short": "Inkling 2 Mini：循环式 Transformer MoE，26B 总参、3B 激活，面向本地部署",
-   "summary_long": "Inkling 2 Mini 是一个新的循环式 Transformer：多模态 MoE，物理总参约 26B、每 token 激活 3B。它让 24 个解码层中的第 6–17 层（共 12 层）以同一套权重重复执行三次，因此表现得像有 48 个逻辑层（6+3×12+6），但仍执行 48 次层访问，每次访问保留各自的 KV 与短卷积状态；每次循环通过 cross-pass messages 与门控控制器在前一遍结果上精化。支持 1M token 上下文与图像输入。每六层块含五个滑动窗口层（窗口 1024）和一个全注意力层，注意力为 24 个 query 头、8 个 KV 头；每层从 128 个 SwiGLU 专家中选 8 个。模型以混合精度发布，专家权重为 NVFP4 与 MXFP8，并附带 DSpark drafter 以少量内存换速度。原文称它远小于 Inkling 2 Small、面向本地环境，在作者的非正式测试中至少与 Qwen 3.8 27B 相当，但需更多验证。提供 transformers、llama.cpp、MLX 支持，SGLang 提供首日推理支持；另有一个可变循环次数的研究版本。",
-   "key_points": [
-    "24 个物理解码层中第 6–17 层循环执行三次并复用同一套权重，等效 48 个逻辑层，减少检查点存储的不同层数",
-    "多模态 MoE：约 26B 物理总参、每 token 激活 3B，每层 128 个专家中选 8 个，支持 1M token 上下文与图像输入",
-    "以混合精度发布，专家权重为 NVFP4 与 MXFP8，附带 DSpark drafter 以少量内存代价提速"
-   ],
-   "topics": [
-    "open-source",
-    "long-context"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型"
-   ],
-   "horizon": "short",
-   "score": 79.5,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://github.com/huggingface/blog/blob/main/inkling2mini.md",
-      "https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/architecture.png",
-      "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-      "https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/selected-benchmarks.png",
-      "https://huggingface.co/docs/transformers/en/chat_extras",
-      "https://llama.app/",
-      "https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/mtp-benchmark.png",
-      "https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/napkin-sketch.png",
-      "https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/trip-split-app.png",
-      "https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/browser-agent-demo",
-      "https://youtu.be/BrN8dKfTU7M?si=8Cqg4igsdMY9OSJc"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
    "id": "122be7cf5dd94362",
    "url": "https://www.anthropic.com/research/claude-black-hole-physics",
    "title": "Claude solves two open problems in the physics of black holes",
@@ -2785,78 +2902,6 @@
     "source_tags": [
      "Engineering"
     ],
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "b898a1b2127c5756",
-   "url": "https://deepmind.google/blog/introducing-gemini-4-neon/",
-   "title": "Introducing Gemini 4 Neon",
-   "source": "Google DeepMind Blog",
-   "tier": "S",
-   "published_at": "2026-11-18T21:35:43+00:00",
-   "summary_short": "Gemini 4 Neon 发布：主打复杂软件工程、知识工作与科研任务的快速端到端完成",
-   "summary_long": "Google 于 2026 年 11 月 18 日发布 Gemini 4 Neon，称其在复杂软件工程、知识工作与科学流程中提供前沿级智能、快速端到端完成任务。Artificial Analysis 智能指数 xhigh 级别得 61 分、总排名第 3；Vals Index 第 2 并落在帕累托前沿；Agent Arena Index 可引导性第 2，并在 4200+ 真实智能体会话中全球第 2（1336 分）；内部 Google Antigravity 测试编造率创新低。定价每百万输入 token 3 美元（缓存输入 0.15 美元）、输出 15 美元，上下文窗口 100 万 token。企业场景可在单一上下文内综合表格、PDF、图表、音频与视频并产出结构化交付物，在 Legal Research Bench、Tax Agent Bench、Zapier AutomationBench、Andon Labs Vending-Bench 2 登顶。科学推理上 Terminal-Bench Science 70.5%、RiemannBench 84.0%、HLE-Diamond 71.3% 为同类最佳；代码上可作 Orchestrator 调度并行 Hydrogen 子智能体，Artificial Analysis Coding Agent Index 第 1（58.6）。原文在 S",
-   "key_points": [
-    "排名：Artificial Analysis 智能指数 xhigh 级别 61 分、总排名第 3，落后于更大更慢的模型；Vals Index 第 2 且位于帕累托前沿；Agent Arena Index 全球第 2（1336 分）、可引导性第 2。",
-    "规格与定价：100 万 token 上下文窗口，每百万输入 token 3 美元（缓存输入 0.15 美元，95% 折扣）、输出 15 美元。",
-    "场景与上线：在 Legal Research Bench、Tax Agent Bench、Zapier AutomationBench、Andon Labs Vending-Bench 2 及多项科学推理基准为同类最佳，可调度并行 Hydrogen 子智能体；当日起在 Gemini API（Google AI Studio）、Gemini for business、Google Antigravity 和 Gemini 应用上线。"
-   ],
-   "topics": [
-    "reasoning",
-    "coding-agent",
-    "eval"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型"
-   ],
-   "horizon": "short",
-   "score": 75.4,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [
-      "2604.06802"
-     ],
-     "links": [
-      "https://twitter.com/intent/tweet?text=Introducing%20Gemini%204%20Neon%20%40google&url=https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-      "https://www.facebook.com/sharer/sharer.php?caption=Introducing%20Gemini%204%20Neon&u=https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-      "https://www.linkedin.com/shareArticle?mini=true&url=https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/&title=Introducing%20Gemini%204%20Neon",
-      "https://blog.google/authors/koray-kavukcuoglu/",
-      "https://artificialanalysis.ai/",
-      "https://www.vals.ai/benchmarks/vals_index",
-      "https://arena.ai/leaderboard/agent?utm_source=social&utm_medium=x&utm_campaign=lbreboot&utm_content=announcement",
-      "https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon",
-      "https://cloud.google.com/gemini-enterprise",
-      "https://antigravity.google/",
-      "http://gemini.google/",
-      "https://www.vals.ai/benchmarks/legal_research",
-      "https://www.vals.ai/benchmarks/tax_agent_bench",
-      "https://surgehq.ai/benchmarks",
-      "https://agents-last-exam.org/leaderboard",
-      "https://zapier.com/benchmarks",
-      "https://andonlabs.com/evals/vending-bench-2",
-      "https://arena.ai/leaderboard/agent",
-      "https://www.terminal-bench-science.ai/",
-      "https://arxiv.org/abs/2604.06802",
-      "https://lastexam.ai/blog/hle-diamond",
-      "https://artificialanalysis.ai/agents/coding-agents#coding-agents-index",
-      "https://www.tbench.ai/",
-      "https://cognition.com/blog/frontier-code-2.0",
-      "https://baxbench.com/autobaxbuilder/",
-      "https://agentcyberrange.io/",
-      "https://sec-bench.github.io/",
-      "https://cwe-bench.com/v2",
-      "https://deepmind.google/fairwind-program/",
-      "https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/",
-      "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Neon-Model-Card.pdf",
-      "https://developer.android.com/studio",
-      "http://gemini.google.com/",
-      "https://policies.google.com/privacy"
-     ]
-    },
     "summary_mode": "full"
    }
   },

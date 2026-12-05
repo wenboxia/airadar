@@ -1,533 +1,333 @@
 {
- "generated_at": "2026-12-03T20:12:16+00:00",
- "date": "2026-12-03",
- "run_id": "20261203-201041",
+ "generated_at": "2026-12-05T01:49:09+00:00",
+ "date": "2026-12-05",
+ "run_id": "20261205-014751",
  "top": [
   {
-   "id": "c794660dc50f3523",
-   "url": "https://huggingface.co/blog/allenai/molmo3",
-   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+   "id": "dbb2285f26a4166a",
+   "url": "https://huggingface.co/blog/qwen4",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
    "source": "Hugging Face Blog",
    "tier": "S",
-   "published_at": "2026-12-03T15:55:32+00:00",
-   "summary_short": "Molmo 3：开放权重、数据与代码的视觉语言模型，新增3D几何理解与定位",
-   "summary_long": "Molmo 3 是一个开放权重、数据与代码的视觉语言模型系列，在保留 Molmo 2 通用图像与视频理解能力的同时，加入场景几何理解、3D 定位以及空间与具身推理能力。原文指出，视觉语言模型常能准确描述图像，却难以理解其三维几何，例如物体有多远、某个点从另一个视角是否可见，这会影响机器人、增强现实和三维重建等应用。Molmo 3 可估计物体距离、判断表面朝向、在不同相机视角间定位同一点（包括该点被遮挡时），并能依据自然语言描述，用点、分割掩码或 3D 边界框标出物体；原文以水壶照片为例，模型可给出抓取点与移动方向。模型基于 MolmoPoint 的注意力式指向架构，用特殊 token 定位而非以文本生成坐标，并扩展出原生分割与深度图输入。评估中，它在点到深度、点到法向预测上优于 Gemini 4 Argon 与 GPT-6 Astra。此次发布 Molmo 3 4B 与 8B 及训练数据和代码。",
+   "published_at": "2026-12-04T00:00:00+00:00",
+   "summary_short": "Alibaba Qwen 团队开源 Qwen4-35B-A3B：原生多模态 MoE，1M 上下文",
+   "summary_long": "Qwen4-35B-A3B 由 Alibaba Qwen Team 发布在 Hugging Face，Apache-2.0 许可。它是原生多模态 MoE 模型：约 35B 主参数、每 token 约 3.8B 激活参数，另有约 20.5B Per-Layer N-gram Embedding 参数，合计约 56B。支持文本、图像、视频输入并输出文本，原生上下文窗口为 1M token。文本解码器重复十次四层结构：前三层为 Gated DeltaNet，更新固定大小内存；第四层为 Qwen Sparse Attention，索引器按四个 token 一组，每个查询最多选 512 组、至多 2,048 个 token。层间用四条残差流和可学习门控混合，每个 MoE 块选 8 个专家加共享专家。第二解码层的 PLE 表有 20.5B 参数，每个 token 只读 16 行。视觉部分用 ViT 把图像切成 16×16 块，并做 2×2 空间合并；视频按每秒 2 帧采样、相邻帧成对处理。文中还列出 BF16、FP8、OMLX、GGUF 等 checkpoint，以及 GGUF/OMLX 的 MTP drafter 与可调 reasoning_effort，并称已与 Qwen 团队合作在 transformers、llama.cpp、vLLM、SGLang、MLX 等实现 day-0 支持；b",
    "key_points": [
-    "发布 Molmo 3 4B 与 8B，并公开训练数据与训练代码，是“Beyond the Model”开放研究发布系列四项中的最后一项。",
-    "评估中在点到深度与点到法向预测上优于 Gemini 4 Argon、GPT-6 Astra；在 2D 与 3D 多视角指向基准上领先所评估的视觉语言模型，在 2D 指向以及空间与具身问答平均表现上领先所评估的通用开放权重模型（含 Qwen3.8-27B、Qwen3-VL）。",
-    "作为视觉-语言-动作策略的骨干，Molmo 3 4B 在标准机器人操作基准上与同规模 Qwen 模型相当，在空间难度更高的任务上表现更好；架构上沿用 MolmoPoint 的特殊 token 指向方式，并新增原生分割（掩码 token 与轻量精修步骤）和深度图输入，还可估计查询目标存在的可能性并允许调节置信阈值。"
+    "规格：原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活参数、约 20.5B PLE 参数（合计约 56B），256 个路由专家，1M token 上下文，Apache-2.0",
+    "架构：四层结构重复十次（前三层 Gated DeltaNet、第四层 Qwen Sparse Attention），四条残差流加学习门控，第二解码层放置 20.5B 参数的 per-layer embedding 表",
+    "生态与推理：提供 BF16/FP8/OMLX/GGUF 版本，GGUF 与 OMLX 有 MTP drafter、可调 reasoning_effort，并称在 transformers、llama.cpp、vLLM、SGLang、MLX、Inference Providers/Endpoints 等实现 day-0 支持"
    ],
    "topics": [
-    "vision-language",
-    "3d-grounding",
-    "open-source"
+    "open-source",
+    "reasoning"
    ],
    "category": "模型",
    "categories": [
     "模型"
    ],
    "horizon": "short",
-   "score": 87.0,
+   "score": 83.7,
    "status": "published",
    "extra": {
     "content_source": "direct",
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://allenai.org/papers/molmo3",
-      "https://huggingface.co/collections/allenai/molmo3",
-      "https://github.com/allenai/molmo3",
-      "https://playground.allenai.org/?model=molmo3-8b",
-      "https://narrative.allen.ai/molmo3",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png",
-      "https://allenai.org/blog/molmo2",
-      "https://allenai.org/blog/beyond-the-model",
-      "https://allenai.org/blog/molmopoint",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png",
-      "https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png",
-      "https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png",
-      "https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png"
+      "https://github.com/huggingface/blog/blob/main/qwen4.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png",
+      "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e",
+      "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+      "https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B",
+      "https://huggingface.co/docs/trl/en/async_grpo_trainer",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets",
+      "https://github.com/merveenoyan/specbench/blob/main/README.md",
+      "https://llama.app/docs/introduction",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm",
+      "https://github.com/huggingface/gcloud-containers",
+      "https://endpoints.huggingface.co/catalog",
+      "https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"
      ]
     },
     "summary_mode": "full"
    }
   },
   {
-   "id": "ec02305e0a9f653f",
-   "url": "https://openai.com/index/how-we-measure-alignment",
-   "title": "How we measure alignment",
-   "source": "OpenAI News",
-   "tier": "S",
-   "published_at": "2026-12-03T12:00:00+00:00",
-   "summary_short": "OpenAI 提出对齐测量的三条路径，并说明各自局限，强调需结合使用",
-   "summary_long": "原文指出，无法测量就无法声称对齐取得进展，而把模型放进所有可能环境做穷尽测试并不现实，因此只能依赖代理指标：受限环境下的评估与观测。核心研究问题是这些测量能否推广到陌生情境。OpenAI 目前投入三种方式：一是用静态评估测量已知风险，即固定任务集按既定标准打分，跨模型世代与部署追踪进展和回归，近期 GPT‑6.2 系统卡涵盖绕过限制、误导用户、不当操作、未授权协同、违反行为规范等失败类型；二是在真实任务、真实工具与约束下观测生产环境行为；三是用 AI 智能体对抗性地诱发失准。原文强调三者各有局限：静态评估易受元博弈影响、只覆盖已知失败模式，评测增益未必迁移到生产；生产观测因用户任务变化难以比较模型，罕见失败需大量观察；对抗探测结果依赖方法、权限与搜索预算，发现失败不等于确定其生产频率。三者结合比任何单一方式提供更强的对齐证据。",
-   "key_points": [
-    "无法测量就无法声称对齐进展；穷尽测试不可能，只能依赖受限环境下的评估与观测作为代理指标",
-    "OpenAI 投入三条路径：静态评估测已知风险、生产环境行为观测、用 AI 智能体对抗性诱发失准，各有局限",
-    "静态评估易受元博弈与评测意识影响，评测增益未必迁移到生产；对抗探测发现失败也不等于确定其生产频率"
-   ],
-   "topics": [
-    "alignment",
-    "eval"
-   ],
-   "category": "安全",
-   "categories": [
-    "安全",
-    "评测"
-   ],
-   "horizon": "long",
-   "score": 82.5,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "Safety and Alignment"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
-      "https://openai.com/safety-alignment/eval-production-behavior-gap/",
-      "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "d477ee79a8a9d96e",
-   "url": "https://huggingface.co/blog/voice-code-bench",
-   "title": "Voice Code Bench joins the Open ASR Leaderboard",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-12-02T00:00:00+00:00",
-   "summary_short": "Voice Code Bench 加入 Open ASR 排行榜，用实体匹配补 WER 之缺",
-   "summary_long": "WER（词错误率）把每个词等同看待，但邮箱、账号、命令行参数、文件路径等关键实体必须逐字正确，下游系统才能据此执行。Besimple 构建的 Voice Code Bench 正是为衡量这类错误，现已纳入 Hugging Face Open ASR Leaderboard 的英文短音频结果。该基准包含 300 条真人录制的英文职场音频、1,482 个标注值，涵盖命令行 flag、文件路径和电话号码。排行榜在 WER 之外并列报告 Critical Token Entity Match（关键 token 实体匹配），使用固定版本的开放权重模型 Qwen3.8-27B 作为评判模型；只要某个值能从转写里被无歧义还原，该值就得分，无论它写成 --dry-run 还是完整拼出。原文举例：Whisper large-v3 与 NVIDIA Parakeet TDT 0.6B v3 的 WER 都在约 10%，实体匹配得分分别为 87.31% 和 78.81%，在同一批录音上相差 8.5 个百分点。模型权重、数据集版本和评分代码均已公开，可复跑评估。",
-   "key_points": [
-    "Voice Code Bench 含 300 条真人录制英文职场音频、1,482 个标注值，覆盖命令行 flag、文件路径、电话号码等关键实体。",
-    "排行榜在 WER 之外并列报告 Critical Token Entity Match，由固定版本的开放权重 Qwen3.8-27B 作评判模型，值可从转写无歧义还原即得分。",
-    "Whisper large-v3 与 NVIDIA Parakeet TDT 0.6B v3 的 WER 都在约 10%，实体匹配分别为 87.31% 与 78.81%，相差 8.5 个百分点。"
-   ],
-   "topics": [
-    "eval"
-   ],
-   "category": "评测",
-   "categories": [
-    "评测"
-   ],
-   "horizon": "long",
-   "score": 82.2,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://github.com/huggingface/blog/blob/main/voice-code-bench.md",
-      "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
-      "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
-      "https://huggingface.co/openai/whisper-large-v3",
-      "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
-      "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "https://github.com/huggingface/open_asr_leaderboard/blob/main/voice_code_bench.md"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "69a7a6e56b252126",
-   "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-   "title": "Agent harnesses need their eBPF",
+   "id": "386f9e1a00807ab0",
+   "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
    "source": "Hacker News (AI 高分帖)",
    "tier": "A",
-   "published_at": "2026-12-03T03:55:54+00:00",
-   "summary_short": "ext：借 eBPF 思路让 agent 自写执行策略，加载前先形式验证保安全",
-   "summary_long": "原文指出，用编码 agent 合成整套系统正变得便宜可行，但信任和维护生成代码并不容易；agent harness 本身也是复杂系统，涉及沙箱、权限、工具集成与执行循环，难以做对、审计和维护成本高。Claude Code、Codex 等主流 agent 采用 harness 开发者预设的固定执行启发式（预设压缩阈值、通用摘要提示、固定推理强度），而 agent 自身掌握任务特定上下文，本可在运行时做更好决策。作者认为 Exo 借鉴 OS exokernel 的类比在 harness 中不成立：策略写得差会伤害人类操作者——烧预算、违反项目约束、导致任务失败。为此作者提出 ext：harness 掌握机制并强制不变量，agent 通过受限语言中的类型化钩子编写策略；任何策略或修订加载前，由 SMT 验证器（Z3）证明其对所有合法钩子输入满足内置规则与操作者指定规则。ext 无需修改 Claude Code 等现有 harness 源码。初步评测显示 550+ 次运行零违规；1.2M token 事故日志问答任务中六次运行均守住 0.30 美元预算，而 Exo 六次中两次超支；200K 窗口事故审计中原版 Sonnet 4.6 两次运行均中止（0/204），ext 分别为 199/204 与 204/204；100K 预算的 SWE-Marathon 构建通过测试比例提升 12 个百分",
+   "published_at": "2026-12-03T15:52:34+00:00",
+   "summary_short": "MiniMax开源权重原生多模态MoE模型M4，2.74T总参数、1M上下文",
+   "summary_long": "MiniMax发布MiniMax-M4技术报告，模型权重将随后开放。M4是一个开放权重的原生多模态混合专家（MoE）模型，总参数2.74T，每token激活66B，上下文窗口达1M token。为继续扩展模型智能，团队通过深度模型—系统协同设计提升算力效率，并扩大可用算力覆盖的加速器范围；借助硬件感知的模型设计把训练与推理负载推到硬件功耗上限，实现高算力利用率。针对不同硬件的HBM容量限制，原文提出MiniMax Sparse Attention 2（MSA2）与MFlashKV，使运行时KV缓存可直接卸载到SSD而不损害延迟。在强化学习（RL）算力扩展上采用先扩后收策略：跨多个集群并行与领域专家训练专用模型，再通过多教师同策略蒸馏（MOPD）将其能力整合进单一统一模型。评估显示M4在长程编程与智能体任务上表现有竞争力，且在Ascend 950DT上吞吐高于、延迟低于许多运行于GB300的较小开放权重模型。",
    "key_points": [
-    "问题：主流 harness 用开发者预设的固定执行启发式，浪费了 agent 的任务特定上下文；而让 agent 自改 harness 代码时，策略出错会直接损害操作者的预算与项目约束",
-    "方案：ext 让 harness 掌握机制与不变量，agent 只在受限语言的类型化钩子里写策略，加载前用 Z3 的 SMT 验证器证明其满足内置与操作者规则，且无需改动 Claude Code 等现有 harness 源码",
-    "评测：550+ 次运行零规则违规；在事故日志问答、上下文压缩抖动、多跳研究问答与 SWE-Marathon 构建等任务上，报告了守住预算、提高通过率与成功率（33%→53%）且成本不高于基线的结果"
+    "开放权重、原生多模态MoE，总参数2.74T、每token激活66B、1M token上下文，权重将随后发布",
+    "提出MSA2与MFlashKV，把运行时KV缓存直接卸载到SSD以缓解HBM容量约束且不牺牲延迟",
+    "RL采用先扩后收：多集群并行训练专用模型，再用多教师同策略蒸馏（MOPD）合并为单一模型"
    ],
    "topics": [
-    "harness",
-    "agent-loop",
-    "context-engineering"
-   ],
-   "category": "Agent 与开发",
-   "categories": [
-    "Agent 与开发"
-   ],
-   "horizon": "long",
-   "score": 80.4,
-   "status": "published",
-   "extra": {
-    "hn_points": 270,
-    "hn_comments": 79,
-    "outbound": {
-     "arxiv": [
-      "2310.08560",
-      "2408.08435",
-      "2504.15228",
-      "2505.22954",
-      "2507.19457",
-      "2510.11967",
-      "2510.24699",
-      "2512.25065",
-      "2603.28052",
-      "2605.06068",
-      "2605.22794",
-      "2608.06301",
-      "2610.02616",
-      "2611.00463",
-      "2611.12304"
-     ],
-     "links": [
-      "https://ronyw.com/",
-      "https://www.cs.utexas.edu/~akella/",
-      "https://form.typeform.com/to/g4rncpCG",
-      "https://platform.claude.com/docs/en/about-claude/pricing",
-      "https://github.com/anthropics/claude-code/issues/85489",
-      "https://github.com/anthropics/claude-code/issues/60600",
-      "https://github.com/anthropics/claude-code/issues/60485",
-      "https://github.com/anthropics/claude-code/issues/61351",
-      "https://arxiv.org/pdf/2605.06068",
-      "https://arxiv.org/pdf/2611.12304",
-      "https://arxiv.org/pdf/2608.06301",
-      "https://arxiv.org/pdf/2603.28052",
-      "https://arxiv.org/pdf/2310.08560",
-      "https://arxiv.org/pdf/2510.11967",
-      "https://arxiv.org/pdf/2510.24699",
-      "https://arxiv.org/pdf/2408.08435",
-      "https://arxiv.org/pdf/2505.22954",
-      "https://arxiv.org/pdf/2504.15228",
-      "https://arxiv.org/pdf/2611.00463",
-      "https://arxiv.org/pdf/2512.25065",
-      "https://agent-jit-compilation.github.io/",
-      "https://platform.claude.com/en/docs/build-with-claude/context-windows",
-      "https://github.com/SWE-agent/mini-swe-agent",
-      "https://cognition.ai/blog/devin-sonnet-4-5-lessons-and-challenges",
-      "https://arxiv.org/pdf/2610.02616",
-      "https://arxiv.org/pdf/2605.22794",
-      "https://pdos.csail.mit.edu/6.828/2007/readings/engler95exokernel.pdf",
-      "https://pdos.csail.mit.edu/papers/exo-sosp97/exo-sosp97.html",
-      "https://www.kernel.org/doc/html/next/bpf/verifier.html",
-      "https://arxiv.org/pdf/2507.19457"
-     ]
-    },
-    "content_source": "direct",
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "e320273d07e810e5",
-   "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-   "title": "How Far Behind Are Open-Weight Models?",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-12-03T16:22:57+00:00",
-   "summary_short": "图表量化开源模型发布时落后闭源前沿多久，约2至6个月",
-   "summary_long": "作者用数据考察开源权重模型落后闭源前沿多少，绘制2024年5月至2026年12月的落后天数曲线。因Artificial Analysis Intelligence Index的评测项会随版本变化，作者改用Progress Index v1，以便在同一尺度上跨时间比较。读图方法：取每个主要开源模型权重公开之日，向前回溯到首个公开可用的闭源模型达到或超过该分数的日期，两者之差即发布时的落后天数。多个旗舰开源模型发布时落后约2至6个月：Llama 3.1 405B为71天，DeepSeek-R1为130天，Kimi K3为95天，Amazon Ergo为175天。2026年12月3日，Claude Fable 5.2以368分领跑闭源前沿；开源第一Kimi K3.1 Pro得337分，相当于Claude Fable 5.1在93天前达到的水平，而Kimi权重于11月4日公开时差距为64天。美国开源领先者Amazon Ergo得323分，对应Claude Fable 5在177天前的水平，其12月1日发布时差距为175天。按此衡量，中美开源领先者相差约3个月。作者补充，实验室可能更早已用私有模型达到这些分数。",
-   "key_points": [
-    "方法：取开源模型权重公开日，回溯到首个公开可用闭源模型达到同分的日期，差值即发布时落后天数；因评测项随版本变化，改用Progress Index v1保证跨时间可比",
-    "旗舰开源模型发布时落后约2至6个月：Llama 3.1 405B落后71天，DeepSeek-R1落后130天，Kimi K3落后95天，Amazon Ergo落后175天",
-    "2026年12月3日：闭源前沿Claude Fable 5.2为368分，开源第一Kimi K3.1 Pro为337分（落后93天），美国开源第一Amazon Ergo为323分（落后177天），中美开源领先者相差约3个月；作者指出实验室可能更早已用私有模型达到这些分数"
-   ],
-   "topics": [
-    "eval",
+    "post-training",
     "open-source"
    ],
-   "category": "评测",
+   "category": "模型",
    "categories": [
-    "评测"
+    "模型",
+    "开源项目"
    ],
    "horizon": "long",
-   "score": 75.3,
+   "score": 83.2,
    "status": "published",
    "extra": {
-    "hn_points": 305,
-    "hn_comments": 244,
+    "hn_points": 563,
+    "hn_comments": 201,
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index",
-      "https://www.linkedin.com/feed/update/urn:li:activity:7534276015804624896/"
+      "https://agent.minimax.io/",
+      "https://platform.minimax.io/docs/guides/text-generation",
+      "https://www.minimax.io",
+      "https://modelscope.cn/organization/minimax",
+      "https://platform.minimaxi.com/docs/faq/contact-us",
+      "https://discord.com/invite/DPC4AHFCBw",
+      "https://github.com/MiniMax-AI/MiniMax-M4"
      ]
     },
     "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "294380d1fa5d8b93",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-04T15:30:06+00:00",
+   "summary_short": "Ash把π0.5压缩约60%，让VLA可跑在边缘设备上",
+   "summary_long": "机器人底层控制可在板载运行，但驱动它的视觉-语言-动作模型（VLA）常因算力与内存不足而依赖云端，带来延迟和断网风险。原文介绍，团队用CompactifAI对Physical Intelligence的开源机器人模型π0.5做压缩，得到Ash-Droid与Ash-Libero，两者均比原模型小约60%，权重文件从7.47GB降至约3GB。原文表格称，二者在公开基准上得分更高，运行时间少40-50%、内存约减半；在Jetson Orin Nano Super 8GB上原模型无法装入，而Ash可运行，在Raspberry Pi 5上INT8延迟从16.9秒降至7.1秒。其意义在于让VLA不再受云端链路约束，可装进现成边缘计算机。原文未详述完整训练细节。",
+   "key_points": [
+    "Ash是把CompactifAI用于π0.5得到的紧凑VLA，分Ash-Droid和Ash-Libero，参数约1.51B/1.46B，比π0.5的3.62B少约60%。",
+    "原文数据称公开基准得分更高，TensorRT延迟少40-50%、峰值内存约减半；Jetson Orin Nano Super 8GB上原版无法装入，Ash可运行。",
+    "方法分四步：张量网络分析、按组件压缩、以全尺寸模型为教师重训练修复；原文该段末尾截断，后续未详述。"
+   ],
+   "topics": [
+    "post-training",
+    "reasoning",
+    "product"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "产品与应用"
+   ],
+   "horizon": "long",
+   "score": 76.2,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [
+      "2306.03310",
+      "2403.12945",
+      "2504.16054",
+      "2510.03827",
+      "2602.11337",
+      "2604.09860"
+     ],
+     "links": [
+      "https://huggingface.co/MultiverseComputingCAI/Ash-DROID",
+      "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png",
+      "https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/",
+      "https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif",
+      "https://arxiv.org/abs/2504.16054",
+      "https://github.com/Physical-Intelligence/openpi",
+      "https://arxiv.org/abs/2510.03827",
+      "https://vlaleaderboard.com",
+      "https://arxiv.org/abs/2602.11337",
+      "https://molmospaces.allen.ai/leaderboard",
+      "https://arxiv.org/abs/2604.09860",
+      "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html",
+      "https://arxiv.org/abs/2306.03310",
+      "https://arxiv.org/abs/2403.12945"
+     ]
+    },
     "summary_mode": "full"
    }
   }
  ],
  "items": [
   {
-   "id": "c794660dc50f3523",
-   "url": "https://huggingface.co/blog/allenai/molmo3",
-   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+   "id": "dbb2285f26a4166a",
+   "url": "https://huggingface.co/blog/qwen4",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
    "source": "Hugging Face Blog",
    "tier": "S",
-   "published_at": "2026-12-03T15:55:32+00:00",
-   "summary_short": "Molmo 3：开放权重、数据与代码的视觉语言模型，新增3D几何理解与定位",
-   "summary_long": "Molmo 3 是一个开放权重、数据与代码的视觉语言模型系列，在保留 Molmo 2 通用图像与视频理解能力的同时，加入场景几何理解、3D 定位以及空间与具身推理能力。原文指出，视觉语言模型常能准确描述图像，却难以理解其三维几何，例如物体有多远、某个点从另一个视角是否可见，这会影响机器人、增强现实和三维重建等应用。Molmo 3 可估计物体距离、判断表面朝向、在不同相机视角间定位同一点（包括该点被遮挡时），并能依据自然语言描述，用点、分割掩码或 3D 边界框标出物体；原文以水壶照片为例，模型可给出抓取点与移动方向。模型基于 MolmoPoint 的注意力式指向架构，用特殊 token 定位而非以文本生成坐标，并扩展出原生分割与深度图输入。评估中，它在点到深度、点到法向预测上优于 Gemini 4 Argon 与 GPT-6 Astra。此次发布 Molmo 3 4B 与 8B 及训练数据和代码。",
+   "published_at": "2026-12-04T00:00:00+00:00",
+   "summary_short": "Alibaba Qwen 团队开源 Qwen4-35B-A3B：原生多模态 MoE，1M 上下文",
+   "summary_long": "Qwen4-35B-A3B 由 Alibaba Qwen Team 发布在 Hugging Face，Apache-2.0 许可。它是原生多模态 MoE 模型：约 35B 主参数、每 token 约 3.8B 激活参数，另有约 20.5B Per-Layer N-gram Embedding 参数，合计约 56B。支持文本、图像、视频输入并输出文本，原生上下文窗口为 1M token。文本解码器重复十次四层结构：前三层为 Gated DeltaNet，更新固定大小内存；第四层为 Qwen Sparse Attention，索引器按四个 token 一组，每个查询最多选 512 组、至多 2,048 个 token。层间用四条残差流和可学习门控混合，每个 MoE 块选 8 个专家加共享专家。第二解码层的 PLE 表有 20.5B 参数，每个 token 只读 16 行。视觉部分用 ViT 把图像切成 16×16 块，并做 2×2 空间合并；视频按每秒 2 帧采样、相邻帧成对处理。文中还列出 BF16、FP8、OMLX、GGUF 等 checkpoint，以及 GGUF/OMLX 的 MTP drafter 与可调 reasoning_effort，并称已与 Qwen 团队合作在 transformers、llama.cpp、vLLM、SGLang、MLX 等实现 day-0 支持；b",
    "key_points": [
-    "发布 Molmo 3 4B 与 8B，并公开训练数据与训练代码，是“Beyond the Model”开放研究发布系列四项中的最后一项。",
-    "评估中在点到深度与点到法向预测上优于 Gemini 4 Argon、GPT-6 Astra；在 2D 与 3D 多视角指向基准上领先所评估的视觉语言模型，在 2D 指向以及空间与具身问答平均表现上领先所评估的通用开放权重模型（含 Qwen3.8-27B、Qwen3-VL）。",
-    "作为视觉-语言-动作策略的骨干，Molmo 3 4B 在标准机器人操作基准上与同规模 Qwen 模型相当，在空间难度更高的任务上表现更好；架构上沿用 MolmoPoint 的特殊 token 指向方式，并新增原生分割（掩码 token 与轻量精修步骤）和深度图输入，还可估计查询目标存在的可能性并允许调节置信阈值。"
+    "规格：原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活参数、约 20.5B PLE 参数（合计约 56B），256 个路由专家，1M token 上下文，Apache-2.0",
+    "架构：四层结构重复十次（前三层 Gated DeltaNet、第四层 Qwen Sparse Attention），四条残差流加学习门控，第二解码层放置 20.5B 参数的 per-layer embedding 表",
+    "生态与推理：提供 BF16/FP8/OMLX/GGUF 版本，GGUF 与 OMLX 有 MTP drafter、可调 reasoning_effort，并称在 transformers、llama.cpp、vLLM、SGLang、MLX、Inference Providers/Endpoints 等实现 day-0 支持"
    ],
    "topics": [
-    "vision-language",
-    "3d-grounding",
-    "open-source"
+    "open-source",
+    "reasoning"
    ],
    "category": "模型",
    "categories": [
     "模型"
    ],
    "horizon": "short",
-   "score": 87.0,
+   "score": 83.7,
    "status": "published",
    "extra": {
     "content_source": "direct",
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://allenai.org/papers/molmo3",
-      "https://huggingface.co/collections/allenai/molmo3",
-      "https://github.com/allenai/molmo3",
-      "https://playground.allenai.org/?model=molmo3-8b",
-      "https://narrative.allen.ai/molmo3",
-      "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png",
-      "https://allenai.org/blog/molmo2",
-      "https://allenai.org/blog/beyond-the-model",
-      "https://allenai.org/blog/molmopoint",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-sr-synthesis.png",
-      "https://www.datocms-assets.com/64837/1796288545-molmo3-2d-to-3d-augmentation.png",
-      "https://www.datocms-assets.com/64837/1796299127-molmo3-chart-radar-v2.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-depth-eval.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-normal-eval.png",
-      "https://www.datocms-assets.com/64837/1796288513-molmo3-chart-distance-eval.png",
-      "https://www.datocms-assets.com/64837/1796288513-molmo3-chart-2d-mvp-eval.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-segmentation.png",
-      "https://www.datocms-assets.com/64837/1796288514-molmo3-chart-robotwin.png"
+      "https://github.com/huggingface/blog/blob/main/qwen4.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png",
+      "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e",
+      "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+      "https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B",
+      "https://huggingface.co/docs/trl/en/async_grpo_trainer",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets",
+      "https://github.com/merveenoyan/specbench/blob/main/README.md",
+      "https://llama.app/docs/introduction",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm",
+      "https://github.com/huggingface/gcloud-containers",
+      "https://endpoints.huggingface.co/catalog",
+      "https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"
      ]
     },
     "summary_mode": "full"
    }
   },
   {
-   "id": "ec02305e0a9f653f",
-   "url": "https://openai.com/index/how-we-measure-alignment",
-   "title": "How we measure alignment",
-   "source": "OpenAI News",
-   "tier": "S",
-   "published_at": "2026-12-03T12:00:00+00:00",
-   "summary_short": "OpenAI 提出对齐测量的三条路径，并说明各自局限，强调需结合使用",
-   "summary_long": "原文指出，无法测量就无法声称对齐取得进展，而把模型放进所有可能环境做穷尽测试并不现实，因此只能依赖代理指标：受限环境下的评估与观测。核心研究问题是这些测量能否推广到陌生情境。OpenAI 目前投入三种方式：一是用静态评估测量已知风险，即固定任务集按既定标准打分，跨模型世代与部署追踪进展和回归，近期 GPT‑6.2 系统卡涵盖绕过限制、误导用户、不当操作、未授权协同、违反行为规范等失败类型；二是在真实任务、真实工具与约束下观测生产环境行为；三是用 AI 智能体对抗性地诱发失准。原文强调三者各有局限：静态评估易受元博弈影响、只覆盖已知失败模式，评测增益未必迁移到生产；生产观测因用户任务变化难以比较模型，罕见失败需大量观察；对抗探测结果依赖方法、权限与搜索预算，发现失败不等于确定其生产频率。三者结合比任何单一方式提供更强的对齐证据。",
-   "key_points": [
-    "无法测量就无法声称对齐进展；穷尽测试不可能，只能依赖受限环境下的评估与观测作为代理指标",
-    "OpenAI 投入三条路径：静态评估测已知风险、生产环境行为观测、用 AI 智能体对抗性诱发失准，各有局限",
-    "静态评估易受元博弈与评测意识影响，评测增益未必迁移到生产；对抗探测发现失败也不等于确定其生产频率"
-   ],
-   "topics": [
-    "alignment",
-    "eval"
-   ],
-   "category": "安全",
-   "categories": [
-    "安全",
-    "评测"
-   ],
-   "horizon": "long",
-   "score": 82.5,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "source_tags": [
-     "Safety and Alignment"
-    ],
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
-      "https://openai.com/safety-alignment/eval-production-behavior-gap/",
-      "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "d477ee79a8a9d96e",
-   "url": "https://huggingface.co/blog/voice-code-bench",
-   "title": "Voice Code Bench joins the Open ASR Leaderboard",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-12-02T00:00:00+00:00",
-   "summary_short": "Voice Code Bench 加入 Open ASR 排行榜，用实体匹配补 WER 之缺",
-   "summary_long": "WER（词错误率）把每个词等同看待，但邮箱、账号、命令行参数、文件路径等关键实体必须逐字正确，下游系统才能据此执行。Besimple 构建的 Voice Code Bench 正是为衡量这类错误，现已纳入 Hugging Face Open ASR Leaderboard 的英文短音频结果。该基准包含 300 条真人录制的英文职场音频、1,482 个标注值，涵盖命令行 flag、文件路径和电话号码。排行榜在 WER 之外并列报告 Critical Token Entity Match（关键 token 实体匹配），使用固定版本的开放权重模型 Qwen3.8-27B 作为评判模型；只要某个值能从转写里被无歧义还原，该值就得分，无论它写成 --dry-run 还是完整拼出。原文举例：Whisper large-v3 与 NVIDIA Parakeet TDT 0.6B v3 的 WER 都在约 10%，实体匹配得分分别为 87.31% 和 78.81%，在同一批录音上相差 8.5 个百分点。模型权重、数据集版本和评分代码均已公开，可复跑评估。",
-   "key_points": [
-    "Voice Code Bench 含 300 条真人录制英文职场音频、1,482 个标注值，覆盖命令行 flag、文件路径、电话号码等关键实体。",
-    "排行榜在 WER 之外并列报告 Critical Token Entity Match，由固定版本的开放权重 Qwen3.8-27B 作评判模型，值可从转写无歧义还原即得分。",
-    "Whisper large-v3 与 NVIDIA Parakeet TDT 0.6B v3 的 WER 都在约 10%，实体匹配分别为 87.31% 与 78.81%，相差 8.5 个百分点。"
-   ],
-   "topics": [
-    "eval"
-   ],
-   "category": "评测",
-   "categories": [
-    "评测"
-   ],
-   "horizon": "long",
-   "score": 82.2,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://github.com/huggingface/blog/blob/main/voice-code-bench.md",
-      "https://huggingface.co/datasets/besimple-ai/voice-code-bench",
-      "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
-      "https://huggingface.co/openai/whisper-large-v3",
-      "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
-      "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "https://github.com/huggingface/open_asr_leaderboard/blob/main/voice_code_bench.md"
-     ]
-    },
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "69a7a6e56b252126",
-   "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-   "title": "Agent harnesses need their eBPF",
+   "id": "386f9e1a00807ab0",
+   "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
    "source": "Hacker News (AI 高分帖)",
    "tier": "A",
-   "published_at": "2026-12-03T03:55:54+00:00",
-   "summary_short": "ext：借 eBPF 思路让 agent 自写执行策略，加载前先形式验证保安全",
-   "summary_long": "原文指出，用编码 agent 合成整套系统正变得便宜可行，但信任和维护生成代码并不容易；agent harness 本身也是复杂系统，涉及沙箱、权限、工具集成与执行循环，难以做对、审计和维护成本高。Claude Code、Codex 等主流 agent 采用 harness 开发者预设的固定执行启发式（预设压缩阈值、通用摘要提示、固定推理强度），而 agent 自身掌握任务特定上下文，本可在运行时做更好决策。作者认为 Exo 借鉴 OS exokernel 的类比在 harness 中不成立：策略写得差会伤害人类操作者——烧预算、违反项目约束、导致任务失败。为此作者提出 ext：harness 掌握机制并强制不变量，agent 通过受限语言中的类型化钩子编写策略；任何策略或修订加载前，由 SMT 验证器（Z3）证明其对所有合法钩子输入满足内置规则与操作者指定规则。ext 无需修改 Claude Code 等现有 harness 源码。初步评测显示 550+ 次运行零违规；1.2M token 事故日志问答任务中六次运行均守住 0.30 美元预算，而 Exo 六次中两次超支；200K 窗口事故审计中原版 Sonnet 4.6 两次运行均中止（0/204），ext 分别为 199/204 与 204/204；100K 预算的 SWE-Marathon 构建通过测试比例提升 12 个百分",
+   "published_at": "2026-12-03T15:52:34+00:00",
+   "summary_short": "MiniMax开源权重原生多模态MoE模型M4，2.74T总参数、1M上下文",
+   "summary_long": "MiniMax发布MiniMax-M4技术报告，模型权重将随后开放。M4是一个开放权重的原生多模态混合专家（MoE）模型，总参数2.74T，每token激活66B，上下文窗口达1M token。为继续扩展模型智能，团队通过深度模型—系统协同设计提升算力效率，并扩大可用算力覆盖的加速器范围；借助硬件感知的模型设计把训练与推理负载推到硬件功耗上限，实现高算力利用率。针对不同硬件的HBM容量限制，原文提出MiniMax Sparse Attention 2（MSA2）与MFlashKV，使运行时KV缓存可直接卸载到SSD而不损害延迟。在强化学习（RL）算力扩展上采用先扩后收策略：跨多个集群并行与领域专家训练专用模型，再通过多教师同策略蒸馏（MOPD）将其能力整合进单一统一模型。评估显示M4在长程编程与智能体任务上表现有竞争力，且在Ascend 950DT上吞吐高于、延迟低于许多运行于GB300的较小开放权重模型。",
    "key_points": [
-    "问题：主流 harness 用开发者预设的固定执行启发式，浪费了 agent 的任务特定上下文；而让 agent 自改 harness 代码时，策略出错会直接损害操作者的预算与项目约束",
-    "方案：ext 让 harness 掌握机制与不变量，agent 只在受限语言的类型化钩子里写策略，加载前用 Z3 的 SMT 验证器证明其满足内置与操作者规则，且无需改动 Claude Code 等现有 harness 源码",
-    "评测：550+ 次运行零规则违规；在事故日志问答、上下文压缩抖动、多跳研究问答与 SWE-Marathon 构建等任务上，报告了守住预算、提高通过率与成功率（33%→53%）且成本不高于基线的结果"
+    "开放权重、原生多模态MoE，总参数2.74T、每token激活66B、1M token上下文，权重将随后发布",
+    "提出MSA2与MFlashKV，把运行时KV缓存直接卸载到SSD以缓解HBM容量约束且不牺牲延迟",
+    "RL采用先扩后收：多集群并行训练专用模型，再用多教师同策略蒸馏（MOPD）合并为单一模型"
    ],
    "topics": [
-    "harness",
-    "agent-loop",
-    "context-engineering"
-   ],
-   "category": "Agent 与开发",
-   "categories": [
-    "Agent 与开发"
-   ],
-   "horizon": "long",
-   "score": 80.4,
-   "status": "published",
-   "extra": {
-    "hn_points": 270,
-    "hn_comments": 79,
-    "outbound": {
-     "arxiv": [
-      "2310.08560",
-      "2408.08435",
-      "2504.15228",
-      "2505.22954",
-      "2507.19457",
-      "2510.11967",
-      "2510.24699",
-      "2512.25065",
-      "2603.28052",
-      "2605.06068",
-      "2605.22794",
-      "2608.06301",
-      "2610.02616",
-      "2611.00463",
-      "2611.12304"
-     ],
-     "links": [
-      "https://ronyw.com/",
-      "https://www.cs.utexas.edu/~akella/",
-      "https://form.typeform.com/to/g4rncpCG",
-      "https://platform.claude.com/docs/en/about-claude/pricing",
-      "https://github.com/anthropics/claude-code/issues/85489",
-      "https://github.com/anthropics/claude-code/issues/60600",
-      "https://github.com/anthropics/claude-code/issues/60485",
-      "https://github.com/anthropics/claude-code/issues/61351",
-      "https://arxiv.org/pdf/2605.06068",
-      "https://arxiv.org/pdf/2611.12304",
-      "https://arxiv.org/pdf/2608.06301",
-      "https://arxiv.org/pdf/2603.28052",
-      "https://arxiv.org/pdf/2310.08560",
-      "https://arxiv.org/pdf/2510.11967",
-      "https://arxiv.org/pdf/2510.24699",
-      "https://arxiv.org/pdf/2408.08435",
-      "https://arxiv.org/pdf/2505.22954",
-      "https://arxiv.org/pdf/2504.15228",
-      "https://arxiv.org/pdf/2611.00463",
-      "https://arxiv.org/pdf/2512.25065",
-      "https://agent-jit-compilation.github.io/",
-      "https://platform.claude.com/en/docs/build-with-claude/context-windows",
-      "https://github.com/SWE-agent/mini-swe-agent",
-      "https://cognition.ai/blog/devin-sonnet-4-5-lessons-and-challenges",
-      "https://arxiv.org/pdf/2610.02616",
-      "https://arxiv.org/pdf/2605.22794",
-      "https://pdos.csail.mit.edu/6.828/2007/readings/engler95exokernel.pdf",
-      "https://pdos.csail.mit.edu/papers/exo-sosp97/exo-sosp97.html",
-      "https://www.kernel.org/doc/html/next/bpf/verifier.html",
-      "https://arxiv.org/pdf/2507.19457"
-     ]
-    },
-    "content_source": "direct",
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "e320273d07e810e5",
-   "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-   "title": "How Far Behind Are Open-Weight Models?",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-12-03T16:22:57+00:00",
-   "summary_short": "图表量化开源模型发布时落后闭源前沿多久，约2至6个月",
-   "summary_long": "作者用数据考察开源权重模型落后闭源前沿多少，绘制2024年5月至2026年12月的落后天数曲线。因Artificial Analysis Intelligence Index的评测项会随版本变化，作者改用Progress Index v1，以便在同一尺度上跨时间比较。读图方法：取每个主要开源模型权重公开之日，向前回溯到首个公开可用的闭源模型达到或超过该分数的日期，两者之差即发布时的落后天数。多个旗舰开源模型发布时落后约2至6个月：Llama 3.1 405B为71天，DeepSeek-R1为130天，Kimi K3为95天，Amazon Ergo为175天。2026年12月3日，Claude Fable 5.2以368分领跑闭源前沿；开源第一Kimi K3.1 Pro得337分，相当于Claude Fable 5.1在93天前达到的水平，而Kimi权重于11月4日公开时差距为64天。美国开源领先者Amazon Ergo得323分，对应Claude Fable 5在177天前的水平，其12月1日发布时差距为175天。按此衡量，中美开源领先者相差约3个月。作者补充，实验室可能更早已用私有模型达到这些分数。",
-   "key_points": [
-    "方法：取开源模型权重公开日，回溯到首个公开可用闭源模型达到同分的日期，差值即发布时落后天数；因评测项随版本变化，改用Progress Index v1保证跨时间可比",
-    "旗舰开源模型发布时落后约2至6个月：Llama 3.1 405B落后71天，DeepSeek-R1落后130天，Kimi K3落后95天，Amazon Ergo落后175天",
-    "2026年12月3日：闭源前沿Claude Fable 5.2为368分，开源第一Kimi K3.1 Pro为337分（落后93天），美国开源第一Amazon Ergo为323分（落后177天），中美开源领先者相差约3个月；作者指出实验室可能更早已用私有模型达到这些分数"
-   ],
-   "topics": [
-    "eval",
+    "post-training",
     "open-source"
    ],
-   "category": "评测",
+   "category": "模型",
    "categories": [
-    "评测"
+    "模型",
+    "开源项目"
    ],
    "horizon": "long",
-   "score": 75.3,
+   "score": 83.2,
    "status": "published",
    "extra": {
-    "hn_points": 305,
-    "hn_comments": 244,
+    "hn_points": 563,
+    "hn_comments": 201,
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index",
-      "https://www.linkedin.com/feed/update/urn:li:activity:7534276015804624896/"
+      "https://agent.minimax.io/",
+      "https://platform.minimax.io/docs/guides/text-generation",
+      "https://www.minimax.io",
+      "https://modelscope.cn/organization/minimax",
+      "https://platform.minimaxi.com/docs/faq/contact-us",
+      "https://discord.com/invite/DPC4AHFCBw",
+      "https://github.com/MiniMax-AI/MiniMax-M4"
      ]
     },
     "content_source": "direct",
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "294380d1fa5d8b93",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-04T15:30:06+00:00",
+   "summary_short": "Ash把π0.5压缩约60%，让VLA可跑在边缘设备上",
+   "summary_long": "机器人底层控制可在板载运行，但驱动它的视觉-语言-动作模型（VLA）常因算力与内存不足而依赖云端，带来延迟和断网风险。原文介绍，团队用CompactifAI对Physical Intelligence的开源机器人模型π0.5做压缩，得到Ash-Droid与Ash-Libero，两者均比原模型小约60%，权重文件从7.47GB降至约3GB。原文表格称，二者在公开基准上得分更高，运行时间少40-50%、内存约减半；在Jetson Orin Nano Super 8GB上原模型无法装入，而Ash可运行，在Raspberry Pi 5上INT8延迟从16.9秒降至7.1秒。其意义在于让VLA不再受云端链路约束，可装进现成边缘计算机。原文未详述完整训练细节。",
+   "key_points": [
+    "Ash是把CompactifAI用于π0.5得到的紧凑VLA，分Ash-Droid和Ash-Libero，参数约1.51B/1.46B，比π0.5的3.62B少约60%。",
+    "原文数据称公开基准得分更高，TensorRT延迟少40-50%、峰值内存约减半；Jetson Orin Nano Super 8GB上原版无法装入，Ash可运行。",
+    "方法分四步：张量网络分析、按组件压缩、以全尺寸模型为教师重训练修复；原文该段末尾截断，后续未详述。"
+   ],
+   "topics": [
+    "post-training",
+    "reasoning",
+    "product"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "产品与应用"
+   ],
+   "horizon": "long",
+   "score": 76.2,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [
+      "2306.03310",
+      "2403.12945",
+      "2504.16054",
+      "2510.03827",
+      "2602.11337",
+      "2604.09860"
+     ],
+     "links": [
+      "https://huggingface.co/MultiverseComputingCAI/Ash-DROID",
+      "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png",
+      "https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/",
+      "https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif",
+      "https://arxiv.org/abs/2504.16054",
+      "https://github.com/Physical-Intelligence/openpi",
+      "https://arxiv.org/abs/2510.03827",
+      "https://vlaleaderboard.com",
+      "https://arxiv.org/abs/2602.11337",
+      "https://molmospaces.allen.ai/leaderboard",
+      "https://arxiv.org/abs/2604.09860",
+      "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html",
+      "https://arxiv.org/abs/2306.03310",
+      "https://arxiv.org/abs/2403.12945"
+     ]
+    },
     "summary_mode": "full"
    }
   }

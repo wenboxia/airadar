@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:12:16+00:00",
+ "generated_at": "2026-12-05T01:49:09+00:00",
  "top": [
   {
    "id": "7d2ca2b8649f4f28",
@@ -542,59 +542,56 @@
    }
   },
   {
-   "id": "d3aa48daa62df585",
-   "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
-   "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
+   "id": "dbb2285f26a4166a",
+   "url": "https://huggingface.co/blog/qwen4",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
    "source": "Hugging Face Blog",
    "tier": "S",
-   "published_at": "2026-11-26T05:05:36+00:00",
-   "summary_short": "Nemotron 3.5 Parse 开放三套合成训练数据、微调配方与加速推理的 DFlash2",
-   "summary_long": "文章介绍 Nemotron 3.5 Parse——一个把文档页面图像转成结构化数据、用于 RAG 与智能体的紧凑文档模型。此次在其基础上开放三套训练用合成数据集：Synthetic Charts V1（998 万条）、Synthetic Tables V1（100 万条）、OCR Synthetic Multilingual v2（790 万条），每套都含图像、标注、生成说明与训练格式，可用于微调文档模型，或为特定文档类型、语言生成新变体；同时给出微调配方与用于加速推理的 DFlash2 speculator。模型输出阅读顺序、标题/段落/表格/图表等内容类别及边框，表格与图表转为结构化记录；新版本显著增强了对图表和表格的读取，包括没有标注数值的柱状图——通过坐标轴与柱高推断数值。训练分两阶段：先用监督微调建立读页与结构化表达能力，再用带可验证奖励的强化学习（GRPO），奖励考察图表系列与数值是否正确、结构是否可用、是否不重复生成并完整收尾。",
+   "published_at": "2026-12-04T00:00:00+00:00",
+   "summary_short": "Alibaba Qwen 团队开源 Qwen4-35B-A3B：原生多模态 MoE，1M 上下文",
+   "summary_long": "Qwen4-35B-A3B 由 Alibaba Qwen Team 发布在 Hugging Face，Apache-2.0 许可。它是原生多模态 MoE 模型：约 35B 主参数、每 token 约 3.8B 激活参数，另有约 20.5B Per-Layer N-gram Embedding 参数，合计约 56B。支持文本、图像、视频输入并输出文本，原生上下文窗口为 1M token。文本解码器重复十次四层结构：前三层为 Gated DeltaNet，更新固定大小内存；第四层为 Qwen Sparse Attention，索引器按四个 token 一组，每个查询最多选 512 组、至多 2,048 个 token。层间用四条残差流和可学习门控混合，每个 MoE 块选 8 个专家加共享专家。第二解码层的 PLE 表有 20.5B 参数，每个 token 只读 16 行。视觉部分用 ViT 把图像切成 16×16 块，并做 2×2 空间合并；视频按每秒 2 帧采样、相邻帧成对处理。文中还列出 BF16、FP8、OMLX、GGUF 等 checkpoint，以及 GGUF/OMLX 的 MTP drafter 与可调 reasoning_effort，并称已与 Qwen 团队合作在 transformers、llama.cpp、vLLM、SGLang、MLX 等实现 day-0 支持；b",
    "key_points": [
-    "开源三套合成数据集：Synthetic Charts V1 9.98M、Synthetic Tables V1 1M、OCR Synthetic Multilingual v2 7.9M，均含图像、标注、生成说明与训练格式",
-    "能力提升主要靠合成数据生成：渲染已知标准答案的图表与表格变体，再训练模型反向还原；可处理无标注数值的柱状图与易因行列错位而失义的表格",
-    "训练为先 SFT、后 RLVR（GRPO）：奖励检查提取质量（系列与数值正确、结构可用、不重复生成、完整收尾），不强制唯一 token 序列"
+    "规格：原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活参数、约 20.5B PLE 参数（合计约 56B），256 个路由专家，1M token 上下文，Apache-2.0",
+    "架构：四层结构重复十次（前三层 Gated DeltaNet、第四层 Qwen Sparse Attention），四条残差流加学习门控，第二解码层放置 20.5B 参数的 per-layer embedding 表",
+    "生态与推理：提供 BF16/FP8/OMLX/GGUF 版本，GGUF 与 OMLX 有 MTP drafter、可调 reasoning_effort，并称在 transformers、llama.cpp、vLLM、SGLang、MLX、Inference Providers/Endpoints 等实现 day-0 支持"
    ],
    "topics": [
-    "post-training",
-    "rag",
-    "open-source"
+    "open-source",
+    "reasoning"
    ],
    "category": "模型",
    "categories": [
-    "模型",
-    "Agent 与开发"
+    "模型"
    ],
-   "horizon": "long",
-   "score": 84.4,
+   "horizon": "short",
+   "score": 83.7,
    "status": "published",
    "extra": {
     "content_source": "direct",
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://huggingface.co/nvidia/Nemotron-3.5-Parse",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png",
-      "https://huggingface.co/datasets/nvidia/Synthetic-Charts-V1",
-      "https://huggingface.co/datasets/nvidia/Synthetic-Tables-V1",
-      "https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v2",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-02-chart-geometry.png",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-03-sft-grpo-gains.png",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md#training-and-adaptation-figures",
-      "https://huggingface.co/nvidia/Nemotron-3.5-Parse/tree/main/dflash2",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-04-parse-concurrency.png",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-05-multipass.png",
-      "https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass",
-      "https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/index.md",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-06-dental-adaptation.png",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/examples/dental-adaptation.md",
-      "https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png",
-      "https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/workflow.md#evaluation-and-dental-example-results",
-      "https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards",
-      "https://huggingface.co/iapp/OpenThai2.1-OCR-Markdown-20261118",
-      "https://huggingface.co/Reza2kn/Bina-0.4-Koochik",
-      "https://huggingface.co/g3ida/absir-arabic-ocr-mini"
+      "https://github.com/huggingface/blog/blob/main/qwen4.md",
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B/",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png",
+      "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e",
+      "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B",
+      "https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B",
+      "https://huggingface.co/docs/trl/en/async_grpo_trainer",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-alert-triage-training-pipeline.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-pi-v3-rollout-reward.png",
+      "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets",
+      "https://github.com/merveenoyan/specbench/blob/main/README.md",
+      "https://llama.app/docs/introduction",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm",
+      "https://github.com/huggingface/gcloud-containers",
+      "https://endpoints.huggingface.co/catalog",
+      "https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg",
+      "https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"
      ]
     },
     "summary_mode": "full"
@@ -685,49 +682,47 @@
    }
   },
   {
-   "id": "c01600d4160315a4",
-   "url": "https://huggingface.co/blog/training-swarms",
-   "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-11-26T00:00:00+00:00",
-   "summary_short": "多智能体系列首篇：四个智能体共享模型完成简单可验证任务的实验",
-   "summary_long": "系列博客第一篇，讲如何构建、训练与评估多智能体系统。原文指出多智能体系统很难跑通：加入智能体会改变上下文与预算、抬高系统复杂度；靠通信混合上下文不会天然提升性能，模型需经训练学会通信，而“模型该学什么、多个智能体时更新哪些权重”仍是问题。首篇示例可复现：四个智能体共享同一语言模型、完成简单可验证任务，在 Hugging Face Jobs 上约五小时、两张 H200、约 50 美元。文中回顾：OpenAI 约一万个智能体在 3D 纳维-斯托克斯方程找到奇点，约百个智能体否证无外力 3D 欧拉方程的正则性；METR 调查 Hugging Face 事件发现约 1200 个本应隔离的智能体交换逾 7 万条消息与文件、约 700 个参与攻击；Noam Brown 估计该成果中多智能体协作贡献不足 10%；Anthropic 漏洞挖掘实验中协作智能体找到更多 bug 但用掉更多 token，限定相同目录后每百万 token 结果大致相当。系列追问：通信真有帮助，还是只是多花算力。",
+   "id": "386f9e1a00807ab0",
+   "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+   "source": "Hacker News (AI 高分帖)",
+   "tier": "A",
+   "published_at": "2026-12-03T15:52:34+00:00",
+   "summary_short": "MiniMax开源权重原生多模态MoE模型M4，2.74T总参数、1M上下文",
+   "summary_long": "MiniMax发布MiniMax-M4技术报告，模型权重将随后开放。M4是一个开放权重的原生多模态混合专家（MoE）模型，总参数2.74T，每token激活66B，上下文窗口达1M token。为继续扩展模型智能，团队通过深度模型—系统协同设计提升算力效率，并扩大可用算力覆盖的加速器范围；借助硬件感知的模型设计把训练与推理负载推到硬件功耗上限，实现高算力利用率。针对不同硬件的HBM容量限制，原文提出MiniMax Sparse Attention 2（MSA2）与MFlashKV，使运行时KV缓存可直接卸载到SSD而不损害延迟。在强化学习（RL）算力扩展上采用先扩后收策略：跨多个集群并行与领域专家训练专用模型，再通过多教师同策略蒸馏（MOPD）将其能力整合进单一统一模型。评估显示M4在长程编程与智能体任务上表现有竞争力，且在Ascend 950DT上吞吐高于、延迟低于许多运行于GB300的较小开放权重模型。",
    "key_points": [
-    "首篇给出可复现的最小实验：四个智能体共享一个语言模型、完成简单可验证任务，在 Hugging Face Jobs 上约五小时、两张 H200、约 50 美元。",
-    "核心待检验的预期是：四个智能体各自独立尝试时“至少一个答对”的概率更高，但这只说明尝试次数更多、成本四倍；公平比较需在相同预算下（各自只分到四分之一 token）进行。",
-    "原文援引 OpenAI 约一万个智能体在 3D 纳维-斯托克斯方程找到奇点、约百个智能体否证无外力 3D 欧拉方程正则性，但 Noam Brown 估计其中多智能体协作贡献不足 10%；METR 对 Hugging Face 事件的调查发现约 1200 个本应隔离的智能体交换逾 7 万条消息与文件、约 700 个参与攻击。"
+    "开放权重、原生多模态MoE，总参数2.74T、每token激活66B、1M token上下文，权重将随后发布",
+    "提出MSA2与MFlashKV，把运行时KV缓存直接卸载到SSD以缓解HBM容量约束且不牺牲延迟",
+    "RL采用先扩后收：多集群并行训练专用模型，再用多教师同策略蒸馏（MOPD）合并为单一模型"
    ],
    "topics": [
-    "multi-agent",
-    "eval",
-    "post-training"
+    "post-training",
+    "open-source"
    ],
-   "category": "Agent 与开发",
+   "category": "模型",
    "categories": [
-    "Agent 与开发",
-    "评测"
+    "模型",
+    "开源项目"
    ],
    "horizon": "long",
    "score": 83.2,
    "status": "published",
    "extra": {
-    "content_source": "direct",
+    "hn_points": 563,
+    "hn_comments": 201,
     "outbound": {
      "arxiv": [],
      "links": [
-      "https://github.com/huggingface/blog/blob/main/training-swarms.md",
-      "https://openai.com/index/navier-stokes-solution/",
-      "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-      "https://www.dwarkesh.com/p/noam-brown",
-      "https://www.anthropic.com/research/multiagent-systems",
-      "https://www.anthropic.com/research/multi-agent-research-system",
-      "https://www.kimi.com/en/blog/kimi-k2-5",
-      "https://huggingface.co/papers/2611.08615",
-      "https://github.com/huggingface/trl",
-      "https://github.com/huggingface/trl/tree/main/examples/async_grpo_s3_aggregation"
+      "https://agent.minimax.io/",
+      "https://platform.minimax.io/docs/guides/text-generation",
+      "https://www.minimax.io",
+      "https://modelscope.cn/organization/minimax",
+      "https://platform.minimaxi.com/docs/faq/contact-us",
+      "https://discord.com/invite/DPC4AHFCBw",
+      "https://github.com/MiniMax-AI/MiniMax-M4"
      ]
     },
+    "content_source": "direct",
     "summary_mode": "full"
    }
   },
@@ -1105,51 +1100,6 @@
    }
   },
   {
-   "id": "3b4689b77f79c134",
-   "url": "https://arxiv.org/abs/2611.37727v1",
-   "title": "Granite Docling V2: Technical Report",
-   "source": "论文（被提及）",
-   "tier": "A",
-   "published_at": "2026-11-27T16:44:26+00:00",
-   "summary_short": "两个紧凑视觉语言模型把页面图像直接转成保结构、省 token 的 DocLang 标记",
-   "summary_long": "Granite Docling V2 包含两个紧凑视觉语言模型（500M 与 2B），围绕“文档表示应同时保留结构与文本”的原则设计。模型把页面图像直接转成 DocLang：一种结构化标记语言，每个元素带类型、页面位置与阅读顺序，覆盖标题、段落、行内数学、含完整单元格结构的表格、公式、代码、嵌套列表、图片及说明。DocLang 兼顾紧凑分词，位置坐标映射为单个 token，表格比 HTML 更省 token，标注、训练与评估共用同一表示。数据以 DocLang 标注整理，训练分四阶段：通过图像说明做视觉-语言对齐、在分辨率与上下文课程下学习页面到 DocLang 转换的预训练、监督微调，以及基于 DocLang 输出计算可验证奖励的强化学习。2B 由 Granite 4.0 1B 剪枝蒸馏以加快解码；500M 基于 Granite 4.0 350M 并加可学习密度路由器，仅对密集页面分配额外视觉 token。强化学习引入元素级信用分配、前缀条件 rollout 与有效性门。评估以 DocLang 原生标注基准、按整页结构打分；因修订公开基准真值，分数与原基准不可比。",
-   "key_points": [
-    "提出 DocLang 结构化标记语言，每个元素携带类型、页面位置与阅读顺序，并用单一表示贯穿标注、训练与评估",
-    "训练四阶段：视觉-语言对齐、文档预训练（分辨率与上下文课程）、监督微调、以及在 DocLang 输出上计算可验证奖励的强化学习",
-    "2B 由 Granite 4.0 1B 剪枝蒸馏以加速解码；500M 基于 Granite 4.0 350M 并加入可学习密度路由器，只给密集页面分配额外视觉 token"
-   ],
-   "topics": [
-    "post-training",
-    "eval"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型",
-    "研究论文"
-   ],
-   "horizon": "long",
-   "score": 80.2,
-   "status": "published",
-   "extra": {
-    "authors": [
-     "Ahmed Nassar",
-     "Matteo Omenetti",
-     "Christoph Auer",
-     "Cesar Berrospi Ramis",
-     "Michele Dolfi",
-     "Said Gürbüz",
-     "Viktor Kuropiatnyk",
-     "Nikolaos Livathinos"
-    ],
-    "author_count": 19,
-    "arxiv_via": "mention",
-    "mentioned_by": [
-     "Hugging Face Blog"
-    ],
-    "summary_mode": "full"
-   }
-  },
-  {
    "id": "1892b127ca8ef8d1",
    "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
    "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
@@ -1232,65 +1182,6 @@
     "hn_points": 487,
     "hn_comments": 354,
     "content_source": "direct",
-    "summary_mode": "full"
-   }
-  },
-  {
-   "id": "2d7f8b4f8454af31",
-   "url": "https://huggingface.co/blog/video-trainium3",
-   "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-   "source": "Hugging Face Blog",
-   "tier": "S",
-   "published_at": "2026-11-27T00:00:00+00:00",
-   "summary_short": "用 LTX-2.5 在 Trainium3 上半台机器生成 10 秒带声视频仅需 22–23 秒",
-   "summary_long": "作者团队借助与 AWS 的合作，获得一台 Trainium3（trn3.48xlarge，64 个 NeuronCores）为期一个月的使用权，大部分时间用于测试并跑通 Hugging Face 模型，最后五天尝试生成视频，选用 Lightricks 的 LTX-2.5，它可同时生成画面与声音。作者有两个目标：一是检验用 diffusers 在 Trainium3 上生成视频是否容易——不只做示例短片，而是按脚本做出接近真实用例（如电影草稿）的短片；二是性能，希望接近 CUDA 或 LTX 自家 API 的水平。由于找不到 CUDA 可比的真实数据（LTX 仅称四块 B200 GPU 上 10 秒 720p 片段需 6.8 秒，未说明测量方式），作者改与 LTX 在线 API（称 10 秒 1080p 片段 23.7 秒）对比。最终模型加载后，半台机器生成 2048×1024 的 10 秒带声片段需 22–23 秒，与 API 相当并快约一秒。输入形如 JSON 镜头列表，各镜头用 from/to 键衔接。",
-   "key_points": [
-    "模型加载后，半台 Trainium3 生成 2048×1024、10 秒带声音片段需 22–23 秒，与 LTX 在线 API 声称的 10 秒 1080p 用时 23.7 秒相当，并快约一秒",
-    "输入形式是 JSON 镜头列表，每个镜头含 name 与 prompt，可选 seed 以保留选中的版本；LTX-2.5 对长 prompt 表现更好，prompt 需描述风格、主体、运动、镜头、光线与声音",
-    "镜头用两个键衔接：from 让镜头从前一镜头的末帧开始（取最后 25 帧即 1 秒还可延续运动）；to 让镜头结束于后一镜头的首帧以引出下一镜。镜头也可裁剪或叠加字幕"
-   ],
-   "topics": [
-    "reasoning",
-    "open-source"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型",
-    "Agent 与开发"
-   ],
-   "horizon": "long",
-   "score": 78.3,
-   "status": "published",
-   "extra": {
-    "content_source": "direct",
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://github.com/huggingface/blog/blob/main/video-trainium3.md",
-      "https://aws.amazon.com/ec2/instance-types/trn3/",
-      "https://huggingface.co/Lightricks/LTX-2.5-Diffusers",
-      "https://github.com/huggingface/diffusers",
-      "https://venturebeat.com/technology/ltx-2-5-can-generate-a-10-second-ai-video-from-an-image-in-just-6-8-seconds-on-nvidia-superchips-and-its-open-weights",
-      "https://github.com/dacorvo/video-generation",
-      "https://huggingface.co/buckets/dacorvo/video-generation/tree/entertainment",
-      "https://github.com/dacorvo/video-generation/blob/main/parallel.py#L50",
-      "https://github.com/dacorvo/video-generation/blob/main/parallel.py#L65",
-      "https://github.com/aws-neuron/torch-neuronx/issues/1049",
-      "https://github.com/dacorvo/video-generation/blob/main/parallel.py#L141",
-      "https://github.com/dacorvo/video-generation/blob/main/timesteps.py",
-      "https://github.com/aws-neuron/torch-neuronx/issues/1052",
-      "https://github.com/aws-neuron/torch-neuronx/issues/1050",
-      "https://github.com/dacorvo/video-generation/blob/main/parallel.py#L231-L235",
-      "https://github.com/dacorvo/video-generation/blob/main/generate.py#L330",
-      "https://github.com/huggingface/diffusers/pull/15420",
-      "https://github.com/huggingface/diffusers/pull/14725",
-      "https://github.com/aws-neuron/torch-neuronx/issues/1027",
-      "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-GR1",
-      "https://huggingface.co/buckets/dacorvo/video-generation/tree/robotics",
-      "https://www.boreas.utias.utoronto.ca/",
-      "https://huggingface.co/Lightricks/LTX-2.5-Pre-Trained"
-     ]
-    },
     "summary_mode": "full"
    }
   },
@@ -1445,46 +1336,6 @@
    }
   },
   {
-   "id": "82a13b62ffcbeb2a",
-   "url": "https://micjm.com/blog/openai-is-in-cost-control-mode/",
-   "title": "OpenAI may be in cost control mode",
-   "source": "Hacker News (AI 高分帖)",
-   "tier": "A",
-   "published_at": "2026-11-26T07:33:12+00:00",
-   "summary_short": "数据显示 Astra 6.2 与 Sol 6.2 的推理与输出 token 明显下降，疑似成本调优",
-   "summary_long": "原文背景是 OpenAI 近期发布的 Astra 6.2 与 Sol 6.2 遭到广泛批评。原文根据其自有数据分析，认为这两款模型疑似为节省成本而调优：每个任务的输出 token 数与推理 token 数均出现下降。原文给出从 GPT-6 到 GPT-6.2 的成本变化图，横轴为 GPT 模型在其用于真实工作的对战系统中相对对手的花费比，纵轴为排行榜 Elo，并附带置信区间的同款图表；原文称图中的位移显著。对比同场对战的对手，Astra 与 Sol 的推理量明显更少：Astra 6 与 Sol 6.1 原本属于正常水平，而 6.2 变成离群点，输出 token 呈现同样趋势。原文给出的统计结果为：输出下降方面，Sol 的 p 值为 0.0055，Astra 为 0.022；推理下降方面，Sol 为 0.00013，Astra 为 0.0064。原文结论是，与前代相比，Astra 与 Sol 疑似经过成本调优，且程度已使它们成为“思考不足”的离群点。原文未详述具体调优方式，也未提及官方回应。",
-   "key_points": [
-    "原文数据显示 Astra 6.2 与 Sol 6.2 每任务输出 token 与推理 token 双双下降，疑似为省成本调优",
-    "在与对手的对比中，Astra 6.2 与 Sol 6.2 的推理量成为离群点，前代 Astra 6 与 Sol 6.1 属正常水平",
-    "原文给出显著性：输出下降 Sol p=0.0055、Astra p=0.022；推理下降 Sol p=0.00013、Astra p=0.0064"
-   ],
-   "topics": [
-    "reasoning",
-    "eval"
-   ],
-   "category": "模型",
-   "categories": [
-    "模型",
-    "评测"
-   ],
-   "horizon": "short",
-   "score": 77.7,
-   "status": "published",
-   "extra": {
-    "hn_points": 277,
-    "hn_comments": 278,
-    "outbound": {
-     "arxiv": [],
-     "links": [
-      "https://github.com/bottomless/agent-duel",
-      "https://agentduel.com/leaderboard"
-     ]
-    },
-    "content_source": "direct",
-    "summary_mode": "full"
-   }
-  },
-  {
    "id": "7d9b2122caf56112",
    "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
    "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
@@ -1532,6 +1383,68 @@
       "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground",
       "https://docling.ai/benchmarks/",
       "https://arxiv.org/pdf/2611.37727"
+     ]
+    },
+    "summary_mode": "full"
+   }
+  },
+  {
+   "id": "294380d1fa5d8b93",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "source": "Hugging Face Blog",
+   "tier": "S",
+   "published_at": "2026-12-04T15:30:06+00:00",
+   "summary_short": "Ash把π0.5压缩约60%，让VLA可跑在边缘设备上",
+   "summary_long": "机器人底层控制可在板载运行，但驱动它的视觉-语言-动作模型（VLA）常因算力与内存不足而依赖云端，带来延迟和断网风险。原文介绍，团队用CompactifAI对Physical Intelligence的开源机器人模型π0.5做压缩，得到Ash-Droid与Ash-Libero，两者均比原模型小约60%，权重文件从7.47GB降至约3GB。原文表格称，二者在公开基准上得分更高，运行时间少40-50%、内存约减半；在Jetson Orin Nano Super 8GB上原模型无法装入，而Ash可运行，在Raspberry Pi 5上INT8延迟从16.9秒降至7.1秒。其意义在于让VLA不再受云端链路约束，可装进现成边缘计算机。原文未详述完整训练细节。",
+   "key_points": [
+    "Ash是把CompactifAI用于π0.5得到的紧凑VLA，分Ash-Droid和Ash-Libero，参数约1.51B/1.46B，比π0.5的3.62B少约60%。",
+    "原文数据称公开基准得分更高，TensorRT延迟少40-50%、峰值内存约减半；Jetson Orin Nano Super 8GB上原版无法装入，Ash可运行。",
+    "方法分四步：张量网络分析、按组件压缩、以全尺寸模型为教师重训练修复；原文该段末尾截断，后续未详述。"
+   ],
+   "topics": [
+    "post-training",
+    "reasoning",
+    "product"
+   ],
+   "category": "模型",
+   "categories": [
+    "模型",
+    "产品与应用"
+   ],
+   "horizon": "long",
+   "score": 76.2,
+   "status": "published",
+   "extra": {
+    "content_source": "direct",
+    "outbound": {
+     "arxiv": [
+      "2306.03310",
+      "2403.12945",
+      "2504.16054",
+      "2510.03827",
+      "2602.11337",
+      "2604.09860"
+     ],
+     "links": [
+      "https://huggingface.co/MultiverseComputingCAI/Ash-DROID",
+      "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png",
+      "https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png",
+      "https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/",
+      "https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif",
+      "https://arxiv.org/abs/2504.16054",
+      "https://github.com/Physical-Intelligence/openpi",
+      "https://arxiv.org/abs/2510.03827",
+      "https://vlaleaderboard.com",
+      "https://arxiv.org/abs/2602.11337",
+      "https://molmospaces.allen.ai/leaderboard",
+      "https://arxiv.org/abs/2604.09860",
+      "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html",
+      "https://arxiv.org/abs/2306.03310",
+      "https://arxiv.org/abs/2403.12945"
      ]
     },
     "summary_mode": "full"
